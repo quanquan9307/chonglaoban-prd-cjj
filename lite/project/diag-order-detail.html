@@ -621,6 +621,28 @@ window.PRD = {
     panel.id = "chg-panel";
     document.body.appendChild(panel);
 
+    const dockStyle = document.createElement("style");
+    dockStyle.textContent = `
+#chg-panel.docked{position:fixed;left:0;top:0;bottom:0;width:372px;max-height:100vh;border-radius:0;border-right:1px solid #e4e8ef;z-index:99996;display:flex;flex-direction:column;box-shadow:6px 0 24px rgba(31,36,47,.12)}
+#chg-panel.docked .chg-body{flex:1;max-height:none;overflow:auto}
+#chg-panel.docked .chg-f{border-top:1px solid #eef1f5}
+#chg-panel:not(.show){display:none}
+`;
+    document.head.appendChild(dockStyle);
+
+    function setEntryLabel(open) {
+      const b = entry.querySelector(".chg-entry-btn");
+      if (b) b.textContent = open ? "收起" : "展开";
+    }
+    function openPanel() {
+      panel.classList.add("docked", "show");
+      setEntryLabel(true);
+    }
+    function closePanel() {
+      panel.classList.remove("docked", "show");
+      setEntryLabel(false);
+    }
+
     const planOptions = P.plans.length > 1
       ? `<select id="chgPlanSel" class="chg-plan-sel">${P.plans.map((p, i) => `<option value="${i}" ${i === state.planIndex ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select>`
       : "";
@@ -630,10 +652,11 @@ window.PRD = {
         <span class="chg-entry-dot"></span>
         <span class="chg-entry-plan">${planLabel()}</span>
         <span class="chg-entry-t">${items().length} 处改动</span>
-        <button type="button" class="chg-entry-btn">查看改动清单</button>`;
+        <button type="button" class="chg-entry-btn">展开</button>`;
       entry.querySelector(".chg-entry-btn").addEventListener("click", (e) => {
         e.stopPropagation();
-        panel.classList.toggle("show");
+        if (panel.classList.contains("show")) closePanel();
+        else openPanel();
       });
     }
 
@@ -675,11 +698,11 @@ window.PRD = {
     }
 
     panel.addEventListener("click", (e) => {
-      if (e.target.closest("[data-chg-close]")) { panel.classList.remove("show"); return; }
+      if (e.target.closest("[data-chg-close]")) { closePanel(); return; }
       const item = e.target.closest("[data-goto]");
       if (!item) return;
       const it = itemById(item.dataset.goto);
-      panel.classList.remove("show");
+      closePanel();
       if (it && window.__PROJ_GOTO__ && window.__PROJ_GOTO__(it.id)) return;
       if (it) showPrd(it.id);
     });
@@ -890,11 +913,6 @@ window.PRD = {
     sidebar();
     locate();
     setTimeout(query, 600);
-    var panel=document.getElementById("chg-panel");
-    if(panel && !panel.querySelector(".entry-index-link")){
-      var a=document.createElement("a"); a.className="entry-index-link"; a.href="entry-index.html"; a.target="_blank"; a.textContent="查看全部功能入口总览";
-      panel.appendChild(a);
-    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
