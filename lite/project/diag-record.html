@@ -750,10 +750,12 @@ window.PRD = {
 
     const dockStyle = document.createElement("style");
     dockStyle.textContent = `
-#chg-panel.docked{position:fixed;left:0;top:0;bottom:0;width:372px;max-height:100vh;border-radius:0;border-right:1px solid #e4e8ef;z-index:99996;display:flex;flex-direction:column;box-shadow:6px 0 24px rgba(31,36,47,.12)}
+#chg-panel.docked{position:fixed;left:0;top:0;bottom:0;width:372px;box-sizing:border-box;max-height:100vh;border-radius:0;border-right:1px solid #e4e8ef;z-index:99996;display:flex;flex-direction:column;box-shadow:6px 0 24px rgba(31,36,47,.12)}
 #chg-panel.docked .chg-body{flex:1;max-height:none;overflow:auto}
 #chg-panel.docked .chg-f{border-top:1px solid #eef1f5}
 #chg-panel:not(.show){display:none}
+body.ix-chg-open #app{margin-left:372px;transition:margin-left .18s ease}
+body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s ease}
 `;
     document.head.appendChild(dockStyle);
 
@@ -763,10 +765,16 @@ window.PRD = {
     }
     function openPanel() {
       panel.classList.add("docked", "show");
+      document.body.classList.add("ix-chg-open");
+      window.__CHG_OPEN__ = true;
+      try { sessionStorage.setItem("chgOpen", "1"); } catch (e) {}
       setEntryLabel(true);
     }
     function closePanel() {
       panel.classList.remove("docked", "show");
+      document.body.classList.remove("ix-chg-open");
+      window.__CHG_OPEN__ = false;
+      try { sessionStorage.setItem("chgOpen", "0"); } catch (e) {}
       setEntryLabel(false);
     }
 
@@ -829,7 +837,6 @@ window.PRD = {
       const item = e.target.closest("[data-goto]");
       if (!item) return;
       const it = itemById(item.dataset.goto);
-      closePanel();
       if (it && window.__PROJ_GOTO__ && window.__PROJ_GOTO__(it.id)) return;
       if (it) showPrd(it.id);
     });
@@ -844,6 +851,9 @@ window.PRD = {
 
     renderEntry();
     renderPanel();
+    try {
+      if (window.__CHG_OPEN__ || sessionStorage.getItem("chgOpen") === "1") openPanel();
+    } catch (e) {}
     window.__chgSwitchPlan = switchPlan;
   }
 
