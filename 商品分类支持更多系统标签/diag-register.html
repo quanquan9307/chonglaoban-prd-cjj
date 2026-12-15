@@ -135,10 +135,8 @@ body.proj-merged-print .table-fee-content .bill-table-td:nth-child(4){display:no
         document.body.classList.toggle("proj-merged-print", box.checked);
         if(!box.checked){restore();return;}
         var groups=[
-          ["挂号","挂号",10,10,1,10],
-          ["药品","药品",180,180,2,360],
-          ["耗材","耗材",60,60,2,120],
-          ["化验","化验",120,120,1,120]
+          ["药品","药品",0,0,2,180],["耗材","耗材",0,0,2,60],["疫苗","疫苗",0,0,1,40],["驱虫","驱虫",0,0,1,30],["麻醉","麻醉",0,0,1,20],["食品","食品",0,0,1,25],["用品","用品",0,0,1,30],["其他商品","其他商品",0,0,1,15],
+          ["化验","化验",0,0,1,80],["影像","影像",0,0,1,30],["处置","处置",0,0,1,20],["手术","手术",0,0,1,20],["住院护理","住院护理",0,0,1,20],["洗护","洗护",0,0,1,10],["美容","美容",0,0,1,10],["其他服务","挂号",0,0,1,20]
         ];
         contents.forEach(function(c,ci){
           var tpl=templates[ci]||templates[0]; if(!tpl)return;
@@ -1088,6 +1086,14 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     if (PAGE === "diag-printset.html" && id === "改动-16") {
       var pbox = document.querySelector(".proj-tag-merge");
       if (pbox) pbox.scrollIntoView({ block: "center" });
+      return;
+    }
+    if (PAGE === "diag-cashier.html" && id === "改动-16-1") {
+      localStorage.setItem("proj_cashier_tag_merge", "1");
+      setTimeout(function () {
+        var btn = [].slice.call(document.querySelectorAll("button")).find(function (b) { return text(b) === "打印小票" && b.getClientRects().length; });
+        if (btn) btn.click();
+      }, 350);
       return;
     }
     if (PAGE === "diag-visit.html" && id === "改动-15") {
