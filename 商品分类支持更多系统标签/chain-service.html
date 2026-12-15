@@ -1421,6 +1421,14 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
       if (pbox) pbox.scrollIntoView({ block: "center" });
       return;
     }
+    if (PAGE === "diag-cashier.html" && id === "改动-16-1") {
+      localStorage.setItem("proj_cashier_tag_merge", "1");
+      setTimeout(function () {
+        var btn = [].slice.call(document.querySelectorAll("button")).find(function (b) { return text(b) === "打印小票" && b.getClientRects().length; });
+        if (btn) btn.click();
+      }, 350);
+      return;
+    }
     if (PAGE === "diag-visit.html" && id === "改动-15") {
       var box = document.querySelector(".proj-tag-merge");
       if (box) box.scrollIntoView({ block: "center" });
