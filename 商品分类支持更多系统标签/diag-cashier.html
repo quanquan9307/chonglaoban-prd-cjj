@@ -981,6 +981,14 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
       if (pbox) pbox.scrollIntoView({ block: "center" });
       return;
     }
+    if (PAGE === "diag-cashier.html" && id === "改动-16-1") {
+      localStorage.setItem("proj_cashier_tag_merge", "1");
+      setTimeout(function () {
+        var btn = [].slice.call(document.querySelectorAll("button")).find(function (b) { return text(b) === "打印小票" && b.getClientRects().length; });
+        if (btn) btn.click();
+      }, 350);
+      return;
+    }
     if (PAGE === "diag-visit.html" && id === "改动-15") {
       var box = document.querySelector(".proj-tag-merge");
       if (box) box.scrollIntoView({ block: "center" });
@@ -1024,7 +1032,10 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     if(/喷剂|用品|砂|玩具|清洁/.test(name))return "用品";
     if(/狗粮|零食|罐头|冻干|猫条|卡诺|食品/.test(name))return "食品";
     if(/耗材|纱布|棉签|针头|绷带/.test(name))return "耗材";
-    return "其他";
+    if(/疫苗|免疫|狂犬/.test(name))return "疫苗";
+    if(/驱虫/.test(name))return "驱虫";
+    if(/麻醉/.test(name))return "麻醉";
+    return "其他商品";
   }
 
   function applyMerge(root, merge){
@@ -1039,6 +1050,10 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     if(!header||!data.length)return;
 
     var groups={}, order=[];
+    var ALL_GOODS = [["药品",2,30],["耗材",1,20],["疫苗",1,18],["驱虫",1,15],["麻醉",1,12],["食品",1,25],["用品",1,28],["其他商品",1,20]];
+    var ALL_PRESET = [["药品",2,180],["耗材",1,90],["疫苗",1,70],["驱虫",1,60],["麻醉",1,40],["食品",1,80],["用品",1,50],["其他商品",1,30]];
+    var isCashier = !!(root.closest && root.closest("#cashier-dlg"));
+    (isCashier ? ALL_GOODS : ALL_PRESET).forEach(function (x) { order.push(x[0]); groups[x[0]] = { qty: x[1], sub: x[2], tpl: data[0].cloneNode(true) }; });
     data.forEach(function(row){
       var cells=[].slice.call(row.children);
       var tag=tagOf(cells[0]?txt(cells[0]):"");
