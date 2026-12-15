@@ -132,7 +132,10 @@ body.proj-cat-open .chg-badge[data-dialog="0"]{display:none!important}
 
 .proj-trend-head{display:flex;align-items:center;gap:16px;margin:0 0 6px}
 .proj-trend-head .clb-title{margin:0!important;font-size:16px!important}
-.proj-trend-head .el-select{width:180px!important}</style>
+.proj-trend-head .el-select{width:180px!important}
+.proj-sale-table td.obj.tag{color:#374455}
+.proj-sale-table td.obj.tag .sub{display:none}
+</style>
 <script>/* ===== 项目改动点登记：商品分类支持更多系统标签（商品服务 + 基础配置·连锁资料库） =====
  * 说明：同一项目覆盖两个菜单页面，items 用 module 字段区分；改动编号全局唯一。
  * kind：changed = 改动（蓝色遮罩）、new = 新增（黄色遮罩）、mixed = 入口改动 + 内容新增
@@ -438,7 +441,7 @@ window.PRD = {
           prd: {
             现状: "综合报表只有「按分类」一种维度，统计类型只有商品/服务；无法按商品、服务、活体、寄养、医疗五个统计类型看，也无法跨分类按分类标签聚合。",
             改动: "不新增顶部页签；在现有表格的「统计类型」列区分商品 / 服务 / 活体 / 寄养 / 医疗，维度改为「按分类 / 按分类标签」两个胶囊。分类标签维度替代原「系统分类」叫法。医疗相关商品/服务标签统一归入医疗。数据为 0 的统计类型和分类标签也展示。",
-            规则: "商品/服务只统计非医疗标签；医疗统计药品、耗材、疫苗、驱虫、麻醉、化验、影像、处置、手术、住院护理等医疗相关商品/服务；活体/寄养无标签数据时保留 0 行；同一标签跨分类合并；合计与「按分类」一致；默认按分类；统计类型仍展示 5 类，分类标签仅展示有数据的标签，无数据的标签不展示；挂号统计挂号费用，寄养统计寄养房费，活体统计活体金额；分类标签统计对应项目金额；住院护理标签=对应项目金额+住院房费，与打印缴费单/打印小票口径一致；点击导出按当前统计维度和筛选条件导出表格，表头、列名、合计行与当前列表一致。",
+            规则: "商品/服务只统计非医疗标签；医疗统计药品、耗材、疫苗、驱虫、麻醉、化验、影像、处置、手术、住院护理等医疗相关商品/服务；活体/寄养无标签数据时保留 0 行；同一标签跨分类合并；合计与「按分类」一致；默认按分类；统计类型仍展示 5 类，分类标签仅展示有数据的标签，无数据的标签不展示；分类标签不支持点击，不展示包含分类数量；挂号统计挂号费用，寄养统计寄养房费，活体统计活体金额；分类标签统计对应项目金额；住院护理标签=对应项目金额+住院房费，与打印缴费单/打印小票口径一致；点击导出按当前统计维度和筛选条件导出表格，表头、列名、合计行与当前列表一致。",
             影响: "综合报表可按五个统计类型查看；医疗口径独立，不重复计入商品/服务；分类标签维度的合计与按分类一致，导出列结构不变。"
           }
         },
@@ -496,11 +499,12 @@ window.PRD = {
   const P = window.PRD;
   if (!P || !P.plans || !P.plans.length) return;
 
-  const state = { planIndex: 0, markOn: true };
+  const state = { planIndex: 0, markOn: true, endpoint: window.__PROJ_ENDPOINT__ || "pc" };
   const badges = []; // { el, badge }
 
   const plan = () => P.plans[state.planIndex];
   const items = () => plan().items;
+  const shownItems = () => items().filter((it) => (it.platform || "pc") === state.endpoint);
   const itemById = (id) => items().find((x) => x.id === id);
   const CN = ["一", "二", "三", "四", "五", "六"];
   function planLabel() {
@@ -650,6 +654,10 @@ window.PRD = {
 #chg-panel.docked .chg-body{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden}
 #chg-panel.docked .chg-f{border-top:1px solid #eef1f5}
 #chg-panel:not(.show){display:none}
+.chg-platform-tabs{display:flex;gap:0;padding:0 14px 8px;border-bottom:1px solid #eef1f5;background:#fff}
+.chg-platform-tabs button{border:1px solid #e4e8ef;background:#fff;color:#6b7387;font:12px inherit;padding:5px 14px;cursor:pointer}
+.chg-platform-tabs button:first-child{border-radius:14px 0 0 14px}.chg-platform-tabs button:last-child{border-radius:0 14px 14px 0}
+.chg-platform-tabs button.on{background:#1f7fff;border-color:#1f7fff;color:#fff}
 body.ix-chg-open #app{margin-left:372px;transition:margin-left .18s ease}
 body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s ease}
 `;
@@ -692,16 +700,20 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     }
 
     function renderPanel() {
+      const all = items();
+      const pcN = all.filter((it) => (it.platform || "pc") === "pc").length;
+      const mobN = all.filter((it) => (it.platform || "pc") === "mobile").length;
       panel.innerHTML = `
         <div class="chg-h">
           <span>${esc(P.project)} · ${planLabel()}</span>
           <span class="chg-x" data-chg-close="1">✕</span>
         </div>
         ${planOptions}
+        <div class="chg-platform-tabs"><button type="button" class="${state.endpoint === "pc" ? "on" : ""}" data-endpoint="pc">PC端 (${pcN})</button><button type="button" class="${state.endpoint === "mobile" ? "on" : ""}" data-endpoint="mobile">移动端 (${mobN})</button></div>
         <div class="chg-body">
           ${(() => {
             let lastMod = "";
-            return items().map((it) => {
+            return shownItems().map((it) => {
               const mod = it.module || "商品服务";
               const head = mod !== lastMod ? `<div class="chg-group">${esc(mod)}</div>` : "";
               lastMod = mod;
@@ -730,6 +742,8 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
 
     panel.addEventListener("click", (e) => {
       if (e.target.closest("[data-chg-close]")) { closePanel(); return; }
+      const ep = e.target.closest("[data-endpoint]");
+      if (ep) { state.endpoint = ep.getAttribute("data-endpoint"); renderPanel(); setTimeout(decorate, 60); return; }
       const item = e.target.closest("[data-goto]");
       if (!item) return;
       const it = itemById(item.dataset.goto);
@@ -1031,7 +1045,7 @@ window.MOCK = {
     var html='<table class="proj-sale-table"><colgroup><col style="width:82px"><col style="width:150px"><col style="width:90px"><col style="width:90px"><col style="width:104px"><col style="width:82px"><col style="width:76px"><col style="width:76px"><col style="width:94px"><col style="width:76px"><col style="width:76px"><col style="width:76px"><col style="width:94px"><col style="width:76px"><col style="width:76px"><col style="width:76px"><col style="width:94px"><col style="width:76px"><col style="width:76px"><col style="width:88px"></colgroup>';
     html+='<thead><tr><th rowspan="2">统计类型</th><th rowspan="2">'+(state.mode==="tag"?"分类标签":"统计对象")+'</th><th colspan="4">销售金额</th><th colspan="4">销售数量</th><th colspan="4">会员用户</th><th colspan="4">散客用户</th><th rowspan="2">客单数</th><th rowspan="2">客单价</th></tr><tr><th>本期</th><th>上期</th><th>比上期增长</th><th>增长率</th><th>本期</th><th>上期</th><th>比上期增长</th><th>增长率</th><th>本期</th><th>上期</th><th>比上期增长</th><th>增长率</th><th>本期</th><th>上期</th><th>比上期增长</th><th>增长率</th></tr></thead><tbody>';
     rows.forEach(function(r){
-      html+='<tr><td>'+r.type+'</td><td class="obj">'+r.name+(state.mode==="tag"&&r.cats&&r.cats.length?'<span class="sub">含 '+r.cats.length+' 个分类</span>':'')+'</td>'+cell4(r.amount,r.prevAmount,true)+cell4(r.qty,r.prevQty,false)+cell4(r.members,r.prevMembers,false)+cell4(r.walkins,r.prevWalkins,false)+'<td>'+int(r.orders)+'</td><td>'+(r.orders?fmt(r.amount/r.orders):'0')+'</td></tr>';
+      html+='<tr><td>'+r.type+'</td><td class="obj '+(state.mode==="tag"?"tag":"")+'">'+r.name+'</td>'+cell4(r.amount,r.prevAmount,true)+cell4(r.qty,r.prevQty,false)+cell4(r.members,r.prevMembers,false)+cell4(r.walkins,r.prevWalkins,false)+'<td>'+int(r.orders)+'</td><td>'+(r.orders?fmt(r.amount/r.orders):'0')+'</td></tr>';
     });
     html+='<tr class="total"><td></td><td class="obj">合计</td>'+cell4(total.amount,total.prevAmount,true)+cell4(total.qty,total.prevQty,false)+cell4(total.members,total.prevMembers,false)+cell4(total.walkins,total.prevWalkins,false)+'<td>'+int(total.orders)+'</td><td>'+fmt(total.orders?total.amount/total.orders:0)+'</td></tr></tbody></table>';
     return {html:html,total:total};
