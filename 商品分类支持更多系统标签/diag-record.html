@@ -69,6 +69,12 @@
 .printSet>.el-checkbox{margin-left:0!important;margin-right:0!important}
 .printSet>.proj-tag-merge{margin-left:0!important}
 .proj-tag-merge .chg-badge{top:-30px!important;right:0!important;left:auto!important}
+
+/* 按标签合并打印时隐藏单价/折后价列 */
+body.proj-merged-print .table-header .bill-table-td:nth-child(3),
+body.proj-merged-print .table-header .bill-table-td:nth-child(4),
+body.proj-merged-print .table-fee-content .bill-table-td:nth-child(3),
+body.proj-merged-print .table-fee-content .bill-table-td:nth-child(4){display:none!important}
 </style>
 <script>/* 诊疗管理：缴费单按分类标签合并打印 */
 (function () {
@@ -103,6 +109,7 @@
     if(!isVisit())return;
     var support=document.querySelector(".printSet"); if(!support)return;
     var old= support.querySelector(".proj-tag-merge");
+    var KEY="proj_diag_tag_merge";
     if(!old){
       var label=document.createElement("label"); label.className="el-checkbox proj-tag-merge";
       label.setAttribute("data-chg","改动-15"); label.setAttribute("data-chg-type","new");
@@ -118,6 +125,7 @@
         contents.forEach(function(c,i){c.innerHTML=originals[i]||originals[0];});
       }
       box.onchange=function(){
+        localStorage.setItem(KEY, box.checked ? "1" : "0");
         if(!contents.length)return;
         if(box.checked&&sameBox){
           sameBox.checked=false;
@@ -126,12 +134,13 @@
         }
         label.classList.toggle("is-checked",box.checked);
         var inp=label.querySelector(".el-checkbox__input"); if(inp) inp.classList.toggle("is-checked",box.checked);
+        document.body.classList.toggle("proj-merged-print", box.checked);
         if(!box.checked){restore();return;}
         var groups=[
-          ["挂号","挂号（合并 1 项）",10,10,1,10],
-          ["药品","药品（合并 2 项）",180,180,2,360],
-          ["耗材","耗材（合并 2 项）",60,60,2,120],
-          ["化验","化验（合并 1 项）",120,120,1,120]
+          ["挂号","挂号",10,10,1,10],
+          ["药品","药品",180,180,2,360],
+          ["耗材","耗材",60,60,2,120],
+          ["化验","化验",120,120,1,120]
         ];
         contents.forEach(function(c,ci){
           var tpl=templates[ci]||templates[0]; if(!tpl)return;
@@ -148,12 +157,14 @@
       if(sameBox){
         sameBox.onchange=function(){
           if(!sameBox.checked)return;
-          box.checked=false;
+          box.checked=false; localStorage.setItem(KEY,"0"); document.body.classList.remove("proj-merged-print");
           label.classList.remove("is-checked");
           var pi=label.querySelector(".el-checkbox__input"); if(pi) pi.classList.remove("is-checked");
           restore();
         };
       }
+      box.checked = localStorage.getItem(KEY) === "1";
+      if (box.checked) box.onchange();
     }
   }
   function bind(){sidebar();entry();mergePrint();var ti=document.querySelector("input[placeholder=\"请输入抬头\"]");if(ti)ti.value="ZZS-宠老板旗舰店医院缴费单";}
@@ -589,11 +600,11 @@ window.PRD = {
           pageName: "诊疗管理 · 挂号/住院/病历/诊疗结算/订单详情 · 缴费单",
           title: "缴费单打印：新增「按分类标签合并打印」配置",
           entry: "诊疗管理 / 店面业务 → 挂号就诊 / 住院管理 / 病历管理 / 诊疗结算 / 订单详情 → 选择打印 → 缴费单 → 打印配置 → 按分类标签合并打印",
-          history: "缴费单打印原有「同项合并打印」配置保持不变；新增「按分类标签合并打印」后，仅改变缴费单打印预览的项目归类与合计展示，不改变收费明细、订单金额和历史账单。默认不勾选，按原样逐项打印。",
+          history: "缴费单打印原有「同项合并打印」配置保持不变；新增「按分类标签合并打印」后，仅改变缴费单打印预览的项目归类与合计展示，不改变收费明细、订单金额和历史账单。首次默认不勾选；用户切换后记住上一次状态，只影响后续打印预览。",
           prd: {
             现状: "缴费单打印配置只有「同项合并打印」；票据项目按收费项目逐项展示，无法按分类标签合并。",
             改动: "在缴费单打印配置中新增「按分类标签合并打印」勾选项；勾选后按分类标签聚合展示项目与金额，不勾选时保持原逐项打印。",
-            规则: "分类标签取自分类配置；同标签跨项目合并；挂号/药品/耗材/化验/影像等按标签展示；与「同项合并打印」互斥，勾选一项自动取消另一项；合计金额与原明细一致；默认不勾选；取消勾选恢复逐项。",
+            规则: "1. 分类标签取自分类配置；同标签跨项目合并；挂号/药品/耗材/化验/影像等按标签展示。\\n2. 按分类标签合并后，不再展示单价、折后价列；项目名称不展示「合并N项」；数量=合并项目的数量之和，小计=合并项目的小计之和。\\n3. 与「同项合并打印」互斥，勾选一项自动取消另一项；合计金额与原明细一致；取消勾选恢复逐项。\\n4. 首次打开打印弹窗默认未勾选；用户勾选或取消后，记住当前门店+当前操作员上一次的状态，下次打开打印弹窗自动回显并应用；历史缴费单不因偏好改变而重算。",
             影响: "缴费单可按分类标签汇总，便于前台与客户快速核对；不影响收费明细、订单金额和历史账单。"
           }
         },
@@ -1033,10 +1044,22 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     }
   }
 
+  function focusChangeItem(id) {
+    setTimeout(function () {
+      var panel = document.getElementById("chg-panel");
+      if (panel && !panel.classList.contains("show")) { var en = document.querySelector("#chg-entry .chg-entry-btn"); if (en) en.click(); }
+      setTimeout(function () {
+        var item = document.querySelector('#chg-panel .chg-item[data-goto="' + id + '"]');
+        if (item) item.scrollIntoView({ block: "center" });
+      }, 220);
+    }, 650);
+  }
+
   /* 跨页跳转后在目标页打开/定位对应功能 */
   function query() {
     var id = new URLSearchParams(location.search).get("chg");
     if (!id) return;
+    focusChangeItem(id);
     if (PAGE === "commodity.html" || PAGE === "service.html" || PAGE === "product-add.html") {
       // 商品服务注入脚本已处理 ?chg
       if (window.__PROJ_GOTO__ && window.__PROJ_GOTO__ === go) {
@@ -1052,15 +1075,6 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
       } else if (id === "改动-8" || id === "改动-9") {
         var chip = document.querySelector('[data-chg="' + id + '"]');
         if (chip) chip.scrollIntoView({ block: "center" });
-      } else if (id === "改动-21") {
-        setTimeout(function () {
-          var panel = document.getElementById("chg-panel");
-          if (panel && !panel.classList.contains("show")) { var en = document.querySelector("#chg-entry .chg-entry-btn"); if (en) en.click(); }
-          setTimeout(function () {
-            var item = document.querySelector('#chg-panel .chg-item[data-goto="改动-21"]');
-            if (item) { item.scrollIntoView({ block: "center" }); item.classList.add("current"); }
-          }, 180);
-        }, 620);
       }
       return;
     }
