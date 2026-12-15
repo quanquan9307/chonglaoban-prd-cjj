@@ -289,6 +289,8 @@ body.proj-cat-open .chg-badge[data-dialog="0"]{display:none!important}
 .chain-settings-card table{width:100%;border-collapse:collapse;font-size:13px}
 .chain-settings-card th,.chain-settings-card td{border-bottom:1px solid #eef1f6;padding:9px 8px;text-align:left}
 .chain-settings-card th{background:#f7f9fc;font-weight:500}
+
+.proj-sync-note{margin:10px 0 0;padding:8px 10px;border-left:3px solid #2f6fed;background:#f2f7ff;color:#3d5f91;font-size:12px;line-height:1.6;border-radius:0 6px 6px 0}
 </style>
 <script>/* ===== 项目改动点登记：商品分类支持更多系统标签（商品服务 + 基础配置·连锁资料库） =====
  * 说明：同一项目覆盖两个菜单页面，items 用 module 字段区分；改动编号全局唯一。
@@ -513,14 +515,13 @@ window.PRD = {
           mapping: [
             ["门店分类来源 = 资料库", "覆盖", "按总部新标签更新门店本地分类标签"],
             ["门店分类来源 = 自建", "不覆盖", "保留门店自己的标签，不受总部影响"],
-            ["未下发门店", "不同步", "首次下发该分类时带新标签"],
-            ["门店曾手工改过标签", "覆盖", "按总部标签覆盖，写操作日志"]
+            ["未下发门店", "不同步", "首次下发该分类时带新标签"]
           ],
-          history: "已下发门店在保存后即时同步；同步失败进入「待同步」，可在使用店铺抽屉重试；门店自建分类不处理。标签变更写操作日志，可按门店追溯。上线时对存量已下发分类做一次全量标签对齐。",
+          history: "已下发门店在保存后即时同步；同步失败进入「待同步」，可在使用店铺抽屉重试。门店侧总部下发的分类只读，不能修改分类名称和标签；门店自建分类不受影响。标签变更写操作日志，可按门店追溯。上线时对存量已下发分类做一次全量标签对齐。",
           prd: {
             现状: "分类可设置「是否同步至分店」，但修改分类标签时没有任何影响提示；门店本地「来源=资料库」的分类标签如何处理未说明。",
             改动: "编辑已同步的商品分类并修改标签时，保存前弹出「分类标签变更 · 同步影响」确认：原标签 → 新标签、受影响门店数、示例门店的本地分类；确认后保存并同步。",
-            规则: "只同步该分类已下发到的门店；只覆盖门店「来源=资料库」的本地分类；门店自建分类不受影响；标签即时同步；分类未开启「同步至分店」时不触发。",
+            规则: "1. 新建/编辑分类默认勾选「同步至分店」。\n2. 点击一级分类-同步至分店时，分类名称、标签一并同步；分类标签即时同步。\n3. 只同步该分类已下发到的门店；只覆盖门店「来源=资料库」的本地分类；门店自建分类不受影响。\n4. 门店侧「来源=资料库」分类只读，不能修改分类名称和标签。",
             影响: "门店本地商品分类标签随总部变更，门店分类筛选、统计口径、处方药判断随之变化；变更写操作日志。"
           }
         },
@@ -535,14 +536,13 @@ window.PRD = {
           mapping: [
             ["门店分类来源 = 资料库", "覆盖", "按总部新标签更新门店本地服务分类标签"],
             ["门店分类来源 = 自建", "不覆盖", "保留门店自己的标签"],
-            ["未下发门店", "不同步", "首次下发该分类时带新标签"],
-            ["门店曾手工改过标签", "覆盖", "按总部标签覆盖，写操作日志"]
+            ["未下发门店", "不同步", "首次下发该分类时带新标签"]
           ],
           history: "已下发门店保存后即时同步；失败进入待同步可重试；门店自建分类不处理；历史化验/影像任务不改类型。上线时对存量已下发服务分类做一次全量标签对齐。",
           prd: {
             现状: "服务分类可同步至分店，但修改服务分类标签时没有影响提示，门店本地分类标签跟随规则未说明。",
             改动: "编辑已同步的服务分类并修改标签时，保存前弹出「分类标签变更 · 同步影响」确认，内容与商品分类一致。",
-            规则: "只同步已下发门店；只覆盖门店「来源=资料库」的分类；门店自建分类不受影响；标签即时同步；分类未开启「同步至分店」时不触发。",
+            规则: "1. 新建/编辑分类默认勾选「同步至分店」。\n2. 点击一级分类-同步至分店时，分类名称、标签一并同步；分类标签即时同步。\n3. 只同步已下发门店；只覆盖门店「来源=资料库」的分类；门店自建分类不受影响。\n4. 门店侧「来源=资料库」分类只读，不能修改分类名称和标签。",
             影响: "门店本地服务分类标签随总部变化，化验/影像任务流按新标签解释；变更写操作日志。"
           }
         },
@@ -1008,8 +1008,10 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
   function enhanceDialog() {
     var host = document.getElementById("baseline-dlg");
     if (!host || !host.classList.contains("show")) return;
-    var form = host.querySelector("form") || host.querySelector(".el-dialog__body");
+    var form = host.querySelector(".el-dialog__body") || host.querySelector("form");
     if (!form) return;
+    var fields = form.querySelectorAll(".proj-tag-field");
+    for (var fi = 1; fi < fields.length; fi++) fields[fi].remove();
     var nameInput = host.querySelector("input.el-input__inner");
     var name = nameInput ? nameInput.value.trim() : "";
     if (nameInput && !nameInput.dataset.projRec) { nameInput.dataset.projRec = "1"; nameInput.setAttribute("data-chg", kind === "svc" ? "改动-7" : "改动-6"); nameInput.setAttribute("data-chg-type", "changed"); }
@@ -1020,6 +1022,17 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
         if (row) row.style.display = "none";
       }
     });
+    var syncTitle = [].slice.call(host.querySelectorAll(".custom-columns-title, .el-form-item__label, .custom-columns-title")).find(function (x) { return text(x).indexOf("同步至分店") >= 0; });
+    if (syncTitle) {
+      var syncRow = syncTitle.closest(".custom-columns") || syncTitle.closest(".el-form-item");
+      if (syncRow) {
+        syncRow.setAttribute("data-chg", kind === "svc" ? "改动-11" : "改动-10");
+        syncRow.setAttribute("data-chg-type", "changed");
+        [].slice.call(syncRow.querySelectorAll("label.el-radio")).forEach(function (l) { l.classList.remove("is-checked"); var inp = l.querySelector(".el-radio__input"); if (inp) inp.classList.remove("is-checked"); });
+        var yes = [].slice.call(syncRow.querySelectorAll("label.el-radio")).find(function (l) { return text(l) === "是"; });
+        if (yes) { yes.classList.add("is-checked"); var yi = yes.querySelector(".el-radio__input"); if (yi) yi.classList.add("is-checked"); }
+      }
+    }
     var selected = name ? tagOf(name) : (kind === "svc" ? "其他服务" : "其他商品");
     var f = form.querySelector(".proj-tag-field");
     if (!f) {
@@ -1046,6 +1059,8 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     }
     if (window.ChgMark && window.ChgMark.decorate) setTimeout(window.ChgMark.decorate, 100);
   }
+
+  function addSyncNote() { return; }
 
   function settings() {
     if (kind !== "settings" || document.querySelector(".chain-settings-card")) return;
@@ -1084,10 +1099,12 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
   function bind() {
     tabs(); topNav();
     if (kind !== "settings") addChips();
-    new MutationObserver(function () { enhanceDialog(); }).observe(document.getElementById("baseline-dlg") || document.body, { attributes: true, attributeFilter: ["class", "style"] });
+    new MutationObserver(function () { enhanceDialog(); addSyncNote(); }).observe(document.getElementById("baseline-dlg") || document.body, { attributes: true, attributeFilter: ["class", "style"] });
+    addSyncNote(); setInterval(addSyncNote, 600);
     document.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       if (text(b) === "新建分类") setTimeout(enhanceDialog, 250);
+      if (text(b).indexOf("同步") >= 0) setTimeout(addSyncNote, 150);
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind();
