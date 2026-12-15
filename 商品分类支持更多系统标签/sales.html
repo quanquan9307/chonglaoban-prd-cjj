@@ -438,7 +438,7 @@ window.PRD = {
           prd: {
             现状: "综合报表只有「按分类」一种维度，统计类型只有商品/服务；无法按商品、服务、活体、寄养、医疗五个统计类型看，也无法跨分类按分类标签聚合。",
             改动: "不新增顶部页签；在现有表格的「统计类型」列区分商品 / 服务 / 活体 / 寄养 / 医疗，维度改为「按分类 / 按分类标签」两个胶囊。分类标签维度替代原「系统分类」叫法。医疗相关商品/服务标签统一归入医疗。数据为 0 的统计类型和分类标签也展示。",
-            规则: "商品/服务只统计非医疗标签；医疗统计药品、耗材、疫苗、驱虫、麻醉、化验、影像、处置、手术、住院护理等医疗相关商品/服务；活体/寄养无标签数据时保留 0 行；同一标签跨分类合并；合计与「按分类」一致；默认按分类；全部 5 个统计类型、16 个分类标签均展示，缺数据补 0；挂号统计挂号费用，寄养统计寄养房费，活体统计活体金额；分类标签统计对应项目金额；住院护理标签=对应项目金额+住院房费，与打印缴费单/打印小票口径一致。",
+            规则: "商品/服务只统计非医疗标签；医疗统计药品、耗材、疫苗、驱虫、麻醉、化验、影像、处置、手术、住院护理等医疗相关商品/服务；活体/寄养无标签数据时保留 0 行；同一标签跨分类合并；合计与「按分类」一致；默认按分类；统计类型仍展示 5 类，分类标签仅展示有数据的标签，无数据的标签不展示；挂号统计挂号费用，寄养统计寄养房费，活体统计活体金额；分类标签统计对应项目金额；住院护理标签=对应项目金额+住院房费，与打印缴费单/打印小票口径一致；点击导出按当前统计维度和筛选条件导出表格，表头、列名、合计行与当前列表一致。",
             影响: "综合报表可按五个统计类型查看；医疗口径独立，不重复计入商品/服务；分类标签维度的合计与按分类一致，导出列结构不变。"
           }
         },
@@ -1009,7 +1009,7 @@ window.MOCK = {
       if(!tags.length){ var rows=g[t]; if(!rows.length){a.push(zero(t));return a;} var z=zero(t); z.name="全部"; z.cats=rows.map(function(r){return r.name}); ["amount","prevAmount","qty","prevQty","members","prevMembers","walkins","prevWalkins","orders","prevOrders"].forEach(function(k){z[k]=rows.reduce(function(s,r){return s+Number(r[k]||0)},0)}); a.push(z); return a; }
       tags.forEach(function(tag){
         var rows=g[t].filter(function(r){return r.tag===tag});
-        if(!rows.length){a.push(zero(t,tag));return;}
+        if(!rows.length)return;
         var o=zero(t,tag); o.cats=rows.map(function(r){return r.name});
         ["amount","prevAmount","qty","prevQty","members","prevMembers","walkins","prevWalkins","orders","prevOrders"].forEach(function(k){o[k]=rows.reduce(function(s,r){return s+Number(r[k]||0)},0)});
         a.push(o);
@@ -1094,6 +1094,19 @@ window.MOCK = {
     host.innerHTML='<div class="trend-svg-wrap">'+s+'</div>'+legend;
   }
 
+  function exportSales() {
+    var src = document.querySelector('.el-table table') || document.querySelector('.proj-sale-table');
+    if (!src) return;
+    var head = '<meta charset="utf-8"><style>table{border-collapse:collapse;font-family:"Microsoft YaHei",Arial,sans-serif;font-size:12px}th,td{border:1px solid #d8e0e6;padding:6px 8px;text-align:left;vertical-align:middle}th{background:#f7f9fc;font-weight:600}</style>';
+    var html = '<html><head>' + head + '</head><body><table border="1">' + src.innerHTML + '</table></body></html>';
+    window.__lastSalesExport = html;
+    var blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '综合报表-' + (state.mode === 'tag' ? '按分类标签' : '按分类') + '.xls';
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  }
+
   function dims() {
     var d=document.querySelector(".proj-sale-dim");
     if(!d){d=document.createElement("div");d.className="proj-sale-dim";d.setAttribute("data-chg","改动-13");d.setAttribute("data-chg-type","new");var inp=[].slice.call(document.querySelectorAll("input")).find(function(x){return /开始日期/.test(x.placeholder||"")});var bar=inp?inp.closest(".el-form")||inp.parentElement.parentElement:null;if(bar&&bar.parentNode)bar.parentNode.insertBefore(d,bar);}
@@ -1124,6 +1137,8 @@ window.MOCK = {
       g.style.cursor='pointer';g.onclick=function(){location.href='commodity.html'};
     }
     render();
+    var exp = [].slice.call(document.querySelectorAll("button")).find(function(b){ return text(b)==="导出" && b.getClientRects().length; });
+    if (exp) exp.onclick = exportSales;
     [].slice.call(document.querySelectorAll("*")).forEach(function(e){if(e.children.length===0&&e.textContent.indexOf("1796.05")>=0)e.textContent=e.textContent.replace("1796.05",fmt(t.total.amount));});
     if(window.ChgMark&&window.ChgMark.decorate)setTimeout(window.ChgMark.decorate,200);
   }
