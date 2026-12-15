@@ -291,6 +291,8 @@ body.proj-cat-open .chg-badge[data-dialog="0"]{display:none!important}
 .chain-settings-card th{background:#f7f9fc;font-weight:500}
 
 .proj-sync-note{margin:10px 0 0;padding:8px 10px;border-left:3px solid #2f6fed;background:#f2f7ff;color:#3d5f91;font-size:12px;line-height:1.6;border-radius:0 6px 6px 0}
+
+body.proj-chain-dialog .chg-badge[data-dialog="0"]{display:none!important}
 </style>
 <script>/* ===== 项目改动点登记：商品分类支持更多系统标签（商品服务 + 基础配置·连锁资料库） =====
  * 说明：同一项目覆盖两个菜单页面，items 用 module 字段区分；改动编号全局唯一。
@@ -686,7 +688,7 @@ window.PRD = {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "chg-badge" + (type === "changed" ? " changed" : "");
-      b.setAttribute("data-dialog", el.closest && el.closest("#dlg-cat") ? "1" : "0");
+      b.setAttribute("data-dialog", el.closest && el.closest("#dlg-cat, #baseline-dlg") ? "1" : "0");
       b.textContent = "查看说明";
       b.title = (type === "changed" ? "改动：" : "新增：") + item.title;
       b.addEventListener("click", (e) => {
@@ -982,6 +984,40 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     if (btn) { btn.setAttribute("data-chg", kind === "svc" ? "改动-7" : "改动-6"); btn.setAttribute("data-chg-type", "changed"); }
   }
 
+  function bindCategoryMenus() {
+    var openMenu = null, openBtn = null;
+    function close() {
+      if (openMenu) { openMenu.style.display = "none"; openMenu.style.position = ""; openMenu.style.zIndex = ""; }
+      if (openBtn) openBtn.classList.remove("proj-menu-open");
+      openMenu = null; openBtn = null;
+    }
+    function show(btn, menu) {
+      if (openMenu === menu) { close(); return; }
+      close();
+      var r = btn.getBoundingClientRect();
+      menu.style.display = "block"; menu.style.visibility = "visible"; menu.style.position = "fixed";
+      menu.style.left = Math.max(8, r.right - 190) + "px"; menu.style.top = (r.bottom + 2) + "px";
+      menu.style.zIndex = "99999"; menu.style.background = "#fff"; menu.style.boxShadow = "0 4px 16px rgba(0,0,0,.25)";
+      openMenu = menu; openBtn = btn; btn.classList.add("proj-menu-open");
+    }
+    [].slice.call(document.querySelectorAll("button.goods-type")).forEach(function (btn) {
+      if (!btn.querySelector(".el-dropdown")) return;
+      var menu = btn.querySelector(".el-dropdown-menu");
+      if (!menu || btn.dataset.projMenu) return;
+      btn.dataset.projMenu = "1";
+      btn.addEventListener("click", function (e) {
+        if (e.target.closest(".el-dropdown-menu")) return;
+        e.preventDefault(); e.stopPropagation(); show(btn, menu);
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (e.target.closest(".el-dropdown-menu")) return;
+      if (openMenu && openMenu.contains(e.target)) return;
+      if (openBtn && openBtn.contains(e.target)) return;
+      close();
+    });
+  }
+
   function impact(cb) {
     var old = document.getElementById("chain-impact");
     if (old) old.remove();
@@ -1005,9 +1041,15 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     if (window.ChgMark && window.ChgMark.decorate) setTimeout(window.ChgMark.decorate, 50);
   }
 
+  function syncDialogMarks() {
+    var h = document.getElementById("baseline-dlg");
+    document.body.classList.toggle("proj-chain-dialog", !!(h && h.classList.contains("show")));
+  }
+
   function enhanceDialog() {
     var host = document.getElementById("baseline-dlg");
     if (!host || !host.classList.contains("show")) return;
+    syncDialogMarks();
     var form = host.querySelector(".el-dialog__body") || host.querySelector("form");
     if (!form) return;
     var fields = form.querySelectorAll(".proj-tag-field");
@@ -1057,7 +1099,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
         setTimeout(function () { impact(function () { host.classList.remove("show"); }); }, 20);
       }, false);
     }
-    if (window.ChgMark && window.ChgMark.decorate) setTimeout(window.ChgMark.decorate, 100);
+    if (window.ChgMark && window.ChgMark.decorate) setTimeout(function(){ window.ChgMark.decorate(); syncDialogMarks(); }, 100);
   }
 
   function addSyncNote() { return; }
@@ -1097,7 +1139,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     });
   }
   function bind() {
-    tabs(); topNav();
+    tabs(); topNav(); bindCategoryMenus();
     if (kind !== "settings") addChips();
     new MutationObserver(function () { enhanceDialog(); addSyncNote(); }).observe(document.getElementById("baseline-dlg") || document.body, { attributes: true, attributeFilter: ["class", "style"] });
     addSyncNote(); setInterval(addSyncNote, 600);
