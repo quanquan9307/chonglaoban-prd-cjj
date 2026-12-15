@@ -293,6 +293,13 @@ body.proj-cat-open .chg-badge[data-dialog="0"]{display:none!important}
 .proj-sync-note{margin:10px 0 0;padding:8px 10px;border-left:3px solid #2f6fed;background:#f2f7ff;color:#3d5f91;font-size:12px;line-height:1.6;border-radius:0 6px 6px 0}
 
 body.proj-chain-dialog .chg-badge[data-dialog="0"]{display:none!important}
+
+.custom-pick{display:flex;gap:24px;padding:8px 0;font-size:14px}.custom-pick label{display:flex;align-items:center;gap:6px}
+
+body.proj-sync-open .chg-badge[data-dialog="0"]{display:none!important}
+#sync-branch-modal{z-index:99990}
+
+.plat-list{max-height:360px;overflow:auto;border:1px solid #eef1f6;border-radius:8px;padding:6px 10px}.plat-row{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid #f4f6fa;font-size:13px}.plat-row:last-child{border-bottom:0}.plat-row em{font-style:normal;color:#2f6fed;font-size:11px;margin-left:auto;background:#eef4ff;border:1px solid #dbe6ff;border-radius:8px;padding:0 6px}
 </style>
 <script>/* ===== 项目改动点登记：商品分类支持更多系统标签（商品服务 + 基础配置·连锁资料库） =====
  * 说明：同一项目覆盖两个菜单页面，items 用 module 字段区分；改动编号全局唯一。
@@ -549,6 +556,38 @@ window.PRD = {
           }
         },
         {
+          id: "改动-20", module: "基础配置 · 连锁资料库", kind: "new", page: "P-20",
+          pageName: "连锁资料库 · 商品/服务库 · 同步至分店", title: "一级分类同步至分店：分类名称和标签一并同步",
+          entry: "连锁资料库 → 商品库/服务库 → 一级分类右侧设置 → 同步至分店",
+          history: "已下发门店同步时同时更新分类名称和标签；门店侧资料库来源分类只读，门店自建分类不处理。",
+          prd: { 现状: "一级分类的同步至分店入口和弹窗没有明确同步分类标签。", 改动: "1. 点击一级分类的「同步至分店」打开门店选择弹窗。\n2. 同步时分类名称和分类标签一并同步到门店。\n3. 弹窗可选择全部门店/部分门店后提交。", 规则: "1. 只同步该分类已下发到的门店；门店侧来源=资料库分类只读。\n2. 分类标签随分类名称一起同步；门店自建分类不受影响。\n3. 同步失败进入待同步，可重试。" }
+        },
+        {
+          id: "改动-21", module: "基础配置 · 连锁资料库", kind: "new", page: "P-21",
+          pageName: "连锁资料库 · 商品/服务库 · 从平台库批量获取", title: "批量获取平台库并创建分类：自动打分类标签",
+          entry: "连锁资料库 → 商品库/服务库 → 批量新增 → 从平台库获取 → 选择分类 → 下一步",
+          mapping: [
+            ["平台商品分类：口服药 / 外用药品 / 注射类药品", "药品", "本次新建分类直接打标签"],
+            ["平台商品分类：麻醉药", "麻醉", "本次新建分类直接打标签"],
+            ["平台商品分类：疫苗", "疫苗", "本次新建分类直接打标签"],
+            ["平台商品分类：驱虫", "驱虫", "本次新建分类直接打标签"],
+            ["平台商品分类：医疗消耗品", "耗材", "本次新建分类直接打标签"],
+            ["平台商品分类：商品 / 通用物品 / 其他", "其他商品", "未匹配分类兜底"],
+            ["平台服务分类：检查目录 / 检测目录 / 显微镜目录", "化验", "本次新建分类直接打标签"],
+            ["平台服务分类：影像目录", "影像", "本次新建分类直接打标签"],
+            ["平台服务分类：处置目录", "处置", "本次新建分类直接打标签"],
+            ["平台服务分类：美容目录", "美容", "本次新建分类直接打标签"],
+            ["平台服务分类：其他", "其他服务", "未匹配分类兜底"]
+          ],
+          history: "仅对本次从平台库新创建的分类自动打标；已存在同名分类保留原标签，不覆盖。平台分类名称与标签的映射由技术维护；后续平台新增分类时按同一映射表补充，未匹配默认其他商品/其他服务。",
+          prd: {
+            现状: "从平台库批量获取并创建分类后，分类没有分类标签，需要再逐个设置。",
+            改动: "1. 批量选择平台库分类并创建本地分类时，新分类按平台分类名称自动打标签。\n2. 映射关系按上方商品/服务映射表执行；未匹配默认其他商品/其他服务。\n3. 已存在分类不覆盖原标签。",
+            规则: "1. 平台库分类 → 分类标签采用固定映射表，由技术维护配置；不在商家后台提供维护页面。\n2. 新建分类时直接写入标签；二级分类继续继承一级标签。\n3. 同一平台分类重复获取时按名称匹配已有分类，不重复创建、不覆盖标签。\n4. 列表和同步到门店时沿用该分类标签。",
+            影响: "平台库批量创建的分类开箱即有标签，商品/服务列表和报表可直接按标签统计。"
+          }
+        },
+        {
           id: "改动-13",
           module: "数据统计 · 销售报表",
           kind: "mixed",
@@ -688,7 +727,7 @@ window.PRD = {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "chg-badge" + (type === "changed" ? " changed" : "");
-      b.setAttribute("data-dialog", el.closest && el.closest("#dlg-cat, #baseline-dlg") ? "1" : "0");
+      b.setAttribute("data-dialog", el.closest && el.closest("#dlg-cat, #baseline-dlg, #sync-branch-modal, #platform-modal") ? "1" : "0");
       b.textContent = "查看说明";
       b.title = (type === "changed" ? "改动：" : "新增：") + item.title;
       b.addEventListener("click", (e) => {
@@ -984,6 +1023,36 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     if (btn) { btn.setAttribute("data-chg", kind === "svc" ? "改动-7" : "改动-6"); btn.setAttribute("data-chg-type", "changed"); }
   }
 
+  function openPlatformModal() {
+    var old = document.getElementById("platform-modal"); if (old) old.remove();
+    var names = kind === "svc" ? ["检查目录","检测目录","显微镜目录","影像目录","处置目录","美容目录","其他"] : ["口服药","麻醉药","疫苗","驱虫","外用药品","医疗消耗品","注射类药品","商品","通用物品","其他"];
+    var tags = kind === "svc" ? ["化验","化验","化验","影像","处置","美容","其他服务"] : ["药品","麻醉","疫苗","驱虫","药品","耗材","药品","其他商品","其他商品","其他商品"];
+    var d = document.createElement("div"); d.id = "platform-modal"; d.className = "chain-impact show";
+    d.innerHTML = '<div class="box"><h3>' + (kind === "svc" ? "从平台服务库获取" : "从平台药品库获取") + '</h3><div class="bd"><div class="plat-list">' +
+      names.map(function(n, i) { return '<label class="plat-row"><input type="checkbox" checked> <span>' + n + '</span><em>标签：' + tags[i] + '</em></label>'; }).join("") +
+      '</div></div><div class="ft"><button type="button" data-plat-cancel>取消</button><button type="button" class="primary" data-plat-next>下一步</button></div></div>';
+    document.body.appendChild(d);
+    var box = d.querySelector(".box"); if (box) { box.setAttribute("data-chg", "改动-21"); box.setAttribute("data-chg-type", "changed"); }
+    d.onclick = function (e) { if (e.target === d || e.target.closest("[data-plat-cancel]") || e.target.closest("[data-plat-next]")) d.remove(); };
+    if (window.ChgMark && window.ChgMark.decorate) setTimeout(window.ChgMark.decorate, 50);
+  }
+
+  function openSyncModal() {
+    var old = document.getElementById("sync-branch-modal");
+    if (old) old.remove();
+    var d = document.createElement("div");
+    d.id = "sync-branch-modal"; d.className = "chain-impact show";
+    d.innerHTML = '<div class="box"><h3>同步至分店</h3><div class="bd">' +
+      '<div class="custom-pick"><label><input type="radio" name="sync-store" checked> 全部门店</label><label><input type="radio" name="sync-store"> 部分门店</label></div>' +
+      '</div><div class="ft"><button type="button" data-sync-cancel>取消</button><button type="button" class="primary" data-sync-ok>提交</button></div></div>';
+    document.body.appendChild(d);
+    document.body.classList.add("proj-sync-open");
+    var box = d.querySelector(".box");
+    if (box) { box.setAttribute("data-chg", "改动-20"); box.setAttribute("data-chg-type", "changed"); }
+    d.onclick = function (e) { if (e.target === d || e.target.closest("[data-sync-cancel]") || e.target.closest("[data-sync-ok]")) { d.remove(); document.body.classList.remove("proj-sync-open"); } };
+    if (window.ChgMark && window.ChgMark.decorate) setTimeout(window.ChgMark.decorate, 50);
+  }
+
   function bindCategoryMenus() {
     var openMenu = null, openBtn = null;
     function close() {
@@ -1009,6 +1078,15 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
         if (e.target.closest(".el-dropdown-menu")) return;
         e.preventDefault(); e.stopPropagation(); show(btn, menu);
       });
+      [].slice.call(menu.querySelectorAll("li")).forEach(function (li) {
+        if (text(li) === "同步至分店" && !li.dataset.projSync) { li.dataset.projSync = "1"; li.addEventListener("click", function (e) { e.stopPropagation(); close(); openSyncModal(); }); }
+      });
+    });
+    [].slice.call(document.querySelectorAll("li")).forEach(function (li) {
+      var tx = text(li);
+      if ((tx.indexOf("从平台药品库获取") >= 0 || tx.indexOf("从平台服务库获取") >= 0) && !li.dataset.projPlat) {
+        li.dataset.projPlat = "1"; li.addEventListener("click", function (e) { e.stopPropagation(); openPlatformModal(); });
+      }
     });
     document.addEventListener("click", function (e) {
       if (e.target.closest(".el-dropdown-menu")) return;
@@ -1138,11 +1216,23 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
       if(s==="商品管理"){x.style.cursor="pointer";x.onclick=function(){location.href="commodity.html"}}
     });
   }
+  function markPlatformEntry() {
+    [].slice.call(document.querySelectorAll("button")).forEach(function (b) {
+      if ((text(b) === "批量新增商品" || text(b) === "批量新增服务") && !b.dataset.projPlatform) {
+        b.dataset.projPlatform = "1"; b.setAttribute("data-chg", "改动-21"); b.setAttribute("data-chg-type", "changed");
+      }
+    });
+    if (window.ChgMark && window.ChgMark.decorate) setTimeout(window.ChgMark.decorate, 80);
+  }
+
   function bind() {
-    tabs(); topNav(); bindCategoryMenus();
+    tabs(); topNav(); bindCategoryMenus(); markPlatformEntry();
     if (kind !== "settings") addChips();
     new MutationObserver(function () { enhanceDialog(); addSyncNote(); }).observe(document.getElementById("baseline-dlg") || document.body, { attributes: true, attributeFilter: ["class", "style"] });
     addSyncNote(); setInterval(addSyncNote, 600);
+    var params = new URLSearchParams(location.search);
+    if (params.get("sync") === "1" || params.get("chg") === "改动-20") setTimeout(openSyncModal, 500);
+    if (params.get("platform") === "1") setTimeout(openPlatformModal, 500);
     document.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       if (text(b) === "新建分类") setTimeout(enhanceDialog, 250);
@@ -1170,15 +1260,15 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     "改动-4": "service.html", "改动-5": "product-add.html",
     "改动-6": "chain-chainware.html", "改动-7": "chain-service.html",
     "改动-8": "chain-chainware.html", "改动-9": "chain-service.html",
-    "改动-10": "chain-chainware.html", "改动-11": "chain-service.html",
+    "改动-10": "chain-chainware.html", "改动-11": "chain-service.html", "改动-20": "chain-chainware.html", "改动-21": "chain-chainware.html",
     "改动-13": "sales.html", "改动-14": "sales.html", "改动-15": "diag-visit.html", "改动-16-1": "diag-cashier.html", "改动-16": "diag-printset.html", "改动-17": "commodity.html", "改动-18": "new-store-init.html", "改动-19": "new-store-init-service.html"
   };
   var CURRENT = {
     "commodity.html": ["改动-1", "改动-3", "改动-17"],
     "service.html": ["改动-2", "改动-4", "改动-17"],
     "product-add.html": ["改动-5"],
-    "chain-chainware.html": ["改动-6", "改动-8", "改动-10"],
-    "chain-service.html": ["改动-7", "改动-9", "改动-11"],
+    "chain-chainware.html": ["改动-6", "改动-8", "改动-10", "改动-20", "改动-21"],
+    "chain-service.html": ["改动-7", "改动-9", "改动-11", "改动-20", "改动-21"],
         "sales.html": ["改动-13", "改动-14"],
     "diag-register.html": ["改动-15"], "diag-hospital.html": ["改动-15"], "diag-record.html": ["改动-15"], "diag-visit.html": ["改动-15"], "diag-settle.html": ["改动-15"], "diag-order-detail.html": ["改动-15"], "diag-printset.html": ["改动-16"], "diag-cashier.html": ["改动-16", "改动-16-1"], "new-store-init.html": ["改动-18"], "new-store-init-service.html": ["改动-19"]
   };
@@ -1276,6 +1366,15 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
       } else if (id === "改动-8" || id === "改动-9") {
         var chip = document.querySelector('[data-chg="' + id + '"]');
         if (chip) chip.scrollIntoView({ block: "center" });
+      } else if (id === "改动-21") {
+        setTimeout(function () {
+          var panel = document.getElementById("chg-panel");
+          if (panel && !panel.classList.contains("show")) { var en = document.querySelector("#chg-entry .chg-entry-btn"); if (en) en.click(); }
+          setTimeout(function () {
+            var item = document.querySelector('#chg-panel .chg-item[data-goto="改动-21"]');
+            if (item) { item.scrollIntoView({ block: "center" }); item.classList.add("current"); }
+          }, 180);
+        }, 620);
       }
       return;
     }
