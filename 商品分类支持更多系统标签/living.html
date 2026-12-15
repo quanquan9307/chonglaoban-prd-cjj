@@ -327,7 +327,10 @@ body.proj-has-entry .clb-nav{padding-top:44px}
 
 
 .proj-tag-btn{position:relative}
-.proj-tag-btn .rec{position:absolute;top:-16px;right:-4px;background:#f0a020;color:#fff;font-style:normal;font-size:10px;line-height:14px;padding:0 4px;border-radius:7px;white-space:nowrap}</style>
+.proj-tag-btn .rec{position:absolute;top:-16px;right:-4px;background:#f0a020;color:#fff;font-style:normal;font-size:10px;line-height:14px;padding:0 4px;border-radius:7px;white-space:nowrap}
+/* 新建/编辑分类弹窗打开时，只保留弹窗内说明入口 */
+body.proj-cat-open .chg-badge[data-dialog="0"]{display:none!important}
+</style>
 <script>window.__GOODS_KIND__="";window.__CHG_IDS__=[];</script>
 <script>/* 商品服务静态页：项目改动注入（标签 chip / 分类标签字段 / 处方触发 / 导航） */
 (function () {
@@ -474,6 +477,7 @@ body.proj-has-entry .clb-nav{padding-top:44px}
     var form = host.querySelector("form");
     if (!wrap || !form) return;
     var nameInput = host.querySelector("input.el-input__inner");
+    if (nameInput && !nameInput.dataset.projRecName) { nameInput.dataset.projRecName = "1"; nameInput.setAttribute("data-chg", kind === "svc" ? "改动-2" : "改动-1"); nameInput.setAttribute("data-chg-type", "changed"); }
     var name = nameInput ? nameInput.value.trim() : "";
     var title = textOf(wrap.querySelector(".el-dialog__title"));
     var key = kind + "|" + title + "|" + name;
@@ -519,10 +523,17 @@ body.proj-has-entry .clb-nav{padding-top:44px}
     if (window.ChgMark && window.ChgMark.decorate) setTimeout(window.ChgMark.decorate, 30);
   }
 
+  function syncDialogMarks() {
+    var host = document.getElementById("dlg-cat");
+    var open = !!(host && host.offsetParent !== null && host.style.display !== "none");
+    document.body.classList.toggle("proj-cat-open", open);
+  }
+
   function bindDialogObserver(kind) {
     var host = document.getElementById("dlg-cat");
     if (!host) return;
-    new MutationObserver(function () { enhanceDialog(kind); }).observe(host, { attributes: true, attributeFilter: ["style"] });
+    new MutationObserver(function () { enhanceDialog(kind); syncDialogMarks(); }).observe(host, { attributes: true, attributeFilter: ["style"] });
+    syncDialogMarks();
     // 提交后同步分类树 chip
     document.addEventListener("click", function (e) {
       var b = e.target.closest("#dlg-cat button");
