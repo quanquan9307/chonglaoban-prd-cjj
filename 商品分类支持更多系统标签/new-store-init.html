@@ -517,14 +517,14 @@ window.PRD = {
           pageName: "商品服务 · 商品管理 · 新店分类初始化", title: "商品分类初始化：8 个一级 / 40 个二级",
           entry: "商品服务 → 商品管理 → 新店分类初始化",
           history: "只在商品分类为空的新店或清空店铺数据后初始化；已有商品分类不覆盖。初始化分类可编辑、可删除。",
-          prd: { 现状: "新店商品分类为空，商家需要从零建分类。", 改动: "1. 初始化药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品 8 个一级分类及 40 个二级分类。\\n2. 一级名称=分类标签，二级标签继承一级且只读。\\n3. 分类树蓝色框选本次初始化数据。", 规则: "1. 仅新店或清空店铺后触发；已有分类不覆盖。\\n2. 一级标签可改并同步全部二级；二级标签只读；二级名称可改。\\n3. 可新增/删除二级，删除一级级联删除；重复初始化幂等。\\n4. 麻醉标签含 3 个二级：麻醉药品/麻醉耗材/麻醉监护。", 影响: "商品分类开箱即用，标签完整，报表可直接归集。" }
+          prd: { 现状: "新店商品分类为空，商家需要从零建分类。", 改动: "1. 初始化药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品 8 个一级分类及 40 个二级分类。\\n2. 一级名称=分类标签，二级标签继承一级且只读。\\n3. 分类树蓝色框选本次初始化数据。", 规则: "1. 仅新店或清空店铺后触发；已有分类不覆盖。\\n2. 一级标签可改并同步全部二级；二级标签只读；二级名称可改。\\n3. 可新增/删除二级，删除一级级联删除；重复初始化幂等。\\n4. 麻醉标签含 3 个二级：麻醉药品/麻醉耗材/麻醉监护。\n5. 按店铺类型初始化：宠物店仅初始化食品/用品/其他商品 3 个一级（17 个二级），不包含医疗分类；医院店初始化全部 8 个一级（40 个二级），医疗分类优先排列在前。", 影响: "商品分类开箱即用，标签完整，报表可直接归集。" }
         },
         {
           id: "改动-19", module: "商品服务", kind: "new", page: "P-19",
           pageName: "商品服务 · 服务管理 · 新店分类初始化", title: "服务分类初始化：8 个一级 / 39 个二级",
           entry: "商品服务 → 服务管理 → 新店分类初始化",
           history: "只在服务分类为空的新店或清空店铺数据后初始化；已有服务分类不覆盖。初始化分类可编辑、可删除。",
-          prd: { 现状: "新店服务分类为空，商家需要从零建分类。", 改动: "1. 初始化化验/影像/处置/手术/住院护理/洗护/美容/其他服务 8 个一级分类及 39 个二级分类。\\n2. 一级名称=分类标签，二级标签继承一级且只读。\\n3. 分类树蓝色框选本次初始化数据。", 规则: "1. 仅新店或清空店铺后触发；已有分类不覆盖。\\n2. 一级标签可改并同步全部二级；二级标签只读；二级名称可改。\\n3. 可新增/删除二级，删除一级级联删除；重复初始化幂等。", 影响: "服务分类开箱即用，标签完整，报表可直接归集。" }
+          prd: { 现状: "新店服务分类为空，商家需要从零建分类。", 改动: "1. 初始化化验/影像/处置/手术/住院护理/洗护/美容/其他服务 8 个一级分类及 39 个二级分类。\\n2. 一级名称=分类标签，二级标签继承一级且只读。\\n3. 分类树蓝色框选本次初始化数据。", 规则: "1. 仅新店或清空店铺后触发；已有分类不覆盖。\\n2. 一级标签可改并同步全部二级；二级标签只读；二级名称可改。\\n3. 可新增/删除二级，删除一级级联删除；重复初始化幂等。\n4. 按店铺类型初始化：宠物店仅初始化洗护/美容/其他服务 3 个一级（13 个二级），不包含医疗分类；医院店初始化全部 8 个一级（39 个二级），医疗分类优先排列在前。", 影响: "服务分类开箱即用，标签完整，报表可直接归集。" }
         },
         {
           id: "改动-6",
@@ -1609,13 +1609,18 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
 })();
 </script>
 <style>/* 新店分类初始化：仅给真实分类树加蓝色改动框 */
-.list-container-inner[data-chg]{outline:2px solid #2f6fed;outline-offset:-2px;background:#f7faff;border-radius:6px}
+.list-container-inner[data-chg]{outline:2px solid #2f6fed;outline-offset:-2px;background:#f7faff;border-radius:6px;box-shadow:inset 0 0 0 2px #2f6fed}
 .proj-init-children{padding-left:0}
 .list-container-inner .cat-tag{background:#2f6fed;border-color:#2f6fed;color:#fff}
-
-.list-container-inner[data-chg]{box-shadow:inset 0 0 0 2px #2f6fed}
+.proj-init-storebar{display:flex;align-items:center;gap:6px;padding:6px 8px;font-size:12px;color:#5d6577;background:#fff;border:1px solid #e8edf3;border-radius:6px;margin:2px 0 6px}
+.proj-init-storebar button{border:1px solid #d8e0e6;background:#fff;border-radius:12px;font-size:11px;padding:2px 9px;color:#5d6577;cursor:pointer;font-family:inherit}
+.proj-init-storebar button.on{background:#2f6fed;border-color:#2f6fed;color:#fff}
+.proj-init-children .goods-type{height:auto!important;white-space:normal!important}
+.proj-init-children .cat-title,.proj-init-children .cat-name-wrap{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:inline!important}
+.list-container-inner .goods-type{height:auto!important}
+.list-container-inner .cat-title{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 </style>
-<script>/* 新店分类初始化：复用线上分类树 DOM 结构，在真实列表内展示初始化数据 */
+<script>/* 新店分类初始化：复用线上分类树 DOM 结构，按店铺类型展示初始化数据 */
 (function () {
   var KIND = location.pathname.indexOf("new-store-init-service") >= 0 ? "svc" : "goods";
   var DATA = KIND === "svc" ? [
@@ -1637,10 +1642,13 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     ["用品", ["清洁/除臭","美容工具","出行/牵引","玩具","窝垫","餐具水具","服饰"]],
     ["其他商品", ["卡券/服务商品","赠品","其他"]]
   ];
+  var NON_MED = KIND === "svc" ? ["洗护","美容","其他服务"] : ["食品","用品","其他商品"];
+  var storeType = new URLSearchParams(location.search).get("store") || "hospital";
+  if (storeType !== "shop") storeType = "hospital";
 
   function setTitle(wrap, text) {
     var t = wrap.querySelector(".cat-title");
-    if (t) { t.textContent = text; t.title = text; }
+    if (t) { t.textContent = text; t.title = text; t.style.whiteSpace = "normal"; }
   }
   function setTag(wrap, text) {
     var t = wrap.querySelector(".cat-title");
@@ -1666,40 +1674,59 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     });
     if (childTpl) childTpl = childTpl.closest("div[data-v]") || null;
 
-    tree.innerHTML = "";
     tree.setAttribute("data-chg", "改动-18");
     tree.setAttribute("data-chg-type", "changed");
 
-    DATA.forEach(function (g, gi) {
-      var row = rowTpl.cloneNode(true), btn = row.querySelector("button.goods-type");
-      show(row); if (btn) btn.style.marginLeft = "0px";
-      row.querySelectorAll("[data-chg]").forEach(function(x){x.removeAttribute("data-chg");x.removeAttribute("data-chg-type");x.classList.remove("chg-mark");});
-      setTitle(row, g[0]); setTag(row, g[0]);
-      var caret = row.querySelector(".el-icon-caret-right");
-      if (caret) caret.style.display = "";
-      var box = document.createElement("div");
-      box.className = "proj-init-children";
-      box.style.display = gi === 0 ? "block" : "none";
-      g[1].forEach(function (c) {
-        var cr = childTpl ? childTpl.cloneNode(true) : rowTpl.cloneNode(true);
-        show(cr);
-        cr.querySelectorAll("[data-chg]").forEach(function(x){x.removeAttribute("data-chg");x.removeAttribute("data-chg-type");x.classList.remove("chg-mark");});
-        var cb = cr.querySelector("button.goods-type");
-        if (cb) cb.style.marginLeft = "20px";
-        var dd = cr.querySelector(".el-dropdown"); if (dd) dd.remove();
-        setTitle(cr, c); setTag(cr, g[0]);
-        box.appendChild(cr);
+    var bar = document.createElement("div");
+    bar.className = "proj-init-storebar";
+    bar.innerHTML = '<span>新店类型：</span><button type="button" data-store="hospital">医院店</button><button type="button" data-store="shop">宠物店</button>';
+    tree.parentNode.insertBefore(bar, tree);
+
+    function render() {
+      tree.innerHTML = "";
+      var list = storeType === "shop" ? DATA.filter(function (g) { return NON_MED.indexOf(g[0]) >= 0; }) : DATA;
+      bar.querySelectorAll("[data-store]").forEach(function (b) {
+        b.classList.toggle("on", b.getAttribute("data-store") === storeType);
       });
-      tree.appendChild(row); tree.appendChild(box);
-      if (btn) {
-        btn.addEventListener("click", function (e) {
-          if (e.target.closest(".el-dropdown")) return;
-          box.style.display = box.style.display === "none" ? "block" : "none";
-          if (caret) caret.style.transform = box.style.display === "none" ? "rotate(0deg)" : "rotate(90deg)";
+      list.forEach(function (g, gi) {
+        var row = rowTpl.cloneNode(true), btn = row.querySelector("button.goods-type");
+        show(row); if (btn) btn.style.marginLeft = "0px";
+        row.querySelectorAll("[data-chg]").forEach(function(x){x.removeAttribute("data-chg");x.removeAttribute("data-chg-type");x.classList.remove("chg-mark");});
+        setTitle(row, g[0]); setTag(row, g[0]);
+        var caret = row.querySelector(".el-icon-caret-right");
+        if (caret) caret.style.display = "";
+        var box = document.createElement("div");
+        box.className = "proj-init-children";
+        box.style.display = gi === 0 ? "block" : "none";
+        g[1].forEach(function (c) {
+          var cr = childTpl ? childTpl.cloneNode(true) : rowTpl.cloneNode(true);
+          show(cr);
+          cr.querySelectorAll("[data-chg]").forEach(function(x){x.removeAttribute("data-chg");x.removeAttribute("data-chg-type");x.classList.remove("chg-mark");});
+          var cb = cr.querySelector("button.goods-type");
+          if (cb) cb.style.marginLeft = "20px";
+          var dd = cr.querySelector(".el-dropdown"); if (dd) dd.remove();
+          setTitle(cr, c); setTag(cr, g[0]);
+          box.appendChild(cr);
         });
-      }
+        tree.appendChild(row); tree.appendChild(box);
+        if (btn) {
+          btn.addEventListener("click", function (e) {
+            if (e.target.closest(".el-dropdown")) return;
+            box.style.display = box.style.display === "none" ? "block" : "none";
+            if (caret) caret.style.transform = box.style.display === "none" ? "rotate(0deg)" : "rotate(90deg)";
+          });
+        }
+      });
+      if (window.ChgMark && window.ChgMark.decorate) setTimeout(window.ChgMark.decorate, 100);
+    } 
+
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-store]");
+      if (!b) return;
+      storeType = b.getAttribute("data-store");
+      render();
     });
-    if (window.ChgMark && window.ChgMark.decorate) setTimeout(window.ChgMark.decorate, 100);
+    render();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
