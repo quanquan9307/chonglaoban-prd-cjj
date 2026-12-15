@@ -714,11 +714,11 @@ window.PRD = {
           pageName: "诊疗管理 · 挂号/住院/病历/诊疗结算/订单详情 · 缴费单",
           title: "缴费单打印：新增「按分类标签合并打印」配置",
           entry: "诊疗管理 / 店面业务 → 挂号就诊 / 住院管理 / 病历管理 / 诊疗结算 / 订单详情 → 选择打印 → 缴费单 → 打印配置 → 按分类标签合并打印",
-          history: "缴费单打印原有「同项合并打印」配置保持不变；新增「按分类标签合并打印」后，仅改变缴费单打印预览的项目归类与合计展示，不改变收费明细、订单金额和历史账单。默认不勾选，按原样逐项打印。",
+          history: "缴费单打印原有「同项合并打印」配置保持不变；新增「按分类标签合并打印」后，仅改变缴费单打印预览的项目归类与合计展示，不改变收费明细、订单金额和历史账单。首次默认不勾选；用户切换后记住上一次状态，只影响后续打印预览。",
           prd: {
             现状: "缴费单打印配置只有「同项合并打印」；票据项目按收费项目逐项展示，无法按分类标签合并。",
             改动: "在缴费单打印配置中新增「按分类标签合并打印」勾选项；勾选后按分类标签聚合展示项目与金额，不勾选时保持原逐项打印。",
-            规则: "分类标签取自分类配置；同标签跨项目合并；挂号/药品/耗材/化验/影像等按标签展示；与「同项合并打印」互斥，勾选一项自动取消另一项；合计金额与原明细一致；默认不勾选；取消勾选恢复逐项。",
+            规则: "1. 分类标签取自分类配置；同标签跨项目合并；挂号/药品/耗材/化验/影像等按标签展示。\\n2. 按分类标签合并后，不再展示单价、折后价列；项目名称不展示「合并N项」；数量=合并项目的数量之和，小计=合并项目的小计之和。\\n3. 与「同项合并打印」互斥，勾选一项自动取消另一项；合计金额与原明细一致；取消勾选恢复逐项。\\n4. 首次打开打印弹窗默认未勾选；用户勾选或取消后，记住当前门店+当前操作员上一次的状态，下次打开打印弹窗自动回显并应用；历史缴费单不因偏好改变而重算。",
             影响: "缴费单可按分类标签汇总，便于前台与客户快速核对；不影响收费明细、订单金额和历史账单。"
           }
         },
@@ -1433,10 +1433,22 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     }
   }
 
+  function focusChangeItem(id) {
+    setTimeout(function () {
+      var panel = document.getElementById("chg-panel");
+      if (panel && !panel.classList.contains("show")) { var en = document.querySelector("#chg-entry .chg-entry-btn"); if (en) en.click(); }
+      setTimeout(function () {
+        var item = document.querySelector('#chg-panel .chg-item[data-goto="' + id + '"]');
+        if (item) item.scrollIntoView({ block: "center" });
+      }, 220);
+    }, 650);
+  }
+
   /* 跨页跳转后在目标页打开/定位对应功能 */
   function query() {
     var id = new URLSearchParams(location.search).get("chg");
     if (!id) return;
+    focusChangeItem(id);
     if (PAGE === "commodity.html" || PAGE === "service.html" || PAGE === "product-add.html") {
       // 商品服务注入脚本已处理 ?chg
       if (window.__PROJ_GOTO__ && window.__PROJ_GOTO__ === go) {
@@ -1452,15 +1464,6 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
       } else if (id === "改动-8" || id === "改动-9") {
         var chip = document.querySelector('[data-chg="' + id + '"]');
         if (chip) chip.scrollIntoView({ block: "center" });
-      } else if (id === "改动-21") {
-        setTimeout(function () {
-          var panel = document.getElementById("chg-panel");
-          if (panel && !panel.classList.contains("show")) { var en = document.querySelector("#chg-entry .chg-entry-btn"); if (en) en.click(); }
-          setTimeout(function () {
-            var item = document.querySelector('#chg-panel .chg-item[data-goto="改动-21"]');
-            if (item) { item.scrollIntoView({ block: "center" }); item.classList.add("current"); }
-          }, 180);
-        }, 620);
       }
       return;
     }
