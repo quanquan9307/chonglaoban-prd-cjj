@@ -985,6 +985,40 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     if (btn) { btn.setAttribute("data-chg", kind === "svc" ? "改动-7" : "改动-6"); btn.setAttribute("data-chg-type", "changed"); }
   }
 
+  function bindCategoryMenus() {
+    var openMenu = null, openBtn = null;
+    function close() {
+      if (openMenu) { openMenu.style.display = "none"; openMenu.style.position = ""; openMenu.style.zIndex = ""; }
+      if (openBtn) openBtn.classList.remove("proj-menu-open");
+      openMenu = null; openBtn = null;
+    }
+    function show(btn, menu) {
+      if (openMenu === menu) { close(); return; }
+      close();
+      var r = btn.getBoundingClientRect();
+      menu.style.display = "block"; menu.style.visibility = "visible"; menu.style.position = "fixed";
+      menu.style.left = Math.max(8, r.right - 190) + "px"; menu.style.top = (r.bottom + 2) + "px";
+      menu.style.zIndex = "99999"; menu.style.background = "#fff"; menu.style.boxShadow = "0 4px 16px rgba(0,0,0,.25)";
+      openMenu = menu; openBtn = btn; btn.classList.add("proj-menu-open");
+    }
+    [].slice.call(document.querySelectorAll("button.goods-type")).forEach(function (btn) {
+      if (!btn.querySelector(".el-dropdown")) return;
+      var menu = btn.querySelector(".el-dropdown-menu");
+      if (!menu || btn.dataset.projMenu) return;
+      btn.dataset.projMenu = "1";
+      btn.addEventListener("click", function (e) {
+        if (e.target.closest(".el-dropdown-menu")) return;
+        e.preventDefault(); e.stopPropagation(); show(btn, menu);
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (e.target.closest(".el-dropdown-menu")) return;
+      if (openMenu && openMenu.contains(e.target)) return;
+      if (openBtn && openBtn.contains(e.target)) return;
+      close();
+    });
+  }
+
   function impact(cb) {
     var old = document.getElementById("chain-impact");
     if (old) old.remove();
@@ -1106,7 +1140,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     });
   }
   function bind() {
-    tabs(); topNav();
+    tabs(); topNav(); bindCategoryMenus();
     if (kind !== "settings") addChips();
     new MutationObserver(function () { enhanceDialog(); addSyncNote(); }).observe(document.getElementById("baseline-dlg") || document.body, { attributes: true, attributeFilter: ["class", "style"] });
     addSyncNote(); setInterval(addSyncNote, 600);
