@@ -259,7 +259,10 @@ body.proj-has-entry .clb-nav{padding-top:44px}
 
 
 .proj-tag-btn{position:relative}
-.proj-tag-btn .rec{position:absolute;top:-16px;right:-4px;background:#f0a020;color:#fff;font-style:normal;font-size:10px;line-height:14px;padding:0 4px;border-radius:7px;white-space:nowrap}</style>
+.proj-tag-btn .rec{position:absolute;top:-16px;right:-4px;background:#f0a020;color:#fff;font-style:normal;font-size:10px;line-height:14px;padding:0 4px;border-radius:7px;white-space:nowrap}
+/* 新建/编辑分类弹窗打开时，只保留弹窗内说明入口 */
+body.proj-cat-open .chg-badge[data-dialog="0"]{display:none!important}
+</style>
 <style>/* 连锁资料库项目静态页注入 */
 .cat-tag{display:inline-flex;align-items:center;font-size:10px;line-height:16px;color:#5b7ad1;background:#eef4ff;border:1px solid #dbe6ff;border-radius:3px;padding:0 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
 .proj-tag-field{display:flex;align-items:flex-start;margin:0 0 18px 0;font-size:14px;color:#374455}
@@ -319,7 +322,7 @@ window.PRD = {
           history: "上线时执行一次性回填脚本，把存量分类的 medicine_type 映射为 tag；medicine_type 字段保留只读至少 1 个版本，用于回滚和核对。存量商品/服务不逐条写标签，统一继承分类标签；历史订单/报表不重算，标签维度从上线日开始统计，如需追溯用「分类 → 标签」映射表关联旧数据。回填脚本幂等、可重跑，失败可整体回滚。",
           prd: {
             现状: "分类弹窗只有「标记为药品」复选框；勾选后才出现 4 个药品子类型，无法表达耗材、食品、用品等品类；分类树只显示分类名和「库」标识。",
-            改动: "1. 移除「标记为药品」复选框及 4 个药品子类型。\\n2. 改为 8 个系统标签单选：药品 / 耗材 / 疫苗 / 驱虫 / 麻醉 / 食品 / 用品 / 其他商品。\\n3. 新建分类时按名称推荐标签并自动选中，可修改。\\n4. 无匹配时默认「其他商品」，医疗类标签提示核对。",
+            改动: "1. 移除「标记为药品」复选框及 4 个药品子类型。\\n2. 改为 8 个系统标签单选：药品 / 耗材 / 疫苗 / 驱虫 / 麻醉 / 食品 / 用品 / 其他商品。\\n3. 分类名称输入框标蓝；输入/修改名称时实时推荐标签并自动选中，可修改。\\n4. 无匹配时默认「其他商品」，医疗类标签提示核对。",
             规则: "1. 标签必选 1 个；编辑分类时回显原标签；分类树每行展示标签 chip；商品不单独存标签，继承分类标签。\\n2. 推荐匹配顺序：别名精确匹配 → 关键词匹配（按优先级，长关键词优先）→ 无匹配默认其他。\\n3. 商品关键词：药品（药/处方药/非处方药/药品/口服/注射/输液/外用/片剂/胶囊/处方/抗生素/消炎/止痛/消化/心血管/泌尿/镇静）；麻醉（麻醉）；耗材（耗材/纱布/针头/棉签/绷带/注射器/输液器/手术包/防护）；疫苗（疫苗/免疫/狂犬）；驱虫（驱虫）；食品（食品/零食/粮/罐头/冻干/湿粮/猫条/营养/洁齿）；用品（用品/砂/玩具/清洁/箱包/服饰/服装/饰品/窝/牵引/水杯/除臭/美容工具）。\\n4. 关键词表由技术维护在后台配置表/常量表中，不做商家可见的后台维护页面；新增关键词由技术加一条记录（商品/服务、标签、关键词、优先级、启用），发布后生效。",
             影响: "商品编辑页「处方药/非处方药」改由标签=药品触发；分类树展示标签 chip；销售报表可按标签归类；后续新增关键词由技术维护配置表。"
           }
@@ -340,7 +343,7 @@ window.PRD = {
           history: "上线时一次性回填存量服务分类的 tag；task_type 保留只读至少 1 个版本。化验/影像任务生成逻辑改为读取标签；已生成的历史任务不改类型，按任务原类型展示。回填脚本幂等、可重跑，失败回滚。",
           prd: {
             现状: "分类弹窗只有「生成检验任务」复选框，勾选后只能二选一：生成化验任务 / 生成影像任务；洗护、美容、手术、护理等语义无法表达。",
-            改动: "1. 移除「生成检验任务」复选框及化验/影像二选一。\\n2. 改为 8 个系统标签单选：化验 / 影像 / 处置 / 手术 / 住院护理 / 洗护 / 美容 / 其他服务。\\n3. 新建分类时按名称推荐标签并自动选中，可修改。\\n4. 无匹配时默认「其他服务」，医疗类标签提示核对。",
+            改动: "1. 移除「生成检验任务」复选框及化验/影像二选一。\\n2. 改为 8 个系统标签单选：化验 / 影像 / 处置 / 手术 / 住院护理 / 洗护 / 美容 / 其他服务。\\n3. 分类名称输入框标蓝；输入/修改名称时实时推荐标签并自动选中，可修改。\\n4. 无匹配时默认「其他服务」，医疗类标签提示核对。",
             规则: "1. 标签必选 1 个；编辑时回显；标签决定服务进入哪种任务流；服务继承分类标签。\\n2. 推荐匹配顺序：别名精确匹配 → 关键词匹配（按优先级，长关键词优先）→ 无匹配默认其他。\\n3. 服务关键词：化验（化验/检验/血常规/生化/尿检/便检/传染病/镜检/耳道）；影像（影像/B超/X光/拍片/内窥镜）；处置（处置/治疗/输液/注射/清创/导尿/灌肠/雾化）；手术（手术/绝育/骨科/口腔/眼科）；住院护理（护理/住院/术后/特护/ICU）；洗护（洗护/洗澡/药浴/SPA/局部清洁）；美容（美容/造型/剪毛/染色）。\\n4. 关键词表由技术维护在后台配置表/常量表中，不做商家后台页面；新增关键词由技术加记录（服务/标签/关键词/优先级/启用），发布后生效。",
             影响: "化验/影像任务生成逻辑改为读取分类标签；报表可按标签归类服务收入；后续关键词由技术维护配置表。"
           }
@@ -684,6 +687,7 @@ window.PRD = {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "chg-badge" + (type === "changed" ? " changed" : "");
+      b.setAttribute("data-dialog", el.closest && el.closest("#dlg-cat") ? "1" : "0");
       b.textContent = "查看说明";
       b.title = (type === "changed" ? "改动：" : "新增：") + item.title;
       b.addEventListener("click", (e) => {
