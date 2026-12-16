@@ -501,6 +501,50 @@ window.PRD = {
           history: "收银台打印小票读取打印设置；关闭时逐项打印，开启时按标签合并；不改变结账明细和支付记录。",
           prd: { 现状: "收银台打印小票按商品逐项展示。", 改动: "1. 读取「按分类标签合并打印」设置；开启后按分类标签合并展示小票。\n2. 列头为分类标签/数量/小计，隐藏零售价/折扣价。\n3. 示例覆盖商品/服务各 8 个标签及挂号/寄养/活体系统项目类别。", 规则: "1. 数量=合并项目数量之和，小计=合并项目小计之和；列头不再展示单价/折后价。\n2. 挂号统计挂号费用，寄养统计寄养房费，活体统计活体金额；分类标签统计对应项目金额；住院护理标签=对应项目金额+住院房费。\n3. 与打印设置同口径；不影响结账明细、支付记录。", 影响: "收银台打印小票按标签汇总，便于核对；金额口径与缴费单、数据统计一致。" }
         },
+
+
+        {
+          id: "改动-22", module: "商品服务", platform: "mobile", kind: "changed", page: "P-22",
+          pageName: "移动端 · 商品服务 · 商品分类管理列表", title: "移动端商品分类列表：卡片展示分类标签",
+          entry: "移动端 → 商品服务 → 分类管理",
+          history: "移动端分类列表和卡片布局保持不变，仅在卡片上展示分类标签；不影响已有分类交互。",
+          prd: { 现状: "移动端分类列表只展示分类名、图标和子分类数，看不出标签。", 改动: "1. 分类列表卡片增加分类标签展示。\n2. 保留现有搜索、排序、子分类数、点击进入编辑的交互。\n3. 列表页面不改为弹窗，仍沿用页面跳转。", 规则: "1. 标签来自分类配置；列表只展示标签，不支持点击标签。\n2. 列表本身是现有功能，仅标签展示为新增加内容；不整体标新。\n3. 子分类数量、搜索、排序、点击分类进入编辑保持现状。", 影响: "移动端列表可识别分类标签，和 PC 分类列表标签口径一致。" }
+        },
+        {
+          id: "改动-23", module: "商品服务", platform: "mobile", kind: "mixed", page: "P-23",
+          pageName: "移动端 · 商品服务 · 新增/编辑商品分类", title: "移动端新增/编辑商品分类：分类标签与名称推荐",
+          entry: "移动端 → 商品服务 → 分类管理 → 新增分类/点击分类",
+          history: "移动端新建分类仍以独立页面展示，不改成弹窗；保留原有页面返回、名称、图标等交互。",
+          prd: { 现状: "移动端新增分类只有分类名称、是否为药品、分类图标；无法选择系统标签。", 改动: "1. 用 8 个分类标签单选替换「是否为药品」。\n2. 分类名称输入框标蓝；输入名称实时推荐标签并自动选中。\n3. 无匹配默认其他商品；分类标签为新增内容。\n4. 编辑分类回显当前标签；完成后返回分类列表。", 规则: "1. 标签：药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品；必选 1 个。\n2. 匹配顺序同 PC：别名精确 → 关键词（优先级/长词优先）→ 默认其他商品。\n3. 新建/编辑都是页面跳转，不改用弹窗；返回按钮回到列表。\n4. 子分类标签继承一级且只读；导入创建分类同样按名称推荐。", 影响: "移动端可以按统一标签规则新建/编辑本地商品分类。" }
+        },
+        {
+          id: "改动-24", module: "商品服务", platform: "mobile", kind: "changed", page: "P-24",
+          pageName: "移动端 · 商品服务 · 服务分类管理列表", title: "移动端服务分类列表：卡片展示分类标签",
+          entry: "移动端 → 商品服务 → 服务分类管理",
+          history: "移动端服务分类列表和卡片布局保持不变，仅在卡片上展示分类标签；不影响已有分类交互。",
+          prd: { 现状: "移动端服务分类列表只展示分类名、图标和子分类数，看不出标签。", 改动: "1. 服务分类列表卡片增加分类标签展示。\n2. 保留现有搜索、排序、子分类数、点击进入编辑的交互。\n3. 列表页面不改为弹窗，仍沿用页面跳转。", 规则: "1. 标签来自服务分类配置；列表只展示标签，不支持点击标签。\n2. 列表本身是现有功能，仅标签展示为新增加内容；不整体标新。\n3. 子分类数量、搜索、排序、点击分类进入编辑保持现状。", 影响: "移动端服务分类列表可识别标签，和 PC 口径一致。" }
+        },
+        {
+          id: "改动-25", module: "商品服务", platform: "mobile", kind: "mixed", page: "P-25",
+          pageName: "移动端 · 商品服务 · 新增/编辑服务分类", title: "移动端新增/编辑服务分类：分类标签与名称推荐",
+          entry: "移动端 → 商品服务 → 服务分类管理 → 新增分类/点击分类",
+          history: "移动端新建服务分类仍以独立页面展示，不改成弹窗；保留原有页面返回、名称、图标等交互。",
+          prd: { 现状: "移动端新增服务分类不能选择系统标签。", 改动: "1. 用 8 个服务分类标签单选替换旧检验任务勾选。\n2. 分类名称输入框标蓝；输入名称实时推荐标签并自动选中。\n3. 无匹配默认其他服务；分类标签为新增内容。\n4. 编辑分类回显当前标签；完成后返回分类列表。", 规则: "1. 标签：化验/影像/处置/手术/住院护理/洗护/美容/其他服务；必选 1 个。\n2. 匹配顺序同 PC：别名精确 → 关键词（优先级/长词优先）→ 默认其他服务。\n3. 新建/编辑都是页面跳转，不改用弹窗；返回按钮回到列表。\n4. 子分类标签继承一级且只读；导入创建分类同样按名称推荐。", 影响: "移动端可以按统一标签规则新建/编辑本地服务分类。" }
+        },
+        {
+          id: "改动-26", module: "基础配置 · 打印设置", platform: "mobile", kind: "new", page: "P-26",
+          pageName: "移动端 · 收银台小票设置", title: "移动端收银台小票：支持按分类标签合并打印配置与预览",
+          entry: "移动端 → 收银台 → 收银台小票 → 按分类标签合并打印",
+          history: "移动端沿用收银台小票设置；新增开关只影响后续预览/打印，不改变结账明细和支付记录。",
+          prd: { 现状: "移动端收银台小票只能设置字段显隐，无法按分类标签合并打印。", 改动: "1. 收银台小票设置增加「按分类标签合并打印」开关。\n2. 开启后隐藏商品名称/零售价/折扣率/折后价，显示分类标签；保留数量、小计。\n3. 点击右上角「预览」按当前设置展示合并小票。", 规则: "1. 首次默认未勾选；勾选后保存设置，下次进入回显。\n2. 「按分类标签合并打印」位于「剩余积分」之后、「商品名称」之前，与 PC 顺序一致。\n3. 未勾选时隐藏「分类标签」开关；商品名称/零售价/折扣率/折后价正常展示。勾选后显示分类标签，隐藏商品名称/零售价/折扣率/折后价。\n4. 合并口径同 PC：列头为分类标签/数量/小计；数量=合并项目数量之和，小计=合并项目小计之和。\n5. 预览读取当前设置，关闭开关恢复逐项展示。", 影响: "移动端可配置并预览按分类标签合并的小票，与 PC 设置同口径。" }
+        },
+        {
+          id: "改动-27", module: "基础配置 · 打印设置", platform: "mobile", kind: "new", page: "P-27",
+          pageName: "移动端 · 收银台 · 打印小票", title: "移动端收银台：打印小票按分类标签合并",
+          entry: "移动端 → 收银台 → 打印小票",
+          history: "移动端收银台读取收银台小票设置；不改变结账明细、订单金额和支付记录。",
+          prd: { 现状: "移动端收银台打印小票按商品逐项展示。", 改动: "1. 打印小票读取「按分类标签合并打印」设置。\n2. 开启后展示分类标签/数量/小计，隐藏商品名称/价格；关闭时按商品逐项展示。\n3. 示例覆盖商品/服务标签及挂号/寄养/活体系统项目类别。", 规则: "1. 合并口径同 PC：数量=合并项目数量之和，小计=合并项目小计之和。\n2. 挂号统计挂号费用，寄养统计寄养房费，活体统计活体金额；分类标签统计对应项目金额；住院护理标签=对应项目金额+住院房费。\n3. 与移动端收银台小票设置同口径；不影响结账明细和支付记录。", 影响: "移动端收银台可按标签合并打印小票，金额口径与 PC 一致。" }
+        },
       ]
     }
   ]
@@ -532,6 +576,11 @@ window.PRD = {
     if (!r.width) { b.style.display = "none"; return; }
     b.style.display = "block";
     const small = el.matches("button.btn, .cat-tag, .badge-tag, .mini-more, .gear");
+    if (document.body.classList.contains("proj-mobile")) {
+      b.style.left = el.classList.contains("m-tag") ? Math.max(4, r.right + 4) + "px" : Math.max(4, r.right - b.offsetWidth) + "px";
+      b.style.top = el.classList.contains("m-tag") ? Math.max(2, r.top) + "px" : Math.max(2, r.top - b.offsetHeight - 4) + "px";
+      return;
+    }
     b.style.left = Math.max(4, r.right - b.offsetWidth) + "px";
     b.style.top = small
       ? Math.max(2, r.top - b.offsetHeight - 3) + "px"
@@ -826,7 +875,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     "改动-4": "service.html", "改动-5": "product-add.html",
     "改动-6": "chain-chainware.html", "改动-7": "chain-service.html",
     "改动-8": "chain-chainware.html", "改动-9": "chain-service.html",
-    "改动-10": "chain-chainware.html", "改动-11": "chain-service.html", "改动-20": "chain-chainware.html", "改动-21": "chain-chainware.html",
+    "改动-10": "chain-chainware.html", "改动-11": "chain-service.html", "改动-20": "chain-chainware.html", "改动-21": "chain-chainware.html", "改动-22": "mobile-goods-categories.html", "改动-23": "mobile-goods-categories.html", "改动-24": "mobile-service-categories.html", "改动-25": "mobile-service-categories.html", "改动-26": "mobile-print-settings.html", "改动-27": "mobile-cashier.html",
     "改动-13": "sales.html", "改动-15": "diag-visit.html", "改动-16-1": "diag-cashier.html", "改动-16": "diag-printset.html", "改动-17": "commodity.html", "改动-18": "new-store-init.html", "改动-19": "new-store-init-service.html"
   };
   var CURRENT = {
@@ -836,7 +885,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     "chain-chainware.html": ["改动-6", "改动-8", "改动-10", "改动-20", "改动-21"],
     "chain-service.html": ["改动-7", "改动-9", "改动-11", "改动-20", "改动-21"],
         "sales.html": ["改动-13"],
-    "diag-register.html": ["改动-15"], "diag-hospital.html": ["改动-15"], "diag-record.html": ["改动-15"], "diag-visit.html": ["改动-15"], "diag-settle.html": ["改动-15"], "diag-order-detail.html": ["改动-15"], "diag-printset.html": ["改动-16"], "diag-cashier.html": ["改动-16", "改动-16-1"], "new-store-init.html": ["改动-18"], "new-store-init-service.html": ["改动-19"]
+    "diag-register.html": ["改动-15"], "diag-hospital.html": ["改动-15"], "diag-record.html": ["改动-15"], "diag-visit.html": ["改动-15"], "diag-settle.html": ["改动-15"], "diag-order-detail.html": ["改动-15"], "diag-printset.html": ["改动-16"], "diag-cashier.html": ["改动-16", "改动-16-1"], "new-store-init.html": ["改动-18"], "new-store-init-service.html": ["改动-19"], "mobile-goods-categories.html": ["改动-22", "改动-23"], "mobile-service-categories.html": ["改动-24", "改动-25"], "mobile-print-settings.html": ["改动-26"], "mobile-cashier.html": ["改动-27"]
   };
   var pageOf = function (id) { return TARGET[id] || ""; };
 
@@ -919,7 +968,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
       if (panel && !panel.classList.contains("show")) { var en = document.querySelector("#chg-entry .chg-entry-btn"); if (en) en.click(); }
       setTimeout(function () {
         var item = document.querySelector('#chg-panel .chg-item[data-goto="' + id + '"]');
-        if (item) item.scrollIntoView({ block: "center" });
+        if (item) { document.querySelectorAll("#chg-panel .chg-item.current").forEach(function (x) { x.classList.remove("current"); }); item.classList.add("current"); item.scrollIntoView({ block: "center" }); }
       }, 220);
     }, 650);
   }
