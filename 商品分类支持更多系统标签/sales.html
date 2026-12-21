@@ -139,6 +139,8 @@ body.proj-cat-open .chg-badge[data-dialog="0"]{display:none!important}
 .proj-trend-head .el-select{width:180px!important}
 .proj-sale-table td.obj.tag{color:#374455}
 .proj-sale-table td.obj.tag .sub{display:none}
+.proj-sale-table tr.type-total td{background:#fbfcfe;font-weight:600;color:#374455}
+.proj-sale-table tr.type-total td.obj{padding-left:28px}
 </style>
 <script>/* ===== 项目改动点登记：商品分类支持更多系统标签（商品服务 + 基础配置·连锁资料库） =====
  * 说明：同一项目覆盖两个菜单页面，items 用 module 字段区分；改动编号全局唯一。
@@ -439,7 +441,7 @@ window.PRD = {
           prd: {
             现状: "综合报表只有「按分类」一种维度，统计类型只有商品/服务；无法按商品、服务、活体、寄养、医疗五个统计类型看，也无法跨分类按分类标签聚合。",
             改动: "不新增顶部页签；在现有表格的「统计类型」列区分商品 / 服务 / 活体 / 寄养 / 医疗，维度改为「按分类 / 按分类标签」两个胶囊。分类标签维度替代原「系统分类」叫法。医疗相关商品/服务标签统一归入医疗。数据为 0 的统计类型和分类标签也展示。",
-            规则: "商品/服务只统计非医疗标签；医疗统计药品、耗材、疫苗、驱虫、麻醉、化验、影像、处置、手术、住院护理等医疗相关商品/服务；活体/寄养无标签数据时保留 0 行；同一标签跨分类合并；合计与「按分类」一致；默认按分类；统计类型仍展示 5 类，分类标签仅展示有数据的标签，无数据的标签不展示；分类标签不支持点击，不展示包含分类数量；挂号统计挂号费用，寄养统计寄养房费，活体统计活体金额；分类标签统计对应项目金额；住院护理标签=对应项目金额+住院房费，与打印缴费单/打印小票口径一致；点击导出按当前统计维度和筛选条件导出表格，表头、列名、合计行与当前列表一致。",
+            规则: "商品/服务只统计非医疗标签；医疗统计药品、耗材、疫苗、驱虫、麻醉、化验、影像、处置、手术、住院护理等医疗相关商品/服务；活体/寄养无标签数据时保留 0 行；同一标签跨分类合并；无分类标签的商品/服务分别归入「未分类商品」「未分类服务」统计；同一个统计类型只展示一次（统计类型列合并），每个统计类型都展示合计行；合计与「按分类」一致；默认按分类；统计类型仍展示 5 类，分类标签仅展示有数据的标签，无数据的标签不展示；分类标签不支持点击，不展示包含分类数量；挂号统计挂号费用，寄养统计寄养房费，活体统计活体金额；分类标签统计对应项目金额；住院护理标签=对应项目金额+住院房费，与打印缴费单/打印小票口径一致；点击导出按当前统计维度和筛选条件导出表格，表头、列名、合计行与当前列表一致。",
             影响: "综合报表可按五个统计类型查看；医疗口径独立，不重复计入商品/服务；分类标签维度的合计与按分类一致，导出列结构不变。"
           }
         },
@@ -455,7 +457,7 @@ window.PRD = {
           prd: {
             现状: "缴费单打印配置只有「同项合并打印」；票据项目按收费项目逐项展示，无法按分类标签合并。",
             改动: "在缴费单打印配置中新增「按分类标签合并打印」勾选项；勾选后按分类标签聚合展示项目与金额，不勾选时保持原逐项打印。",
-            规则: "1. 分类标签取自分类配置；同标签跨项目合并；挂号/药品/耗材/化验/影像等按标签展示。\\n2. 按分类标签合并后，不再展示单价、折后价列；项目名称不展示「合并N项」；数量=合并项目的数量之和，小计=合并项目的小计之和。\\n3. 与「同项合并打印」互斥，勾选一项自动取消另一项；合计金额与原明细一致；取消勾选恢复逐项。\\n4. 首次打开打印弹窗默认未勾选；用户勾选或取消后，记住当前门店+当前操作员上一次的状态；缴费单可多次打印，每次点击打印时读取上一次状态并应用到本次预览。\n5. 示例覆盖全部商品/服务分类标签共 16 个，并保留系统默认项目类别挂号/寄养/活体；挂号统计挂号费用，寄养统计寄养房费，活体统计活体金额；分类标签统计对应项目金额；住院护理标签统计对应项目金额+住院房费。",
+            规则: "1. 分类标签取自分类配置；同标签跨项目合并；挂号/药品/耗材/化验/影像等按标签展示。\\n2. 按分类标签合并后，不再展示单价、折后价列；项目名称不展示「合并N项」；数量=合并项目的数量之和，小计=合并项目的小计之和。\\n3. 与「同项合并打印」互斥，勾选一项自动取消另一项；合计金额与原明细一致；取消勾选恢复逐项。\\n4. 首次打开打印弹窗默认未勾选；用户勾选或取消后，记住当前门店+当前操作员上一次的状态；缴费单可多次打印，每次点击打印时读取上一次状态并应用到本次预览。\n5. 示例覆盖全部商品/服务分类标签共 16 个、未分类商品/未分类服务 2 个，并保留系统默认项目类别挂号/寄养/活体；无分类标签的项目按「未分类商品/未分类服务」合并；挂号统计挂号费用，寄养统计寄养房费，活体统计活体金额；分类标签统计对应项目金额；住院护理标签统计对应项目金额+住院房费。",
             影响: "缴费单可按分类标签汇总，便于前台与客户快速核对；不影响收费明细和订单金额。"
           }
         },
@@ -529,7 +531,7 @@ window.PRD = {
           pageName: "移动端 · 收银台 · 打印小票", title: "移动端收银台：打印小票按分类标签合并",
           entry: "移动端 → 收银台 → 打印小票",
           history: "移动端收银台读取收银台小票设置；不改变结账明细、订单金额和支付记录。",
-          prd: { 现状: "移动端收银台打印小票按商品逐项展示。", 改动: "1. 打印小票读取「按分类标签合并打印」设置。\n2. 开启后展示分类标签/数量/小计，隐藏商品名称/价格；关闭时按商品逐项展示。\n3. 示例覆盖商品/服务标签及挂号/寄养/活体系统项目类别。", 规则: "1. 合并口径同 PC：数量=合并项目数量之和，小计=合并项目小计之和。\n2. 挂号统计挂号费用，寄养统计寄养房费，活体统计活体金额；分类标签统计对应项目金额；住院护理标签=对应项目金额+住院房费。\n3. 与移动端收银台小票设置同口径；不影响结账明细和支付记录。", 影响: "移动端收银台可按标签合并打印小票，金额口径与 PC 一致。" }
+          prd: { 现状: "移动端收银台打印小票按商品逐项展示。", 改动: "1. 打印小票读取「按分类标签合并打印」设置。\n2. 开启后展示分类标签/数量/小计，隐藏商品名称/价格；关闭时按商品逐项展示。\n3. 示例覆盖商品/服务标签、未分类商品/未分类服务及挂号/寄养/活体系统项目类别。", 规则: "1. 合并口径同 PC：数量=合并项目数量之和，小计=合并项目小计之和。\n2. 挂号统计挂号费用，寄养统计寄养房费，活体统计活体金额；分类标签统计对应项目金额；住院护理标签=对应项目金额+住院房费。\n3. 无分类标签项目按未分类商品/未分类服务合并展示和打印。\n4. 与移动端收银台小票设置同口径；不影响结账明细和支付记录。", 影响: "移动端收银台可按标签合并打印小票，金额口径与 PC 一致。" }
         },
 {
           id: "改动-28", module: "大后台 · 平台分类管理", platform: "admin", kind: "new", page: "P-28",
@@ -1025,6 +1027,7 @@ window.MOCK = {
       { type: "服务", name: "影像目录", amount: 600, prevAmount: 500, qty: 3, prevQty: 2, members: 1, prevMembers: 1, walkins: 2, prevWalkins: 1, orders: 3, prevOrders: 2 },
       { type: "服务", name: "处置目录", amount: 300, prevAmount: 200, qty: 5, prevQty: 3, members: 2, prevMembers: 1, walkins: 3, prevWalkins: 2, orders: 5, prevOrders: 3 },
       { type: "服务", name: "其他服务", amount: 100, prevAmount: 80, qty: 2, prevQty: 1, members: 1, prevMembers: 0, walkins: 1, prevWalkins: 1, orders: 2, prevOrders: 1 },
+      { type: "服务", name: "未分类", amount: 66, prevAmount: 20, qty: 2, prevQty: 1, members: 1, prevMembers: 0, walkins: 1, prevWalkins: 1, orders: 2, prevOrders: 1 },
       { type: "商品", name: "医用耗材", amount: 480, prevAmount: 300, qty: 4, prevQty: 3, members: 2, prevMembers: 1, walkins: 2, prevWalkins: 2, orders: 4, prevOrders: 3 },
       { type: "活体", name: "布偶猫", amount: 3800, prevAmount: 2600, qty: 1, prevQty: 1, members: 1, prevMembers: 1, walkins: 0, prevWalkins: 0, orders: 1, prevOrders: 1 },
       { type: "活体", name: "金毛", amount: 2600, prevAmount: 1800, qty: 1, prevQty: 1, members: 1, prevMembers: 1, walkins: 0, prevWalkins: 0, orders: 1, prevOrders: 1 },
@@ -1059,8 +1062,8 @@ window.MOCK = {
   var S = window.MOCK && window.MOCK.sales;
   if (!S) return;
   var state = { mode: "category" };
-  var GOODS_TAG = { "食品":"食品","零食":"食品","宠物零食":"食品","食品123":"食品","麻醉药品":"麻醉","麻醉":"麻醉","药品（复现分类）":"药品","口服药":"药品","疫苗驱虫药品":"疫苗","疫苗分类":"疫苗","驱虫":"驱虫","用品123456":"用品","用品":"用品","宠物生活❤️":"用品","医用耗材":"耗材","新分类":"其他商品","235":"其他商品","未分类":"其他商品" };
-  var SVC_TAG = { "洗护咩":"洗护","美容目录":"美容","化验分类":"化验","影像目录":"影像","处置目录":"处置","其他服务":"其他服务" };
+  var GOODS_TAG = { "食品":"食品","零食":"食品","宠物零食":"食品","食品123":"食品","麻醉药品":"麻醉","麻醉":"麻醉","药品（复现分类）":"药品","口服药":"药品","疫苗驱虫药品":"疫苗","疫苗分类":"疫苗","驱虫":"驱虫","用品123456":"用品","用品":"用品","宠物生活❤️":"用品","医用耗材":"耗材","新分类":"其他商品","235":"其他商品","未分类":"" };
+  var SVC_TAG = { "洗护咩":"洗护","美容目录":"美容","化验分类":"化验","影像目录":"影像","处置目录":"处置","其他服务":"其他服务","未分类":"" };
   var TYPE_ORDER = ["商品","服务","活体","寄养","医疗"];
   var NON_MED_GOODS = ["食品","用品","其他商品"];
   var NON_MED_SVC = ["洗护","美容","其他服务"];
@@ -1069,7 +1072,7 @@ window.MOCK = {
   var MED_SVC = { "化验":1,"影像":1,"处置":1,"手术":1,"住院护理":1 };
 
   function text(e){return (e&&e.innerText||"").trim();}
-  function tagOf(r) { return r.type === "商品" ? (GOODS_TAG[r.name] || "其他商品") : r.type === "服务" ? (SVC_TAG[r.name] || "其他服务") : ""; }
+  function tagOf(r) { return r.type === "商品" ? (r.name === "未分类" ? "未分类商品" : (GOODS_TAG[r.name] || "其他商品")) : r.type === "服务" ? (r.name === "未分类" ? "未分类服务" : (SVC_TAG[r.name] || "其他服务")) : ""; }
   function isMed(r) { return r.type === "商品" ? !!MED_GOODS[tagOf(r)] : r.type === "服务" ? !!MED_SVC[tagOf(r)] : false; }
   function zero(type, tag) { return { type:type, name:tag||"—", tag:tag||"", cats:[], amount:0,prevAmount:0,qty:0,prevQty:0,members:0,prevMembers:0,walkins:0,prevWalkins:0,orders:0,prevOrders:0 }; }
   function raw() {
@@ -1084,7 +1087,7 @@ window.MOCK = {
   }
   function catRows() { var g=raw(); return TYPE_ORDER.reduce(function(a,t){ return a.concat(g[t].length?g[t]:[zero(t)]) },[]); }
   function tagRows() {
-    var g=raw(), plan={"商品":NON_MED_GOODS,"服务":NON_MED_SVC,"活体":[],"寄养":[],"医疗":MED_TAGS};
+    var g=raw(), plan={"商品":NON_MED_GOODS.concat(["未分类商品"]),"服务":NON_MED_SVC.concat(["未分类服务"]),"活体":[],"寄养":[],"医疗":MED_TAGS};
     return TYPE_ORDER.reduce(function(a,t){
       var tags=plan[t];
       if(!tags.length){ var rows=g[t]; if(!rows.length){a.push(zero(t));return a;} var z=zero(t); z.name="全部"; z.cats=rows.map(function(r){return r.name}); ["amount","prevAmount","qty","prevQty","members","prevMembers","walkins","prevWalkins","orders","prevOrders"].forEach(function(k){z[k]=rows.reduce(function(s,r){return s+Number(r[k]||0)},0)}); a.push(z); return a; }
@@ -1111,8 +1114,14 @@ window.MOCK = {
     var total=rows.reduce(function(a,r){["amount","prevAmount","qty","prevQty","members","prevMembers","walkins","prevWalkins","orders","prevOrders"].forEach(function(k){a[k]+=Number(r[k]||0)});return a},{amount:0,prevAmount:0,qty:0,prevQty:0,members:0,prevMembers:0,walkins:0,prevWalkins:0,orders:0,prevOrders:0});
     var html='<table class="proj-sale-table"><colgroup><col style="width:82px"><col style="width:150px"><col style="width:90px"><col style="width:90px"><col style="width:104px"><col style="width:82px"><col style="width:76px"><col style="width:76px"><col style="width:94px"><col style="width:76px"><col style="width:76px"><col style="width:76px"><col style="width:94px"><col style="width:76px"><col style="width:76px"><col style="width:76px"><col style="width:94px"><col style="width:76px"><col style="width:76px"><col style="width:88px"></colgroup>';
     html+='<thead><tr><th rowspan="2">统计类型</th><th rowspan="2">'+(state.mode==="tag"?"分类标签":"统计对象")+'</th><th colspan="4">销售金额</th><th colspan="4">销售数量</th><th colspan="4">会员用户</th><th colspan="4">散客用户</th><th rowspan="2">客单数</th><th rowspan="2">客单价</th></tr><tr><th>本期</th><th>上期</th><th>比上期增长</th><th>增长率</th><th>本期</th><th>上期</th><th>比上期增长</th><th>增长率</th><th>本期</th><th>上期</th><th>比上期增长</th><th>增长率</th><th>本期</th><th>上期</th><th>比上期增长</th><th>增长率</th></tr></thead><tbody>';
-    rows.forEach(function(r){
-      html+='<tr><td>'+r.type+'</td><td class="obj '+(state.mode==="tag"?"tag":"")+'">'+r.name+'</td>'+cell4(r.amount,r.prevAmount,true)+cell4(r.qty,r.prevQty,false)+cell4(r.members,r.prevMembers,false)+cell4(r.walkins,r.prevWalkins,false)+'<td>'+int(r.orders)+'</td><td>'+(r.orders?fmt(r.amount/r.orders):'0')+'</td></tr>';
+    var groups=[]; rows.forEach(function(r){ var g=groups[groups.length-1]; if(!g || g.type!==r.type){ g={type:r.type,rows:[]}; groups.push(g); } g.rows.push(r); });
+    groups.forEach(function(g){
+      var sub={amount:0,prevAmount:0,qty:0,prevQty:0,members:0,prevMembers:0,walkins:0,prevWalkins:0,orders:0,prevOrders:0};
+      g.rows.forEach(function(r){ ["amount","prevAmount","qty","prevQty","members","prevMembers","walkins","prevWalkins","orders","prevOrders"].forEach(function(k){sub[k]+=Number(r[k]||0);}); });
+      g.rows.forEach(function(r,ri){
+        html+='<tr>'+(ri===0?'<td rowspan="'+(g.rows.length+1)+'">'+g.type+'</td>':'')+'<td class="obj '+(state.mode==="tag"?"tag":"")+'">'+r.name+'</td>'+cell4(r.amount,r.prevAmount,true)+cell4(r.qty,r.prevQty,false)+cell4(r.members,r.prevMembers,false)+cell4(r.walkins,r.prevWalkins,false)+'<td>'+int(r.orders)+'</td><td>'+(r.orders?fmt(r.amount/r.orders):'0')+'</td></tr>';
+      });
+      html+='<tr class="type-total"><td class="obj">合计</td>'+cell4(sub.amount,sub.prevAmount,true)+cell4(sub.qty,sub.prevQty,false)+cell4(sub.members,sub.prevMembers,false)+cell4(sub.walkins,sub.prevWalkins,false)+'<td>'+int(sub.orders)+'</td><td>'+fmt(sub.orders?sub.amount/sub.orders:0)+'</td></tr>';
     });
     html+='<tr class="total"><td></td><td class="obj">合计</td>'+cell4(total.amount,total.prevAmount,true)+cell4(total.qty,total.prevQty,false)+cell4(total.members,total.prevMembers,false)+cell4(total.walkins,total.prevWalkins,false)+'<td>'+int(total.orders)+'</td><td>'+fmt(total.orders?total.amount/total.orders:0)+'</td></tr></tbody></table>';
     return {html:html,total:total};
