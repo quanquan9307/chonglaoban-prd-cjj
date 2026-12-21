@@ -510,13 +510,13 @@ window.PRD = {
           kind: "new",
           page: "P-17",
           pageName: "商品服务 · 分类列表 · 批量设置分类标签",
-          title: "分类标签批量设置：未设置/其他分类批量推荐",
+          title: "分类标签批量设置：所有可编辑分类可修改标签",
           entry: "商品服务 → 商品管理/服务管理 → 批量设置标签",
           history: "历史未设置标签的分类保留「待设置」，不自动写入「其他」；商家在批量设置中确认后才写入。修改标签后，报表按新标签统计历史订单。",
           prd: {
-            现状: "存量分类可能没有标签或归在其他；导入商品快捷创建的分类通常没有标签，逐个补很麻烦。",
-            改动: "1. 分类树新增「批量设置标签」入口，仅展示未设置/其他商品/其他服务的可编辑分类。\\n2. 每行展示推荐标签，可逐行下拉修改后再一键应用。\\n3. 导入商品创建的分类统一进入分类列表，走同一入口，不另外做导入入口。",
-            规则: "1. 批量范围：当前标签为「未设置」或「其他商品/其他服务」的分类。\\n2. 推荐匹配规则与新建分类共用同一关键词字典和优先级。\\n3. 可编辑：总部资料库分类、门店自建分类；门店同步资料库分类只读且不展示。\\n4. 先展示全部推荐再应用；应用后同步分类树  和报表标签。\\n5. 历史无标签分类不自动归其他，只有应用后才写标签。",
+            现状: "存量分类需要补齐或修改标签时，只能逐个打开分类编辑，修改效率低。",
+            改动: "1. 分类树新增「批量设置标签」入口，展示所有可编辑分类。\\n2. 每行展示推荐标签，可逐行下拉修改后再一键应用。\\n3. 导入商品创建的分类统一进入分类列表，走同一入口，不另外做导入入口。",
+            规则: "1. 批量范围：所有可编辑分类；不限制未设置/其他分类，已设置标签的分类也可修改标签。\\n2. 推荐匹配规则与新建分类共用同一关键词字典和优先级。\\n3. 可编辑：总部资料库分类、门店自建分类；门店同步资料库分类只读且不展示。\\n4. 先展示全部推荐再应用；应用后同步分类树  和报表标签。\\n5. 历史无标签分类不自动归其他，只有应用后才写标签。",
             影响: "存量无标签/其他分类可批量补齐；报表按新标签归集，历史订单在报表中重新分类。"
           }
         },
@@ -687,11 +687,11 @@ window.PRD = {
           id: "改动-29", module: "基础配置 · 连锁资料库", kind: "new", page: "P-29",
           pageName: "连锁资料库 · 商品库 · 分类列表", title: "连锁资料库商品分类：支持批量设置分类标签",
           entry: "连锁资料库 → 商品库 → 分类列表 → 批量设置标签",
-          history: "仅对本次批量选择的未设置/其他商品分类写入标签；已有其他标签的分类不展示、不覆盖。批量设置后的标签随资料库分类同步到已下发门店（改动-10）。",
+          history: "本次批量设置展示所有可编辑商品分类；应用后按所选标签覆盖该分类原标签。批量设置后的标签随资料库分类同步到已下发门店（改动-10）。",
           prd: {
-            现状: "连锁资料库商品分类只能在新建/编辑单个分类时设置标签，存量未设置/其他商品分类需要逐个修改。",
-            改动: "1. 商品库分类列表新增「批量设置标签」入口。\n2. 弹窗展示未设置/其他商品的可编辑分类，每行可选择标签。\n3. 一键应用后分类标签立即更新。",
-            规则: "1. 只展示未设置标签和其他商品的商品分类；已设置其他标签的分类不展示、不覆盖。\n2. 标签选项与本地商品分类一致：药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品。\n3. 应用后分类标签保存到资料库分类，同步门店时随分类名称一并同步。\n4. 批量设置不改变分类树结构和二级分类继承关系。",
+            现状: "连锁资料库商品分类只能在新建/编辑单个分类时设置标签，已有分类标签需要批量修改时只能逐个处理。",
+            改动: "1. 商品库分类列表新增「批量设置标签」入口。\n2. 弹窗展示所有可编辑商品分类，每行可选择标签。\n3. 一键应用后分类标签立即更新。",
+            规则: "1. 展示所有可编辑商品分类；已设置标签的分类同样可以选择并修改标签。\n2. 标签选项与本地商品分类一致：药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品。\n3. 应用后分类标签保存到资料库分类，同步门店时随分类名称一并同步。\n4. 批量设置不改变分类树结构和二级分类继承关系。",
             影响: "资料库商品分类可批量补齐标签，门店同步后标签口径一致。"
           }
         },
@@ -699,11 +699,11 @@ window.PRD = {
           id: "改动-30", module: "基础配置 · 连锁资料库", kind: "new", page: "P-30",
           pageName: "连锁资料库 · 服务库 · 分类列表", title: "连锁资料库服务分类：支持批量设置分类标签",
           entry: "连锁资料库 → 服务库 → 分类列表 → 批量设置标签",
-          history: "仅对本次批量选择的未设置/其他服务分类写入标签；已有其他标签的分类不展示、不覆盖。批量设置后的标签随资料库分类同步到已下发门店（改动-11）。",
+          history: "本次批量设置展示所有可编辑服务分类；应用后按所选标签覆盖该分类原标签。批量设置后的标签随资料库分类同步到已下发门店（改动-11）。",
           prd: {
-            现状: "连锁资料库服务分类只能在新建/编辑单个分类时设置标签，存量未设置/其他服务分类需要逐个修改。",
-            改动: "1. 服务库分类列表新增「批量设置标签」入口。\n2. 弹窗展示未设置/其他服务的可编辑分类，每行可选择标签。\n3. 一键应用后分类标签立即更新。",
-            规则: "1. 只展示未设置标签和其他服务的服务分类；已设置其他标签的分类不展示、不覆盖。\n2. 标签选项与本地服务分类一致：化验/影像/处置/手术/住院护理/洗护/美容/其他服务。\n3. 应用后分类标签保存到资料库分类，同步门店时随分类名称一并同步。\n4. 批量设置不改变分类树结构和二级分类继承关系。",
+            现状: "连锁资料库服务分类只能在新建/编辑单个分类时设置标签，已有分类标签需要批量修改时只能逐个处理。",
+            改动: "1. 服务库分类列表新增「批量设置标签」入口。\n2. 弹窗展示所有可编辑服务分类，每行可选择标签。\n3. 一键应用后分类标签立即更新。",
+            规则: "1. 展示所有可编辑服务分类；已设置标签的分类同样可以选择并修改标签。\n2. 标签选项与本地服务分类一致：化验/影像/处置/手术/住院护理/洗护/美容/其他服务。\n3. 应用后分类标签保存到资料库分类，同步门店时随分类名称一并同步。\n4. 批量设置不改变分类树结构和二级分类继承关系。",
             影响: "资料库服务分类可批量补齐标签，门店同步后标签口径一致。"
           }
         },
@@ -1700,7 +1700,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     var m=document.getElementById("tag-batch-mask");
     if(m)return m;
     m=document.createElement("div");m.id="tag-batch-mask";m.className="tag-batch-mask";
-    m.innerHTML='<div class="tag-batch-box"><div class="tag-batch-h"><b>批量设置分类标签</b><span class="tag-batch-x">✕</span></div><div class="tag-batch-bd"><div class="tag-batch-tip">仅展示「未设置标签」和「其他商品/其他服务」的可编辑分类；先查看推荐，可逐行修改后再应用。</div><table class="tag-batch-table"><thead><tr><th>分类</th><th>当前标签</th><th>推荐 / 修改</th></tr></thead><tbody id="tag-batch-body"></tbody></table></div><div class="tag-batch-ft"><span class="tag-batch-count" id="tag-batch-count"></span><button type="button" class="tag-batch-cancel">取消</button><button type="button" class="tag-batch-apply">一键应用</button></div></div>';
+    m.innerHTML='<div class="tag-batch-box"><div class="tag-batch-h"><b>批量设置分类标签</b><span class="tag-batch-x">✕</span></div><div class="tag-batch-bd"><div class="tag-batch-tip">展示可编辑分类；先查看推荐，可逐行修改后再应用。</div><table class="tag-batch-table"><thead><tr><th>分类</th><th>当前标签</th><th>推荐 / 修改</th></tr></thead><tbody id="tag-batch-body"></tbody></table></div><div class="tag-batch-ft"><span class="tag-batch-count" id="tag-batch-count"></span><button type="button" class="tag-batch-cancel">取消</button><button type="button" class="tag-batch-apply">一键应用</button></div></div>';
     document.body.appendChild(m);
     m.querySelector(".tag-batch-x").onclick=m.querySelector(".tag-batch-cancel").onclick=function(){m.classList.remove("show");};
     m.onclick=function(e){if(e.target===m)m.classList.remove("show");};
@@ -1716,13 +1716,12 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
       var name=txt(t); if(!name||name==="全部分类"||name==="未分类")return;
       var chip=b.querySelector(".cat-tag");
       var cur=chip?txt(chip):"未设置";
-      if(cur!=="未设置"&&cur!=="其他商品"&&cur!=="其他服务")return;
       if(b.hasAttribute("data-proj-locked"))return;
       rows.push({name:name,cur:cur,rec:tagOf(name),edit:true,el:b});
     });
     if(!rows.some(function(r){return r.rec!=="其他商品"&&r.rec!=="其他服务";})){
-      rows.unshift({name:"演示分类-疫苗",cur:"未设置",rec:KIND==="svc"?"化验":"疫苗",edit:true,el:null,demo:true});
-      rows.unshift({name:"演示分类-医疗输液",cur:"未设置",rec:KIND==="svc"?"护理":"药品",edit:true,el:null,demo:true});
+      rows.unshift({name:"演示分类疫苗",cur:"未设置",rec:KIND==="svc"?"化验":"疫苗",edit:true,el:null,demo:true});
+      rows.unshift({name:"演示分类医疗输液",cur:"未设置",rec:KIND==="svc"?"护理":"药品",edit:true,el:null,demo:true});
     }
     return rows;
   }
@@ -1731,8 +1730,8 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     var m=ensureModal(), rows=collect(), body=m.querySelector("#tag-batch-body");
     m.classList.add("show");m.setAttribute("data-chg",CHG);m.setAttribute("data-chg-type","new");
     if(!rows.length){
-      body.innerHTML='<tr><td colspan="3" class="tag-batch-empty">暂无可编辑的未设置/其他分类</td></tr>';
-      m.querySelector("#tag-batch-count").textContent="共 0 个";
+      body.innerHTML='<tr><td colspan="3" class="tag-batch-empty">暂无可编辑分类</td></tr>';
+      var cnt0=m.querySelector("#tag-batch-count"); if(cnt0){cnt0.textContent="";cnt0.style.display="none";}
       m.querySelector(".tag-batch-apply").disabled=true;
       return;
     }
@@ -1741,7 +1740,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
         '<select class="tag-batch-select" data-idx="'+i+'">'+TAGS.map(function(t){return '<option value="'+t+'" '+(t===r.rec?"selected":"")+'>'+t+'</option>';}).join("")+'</select>'+
         '</td></tr>';
     }).join("");
-    m.querySelector("#tag-batch-count").textContent="共 "+rows.length+" 个，其中可编辑 "+rows.filter(function(r){return r.edit;}).length+" 个";
+    var cnt=m.querySelector("#tag-batch-count"); if(cnt){cnt.textContent="";cnt.style.display="none";}
     m.querySelector(".tag-batch-apply").disabled=false;
     m.querySelector(".tag-batch-apply").onclick=function(){
       var n=0;
