@@ -804,6 +804,30 @@ window.PRD = {
             影响: "大后台可维护平台分类标签，连锁资料库获取平台分类时直接使用配置标签。"
           }
         },
+{
+          id: "改动-29", module: "基础配置 · 连锁资料库", kind: "new", page: "P-29",
+          pageName: "连锁资料库 · 商品库 · 分类列表", title: "连锁资料库商品分类：支持批量设置分类标签",
+          entry: "连锁资料库 → 商品库 → 分类列表 → 批量设置标签",
+          history: "仅对本次批量选择的未设置/其他商品分类写入标签；已有其他标签的分类不展示、不覆盖。批量设置后的标签随资料库分类同步到已下发门店（改动-10）。",
+          prd: {
+            现状: "连锁资料库商品分类只能在新建/编辑单个分类时设置标签，存量未设置/其他商品分类需要逐个修改。",
+            改动: "1. 商品库分类列表新增「批量设置标签」入口。\n2. 弹窗展示未设置/其他商品的可编辑分类，每行可选择标签。\n3. 一键应用后分类标签立即更新。",
+            规则: "1. 只展示未设置标签和其他商品的商品分类；已设置其他标签的分类不展示、不覆盖。\n2. 标签选项与本地商品分类一致：药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品。\n3. 应用后分类标签保存到资料库分类，同步门店时随分类名称一并同步。\n4. 批量设置不改变分类树结构和二级分类继承关系。",
+            影响: "资料库商品分类可批量补齐标签，门店同步后标签口径一致。"
+          }
+        },
+        {
+          id: "改动-30", module: "基础配置 · 连锁资料库", kind: "new", page: "P-30",
+          pageName: "连锁资料库 · 服务库 · 分类列表", title: "连锁资料库服务分类：支持批量设置分类标签",
+          entry: "连锁资料库 → 服务库 → 分类列表 → 批量设置标签",
+          history: "仅对本次批量选择的未设置/其他服务分类写入标签；已有其他标签的分类不展示、不覆盖。批量设置后的标签随资料库分类同步到已下发门店（改动-11）。",
+          prd: {
+            现状: "连锁资料库服务分类只能在新建/编辑单个分类时设置标签，存量未设置/其他服务分类需要逐个修改。",
+            改动: "1. 服务库分类列表新增「批量设置标签」入口。\n2. 弹窗展示未设置/其他服务的可编辑分类，每行可选择标签。\n3. 一键应用后分类标签立即更新。",
+            规则: "1. 只展示未设置标签和其他服务的服务分类；已设置其他标签的分类不展示、不覆盖。\n2. 标签选项与本地服务分类一致：化验/影像/处置/手术/住院护理/洗护/美容/其他服务。\n3. 应用后分类标签保存到资料库分类，同步门店时随分类名称一并同步。\n4. 批量设置不改变分类树结构和二级分类继承关系。",
+            影响: "资料库服务分类可批量补齐标签，门店同步后标签口径一致。"
+          }
+        },
       ]
     }
   ]
@@ -1427,15 +1451,15 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     "改动-4": "service.html", "改动-5": "product-add.html",
     "改动-6": "chain-chainware.html", "改动-7": "chain-service.html",
     "改动-8": "chain-chainware.html", "改动-9": "chain-service.html",
-    "改动-10": "chain-chainware.html", "改动-11": "chain-service.html", "改动-20": "chain-chainware.html", "改动-21": "chain-chainware.html", "改动-22": "mobile-goods-categories.html", "改动-23": "mobile-goods-categories.html", "改动-24": "mobile-service-categories.html", "改动-25": "mobile-service-categories.html", "改动-26": "mobile-print-settings.html", "改动-27": "mobile-cashier.html", "改动-28": "admin-platform-tags.html",
+    "改动-10": "chain-chainware.html", "改动-11": "chain-service.html", "改动-20": "chain-chainware.html", "改动-21": "chain-chainware.html", "改动-22": "mobile-goods-categories.html", "改动-23": "mobile-goods-categories.html", "改动-24": "mobile-service-categories.html", "改动-25": "mobile-service-categories.html", "改动-26": "mobile-print-settings.html", "改动-27": "mobile-cashier.html", "改动-28": "admin-platform-tags.html", "改动-29": "chain-chainware.html", "改动-30": "chain-service.html",
     "改动-13": "sales.html", "改动-15": "diag-visit.html", "改动-16-1": "diag-cashier.html", "改动-16": "diag-printset.html", "改动-17": "commodity.html", "改动-18": "new-store-init.html", "改动-19": "new-store-init-service.html"
   };
   var CURRENT = {
     "commodity.html": ["改动-1", "改动-3", "改动-17"],
     "service.html": ["改动-2", "改动-4", "改动-17"],
     "product-add.html": ["改动-5"],
-    "chain-chainware.html": ["改动-6", "改动-8", "改动-10", "改动-20", "改动-21"],
-    "chain-service.html": ["改动-7", "改动-9", "改动-11", "改动-20", "改动-21"],
+    "chain-chainware.html": ["改动-6", "改动-8", "改动-10", "改动-20", "改动-21", "改动-29"],
+    "chain-service.html": ["改动-7", "改动-9", "改动-11", "改动-20", "改动-21", "改动-30"],
         "sales.html": ["改动-13"],
     "diag-register.html": ["改动-15"], "diag-hospital.html": ["改动-15"], "diag-record.html": ["改动-15"], "diag-visit.html": ["改动-15"], "diag-settle.html": ["改动-15"], "diag-order-detail.html": ["改动-15"], "diag-printset.html": ["改动-16"], "diag-cashier.html": ["改动-16", "改动-16-1"], "new-store-init.html": ["改动-18"], "new-store-init-service.html": ["改动-19"], "mobile-goods-categories.html": ["改动-22", "改动-23"], "mobile-service-categories.html": ["改动-24", "改动-25"], "mobile-print-settings.html": ["改动-26"], "mobile-cashier.html": ["改动-27"], "admin-platform-tags.html": ["改动-28"]
   };
@@ -1630,6 +1654,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
 (function () {
   var PAGE=(location.pathname.split("/").pop()||"").toLowerCase();
   var KIND=PAGE.indexOf("service")>=0?"svc":"goods";
+  var CHG=PAGE.indexOf("chain-")>=0?(KIND==="svc"?"改动-30":"改动-29"):"改动-17";
   var TAGS=KIND==="svc"?["化验","影像","处置","手术","住院护理","洗护","美容","其他服务"]:["药品","耗材","疫苗","驱虫","麻醉","食品","用品","其他商品"];
   var GMAP=[
     [/疫苗|免疫|狂犬/,"疫苗"],[/驱虫/,"驱虫"],[/麻醉/,"麻醉"],
@@ -1656,7 +1681,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     var m=document.getElementById("tag-batch-mask");
     if(m)return m;
     m=document.createElement("div");m.id="tag-batch-mask";m.className="tag-batch-mask";
-    m.innerHTML='<div class="tag-batch-box"><div class="tag-batch-h"><b>批量推荐分类标签</b><span class="tag-batch-x">✕</span></div><div class="tag-batch-bd"><div class="tag-batch-tip">仅展示「未设置标签」和「其他商品/其他服务」的可编辑分类；先查看推荐，可逐行修改后再应用。</div><table class="tag-batch-table"><thead><tr><th>分类</th><th>当前标签</th><th>推荐 / 修改</th></tr></thead><tbody id="tag-batch-body"></tbody></table></div><div class="tag-batch-ft"><span class="tag-batch-count" id="tag-batch-count"></span><button type="button" class="tag-batch-cancel">取消</button><button type="button" class="tag-batch-apply">一键应用</button></div></div>';
+    m.innerHTML='<div class="tag-batch-box"><div class="tag-batch-h"><b>批量设置分类标签</b><span class="tag-batch-x">✕</span></div><div class="tag-batch-bd"><div class="tag-batch-tip">仅展示「未设置标签」和「其他商品/其他服务」的可编辑分类；先查看推荐，可逐行修改后再应用。</div><table class="tag-batch-table"><thead><tr><th>分类</th><th>当前标签</th><th>推荐 / 修改</th></tr></thead><tbody id="tag-batch-body"></tbody></table></div><div class="tag-batch-ft"><span class="tag-batch-count" id="tag-batch-count"></span><button type="button" class="tag-batch-cancel">取消</button><button type="button" class="tag-batch-apply">一键应用</button></div></div>';
     document.body.appendChild(m);
     m.querySelector(".tag-batch-x").onclick=m.querySelector(".tag-batch-cancel").onclick=function(){m.classList.remove("show");};
     m.onclick=function(e){if(e.target===m)m.classList.remove("show");};
@@ -1685,7 +1710,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
 
   function open(){
     var m=ensureModal(), rows=collect(), body=m.querySelector("#tag-batch-body");
-    m.classList.add("show");m.setAttribute("data-chg","改动-17");m.setAttribute("data-chg-type","new");
+    m.classList.add("show");m.setAttribute("data-chg",CHG);m.setAttribute("data-chg-type","new");
     if(!rows.length){
       body.innerHTML='<tr><td colspan="3" class="tag-batch-empty">暂无可编辑的未设置/其他分类</td></tr>';
       m.querySelector("#tag-batch-count").textContent="共 0 个";
@@ -1717,7 +1742,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     var b=[].slice.call(document.querySelectorAll("button")).find(function(x){return txt(x)==="新建分类"&&x.getBoundingClientRect().left<420;});
     if(!b||document.querySelector(".proj-batch-btn"))return;
     var btn=document.createElement("button");btn.type="button";btn.className="proj-batch-btn";btn.textContent="批量设置标签";btn.onclick=open;
-    btn.setAttribute("data-chg","改动-17");btn.setAttribute("data-chg-type","new");
+    btn.setAttribute("data-chg",CHG);btn.setAttribute("data-chg-type","new");
     b.parentElement.appendChild(btn);
   }
   function bind(){if(KIND==="goods"||KIND==="svc")addButton();}
