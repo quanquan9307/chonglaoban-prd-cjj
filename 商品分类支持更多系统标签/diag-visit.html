@@ -781,7 +781,11 @@ window.PRD = {
       b.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
-        showPrd(item.id);
+        const pg = location.pathname.split("/").pop();
+        const allowed = (window.__PROJ_CURRENT__ && window.__PROJ_CURRENT__[pg]) || [];
+        const targetId = allowed.length && allowed.indexOf(item.id) < 0 ? allowed[0] : item.id;
+        if (targetId !== item.id) console.warn("改动标记与页面不一致，已按当前页面定位", item.id, targetId);
+        showPrd(targetId);
       });
       document.body.appendChild(b);
       badges.push({ el, badge: b, id: item.id });
@@ -1082,6 +1086,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
         "sales.html": ["改动-13"],
     "diag-register.html": ["改动-15"], "diag-hospital.html": ["改动-15"], "diag-record.html": ["改动-15"], "diag-visit.html": ["改动-15"], "diag-settle.html": ["改动-15"], "diag-order-detail.html": ["改动-15"], "diag-printset.html": ["改动-16"], "diag-cashier.html": ["改动-16", "改动-16-1"], "new-store-init.html": ["改动-18"], "new-store-init-service.html": ["改动-19"], "mobile-goods-categories.html": ["改动-22", "改动-23"], "mobile-service-categories.html": ["改动-24", "改动-25"], "mobile-print-settings.html": ["改动-26"], "mobile-cashier.html": ["改动-27"], "admin-platform-tags.html": ["改动-28", "改动-28-1"]
   };
+  window.__PROJ_CURRENT__ = CURRENT;
   var pageOf = function (id) { return TARGET[id] || ""; };
 
   function text(e) { return (e && e.innerText || "").trim(); }
