@@ -439,7 +439,8 @@ body.proj-cat-open .chg-badge[data-dialog="0"]{display:none!important}
       var name = textOf(t);
       if (!name || name === "全部分类" || name === "未分类") return;
       if (btn.querySelector(".cat-tag")) return;
-      var tag = tagOf(name, kind);
+      var tag = recOf(name, kind);
+      if (!tag) return;
       var chip = document.createElement("span");
       chip.className = "cat-tag";
       chip.textContent = tag;
