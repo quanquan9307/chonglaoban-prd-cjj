@@ -546,7 +546,7 @@ window.PRD = {
           prd: {
             现状: "从平台库批量获取并创建分类后，分类标签依赖平台分类名称的固定默认映射。",
             改动: "1. 平台库获取分类时，不再按平台分类名称默认映射标签。\n2. 读取大后台「平台商品/服务分类」中已配置的分类标签，并带入本地新分类。\n3. 平台分类未配置标签时，本地新分类无标签；不默认其他商品/其他服务。\n4. 已存在同名分类不覆盖原标签。",
-            规则: "1. 平台分类标签由大后台平台分类的新建/编辑配置（改动-28）；获取流程只读取，不在本地重新推断。\n2. 配置规则同本地商品/服务分类标签：商品 8 个、服务 8 个、非必填、新建名称推荐、选中不可取消、编辑不自动推荐。\n3. 新建分类时写入配置标签；二级分类继续继承一级标签。\n4. 同一平台分类重复获取时按名称匹配已有分类，不重复创建、不覆盖标签。\n5. 列表和同步到门店时沿用该分类标签。",
+            规则: "1. 平台分类标签由大后台平台分类的新建/编辑配置（改动-28 / 改动-28-1）；获取流程只读取，不在本地重新推断。\n2. 配置规则同本地商品/服务分类标签：商品 8 个、服务 8 个、非必填、新建名称推荐、选中不可取消、编辑不自动推荐。\n3. 新建分类时写入配置标签；二级分类继续继承一级标签。\n4. 同一平台分类重复获取时按名称匹配已有分类，不重复创建、不覆盖标签。\n5. 列表和同步到门店时沿用该分类标签。",
             影响: "平台库批量创建的分类标签与大后台配置一致；未配置的分类不错误归入其他标签。"
           }
         },
@@ -664,15 +664,27 @@ window.PRD = {
           prd: { 现状: "移动端收银台打印小票按商品逐项展示。", 改动: "1. 打印小票读取「按分类标签合并打印」设置。\n2. 开启后展示分类标签/数量/小计，隐藏商品名称/价格；关闭时按商品逐项展示。\n3. 示例覆盖商品/服务标签、未分类商品/未分类服务及挂号/寄养/活体系统项目类别。", 规则: "1. 合并口径同 PC：数量=合并项目数量之和，小计=合并项目小计之和。\n2. 挂号统计挂号费用，寄养统计寄养房费，活体统计活体金额；分类标签统计对应项目金额；住院护理标签=对应项目金额+住院房费。\n3. 无分类标签项目按未分类商品/未分类服务合并展示和打印。\n4. 与移动端收银台小票设置同口径；不影响结账明细和支付记录。", 影响: "移动端收银台可按标签合并打印小票，金额口径与 PC 一致。" }
         },
 {
-          id: "改动-28", module: "大后台 · 平台分类管理", platform: "admin", kind: "new", page: "P-28",
-          pageName: "大后台 · 平台药品库/平台服务库 · 平台分类", title: "大后台平台分类：新建/编辑支持配置分类标签",
-          entry: "大后台 → 云库管理 → 平台药品库/平台服务库 → 药品分类/服务分类 → 新增/编辑分类",
-          history: "平台分类原只有名称；本次新增平台分类标签，随平台分类保存。已存在的平台分类未配置标签时保持无标签，后续在大后台编辑补充。",
+          id: "改动-28", module: "大后台 · 平台药品库", platform: "admin", kind: "new", page: "P-28",
+          pageName: "大后台 · 平台药品库 · 药品分类", title: "大后台平台药品库分类：新建/编辑支持配置分类标签",
+          entry: "大后台 → 云库管理 → 平台药品库 → 药品分类 → 新增/编辑分类",
+          history: "平台药品分类原只有名称；本次新增平台商品分类标签，随平台药品分类保存。已存在的平台药品分类未配置标签时保持无标签，后续在大后台编辑补充。",
           prd: {
-            现状: "大后台平台药品库/平台服务库只有分类名称，没有分类标签配置。",
-            改动: "1. 新建平台商品分类和平台服务分类时支持配置分类标签。\n2. 编辑平台分类时支持修改分类标签。\n3. 平台商品分类使用 8 个商品标签，平台服务分类使用 8 个服务标签。\n4. 获取平台库分类时读取此处配置的标签（见改动-21）。",
-            规则: "1. 标签规则同本地商品/服务分类：非必填、默认不选中；新建按分类名称推荐，编辑回显标签、不自动推荐；选中后不可点击取消，只能切换。\n2. 商品标签：药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品；服务标签：化验/影像/处置/手术/住院护理/洗护/美容/其他服务。\n3. 平台分类标签保存后作为平台分类配置；未配置保持无标签，获取时不默认其他标签。\n4. 平台商品分类和平台服务分类分别维护，互不混用。",
-            影响: "大后台可维护平台分类标签，连锁资料库获取平台分类时直接使用配置标签。"
+            现状: "大后台平台药品库的药品分类只有分类名称，没有分类标签配置。",
+            改动: "1. 新建平台药品分类时支持配置分类标签。\n2. 编辑平台药品分类时支持修改分类标签。\n3. 平台药品分类使用 8 个商品标签：药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品。\n4. 连锁资料库获取平台商品分类时读取此处配置的标签（见改动-21）。",
+            规则: "1. 标签规则同本地商品分类：非必填、默认不选中；新建按分类名称推荐，编辑回显标签、不自动推荐；选中后不可点击取消，只能切换。\n2. 标签选项：药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品。\n3. 平台药品分类标签保存后作为平台分类配置；未配置保持无标签，获取时不默认其他标签。\n4. 只维护平台药品库的商品分类标签，不影响平台服务库。",
+            影响: "大后台可维护平台药品分类标签，连锁资料库获取平台商品分类时使用配置标签。"
+          }
+        },
+        {
+          id: "改动-28-1", module: "大后台 · 平台服务库", platform: "admin", kind: "new", page: "P-28-1",
+          pageName: "大后台 · 平台服务库 · 服务分类", title: "大后台平台服务库分类：新建/编辑支持配置分类标签",
+          entry: "大后台 → 云库管理 → 平台服务库 → 服务分类 → 新增/编辑分类",
+          history: "平台服务分类原只有名称；本次新增平台服务分类标签，随平台服务分类保存。已存在的平台服务分类未配置标签时保持无标签，后续在大后台编辑补充。",
+          prd: {
+            现状: "大后台平台服务库的服务分类只有分类名称，没有分类标签配置。",
+            改动: "1. 新建平台服务分类时支持配置分类标签。\n2. 编辑平台服务分类时支持修改分类标签。\n3. 平台服务分类使用 8 个服务标签：化验/影像/处置/手术/住院护理/洗护/美容/其他服务。\n4. 连锁资料库获取平台服务分类时读取此处配置的标签（见改动-21）。",
+            规则: "1. 标签规则同本地服务分类：非必填、默认不选中；新建按分类名称推荐，编辑回显标签、不自动推荐；选中后不可点击取消，只能切换。\n2. 标签选项：化验/影像/处置/手术/住院护理/洗护/美容/其他服务。\n3. 平台服务分类标签保存后作为平台分类配置；未配置保持无标签，获取时不默认其他标签。\n4. 只维护平台服务库的服务分类标签，不影响平台药品库。",
+            影响: "大后台可维护平台服务分类标签，连锁资料库获取平台服务分类时使用配置标签。"
           }
         },
 {
@@ -1047,7 +1059,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     "改动-4": "service.html", "改动-5": "product-add.html",
     "改动-6": "chain-chainware.html", "改动-7": "chain-service.html",
     "改动-8": "chain-chainware.html", "改动-9": "chain-service.html",
-    "改动-10": "chain-chainware.html", "改动-11": "chain-service.html", "改动-20": "chain-chainware.html", "改动-21": "chain-chainware.html", "改动-22": "mobile-goods-categories.html", "改动-23": "mobile-goods-categories.html", "改动-24": "mobile-service-categories.html", "改动-25": "mobile-service-categories.html", "改动-26": "mobile-print-settings.html", "改动-27": "mobile-cashier.html", "改动-28": "admin-platform-tags.html", "改动-29": "chain-chainware.html", "改动-30": "chain-service.html",
+    "改动-10": "chain-chainware.html", "改动-11": "chain-service.html", "改动-20": "chain-chainware.html", "改动-21": "chain-chainware.html", "改动-22": "mobile-goods-categories.html", "改动-23": "mobile-goods-categories.html", "改动-24": "mobile-service-categories.html", "改动-25": "mobile-service-categories.html", "改动-26": "mobile-print-settings.html", "改动-27": "mobile-cashier.html", "改动-28": "admin-platform-tags.html", "改动-28-1": "admin-platform-tags.html", "改动-29": "chain-chainware.html", "改动-30": "chain-service.html",
     "改动-13": "sales.html", "改动-15": "diag-visit.html", "改动-16-1": "diag-cashier.html", "改动-16": "diag-printset.html", "改动-17": "commodity.html", "改动-18": "new-store-init.html", "改动-19": "new-store-init-service.html"
   };
   var CURRENT = {
@@ -1057,7 +1069,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     "chain-chainware.html": ["改动-6", "改动-8", "改动-10", "改动-20", "改动-21", "改动-29"],
     "chain-service.html": ["改动-7", "改动-9", "改动-11", "改动-20", "改动-21", "改动-30"],
         "sales.html": ["改动-13"],
-    "diag-register.html": ["改动-15"], "diag-hospital.html": ["改动-15"], "diag-record.html": ["改动-15"], "diag-visit.html": ["改动-15"], "diag-settle.html": ["改动-15"], "diag-order-detail.html": ["改动-15"], "diag-printset.html": ["改动-16"], "diag-cashier.html": ["改动-16", "改动-16-1"], "new-store-init.html": ["改动-18"], "new-store-init-service.html": ["改动-19"], "mobile-goods-categories.html": ["改动-22", "改动-23"], "mobile-service-categories.html": ["改动-24", "改动-25"], "mobile-print-settings.html": ["改动-26"], "mobile-cashier.html": ["改动-27"], "admin-platform-tags.html": ["改动-28"]
+    "diag-register.html": ["改动-15"], "diag-hospital.html": ["改动-15"], "diag-record.html": ["改动-15"], "diag-visit.html": ["改动-15"], "diag-settle.html": ["改动-15"], "diag-order-detail.html": ["改动-15"], "diag-printset.html": ["改动-16"], "diag-cashier.html": ["改动-16", "改动-16-1"], "new-store-init.html": ["改动-18"], "new-store-init-service.html": ["改动-19"], "mobile-goods-categories.html": ["改动-22", "改动-23"], "mobile-service-categories.html": ["改动-24", "改动-25"], "mobile-print-settings.html": ["改动-26"], "mobile-cashier.html": ["改动-27"], "admin-platform-tags.html": ["改动-28", "改动-28-1"]
   };
   var pageOf = function (id) { return TARGET[id] || ""; };
 
