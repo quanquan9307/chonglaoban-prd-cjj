@@ -1231,7 +1231,8 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
       var name = textOf(t);
       if (!name || name === "全部分类" || name === "未分类") return;
       if (btn.querySelector(".cat-tag")) return;
-      var tag = tagOf(name, kind);
+      var tag = recOf(name, kind);
+      if (!tag) return;
       var chip = document.createElement("span");
       chip.className = "cat-tag";
       chip.textContent = tag;
