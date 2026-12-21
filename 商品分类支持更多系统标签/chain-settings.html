@@ -1068,8 +1068,10 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
       if (!t || b.querySelector(".cat-tag")) return;
       var name = text(t);
       if (!name || name === "全部分类" || name === "未分类") return;
+      var tag = recOf(name);
+      if (!tag) return;
       var chip = document.createElement("span");
-      chip.className = "cat-tag"; chip.textContent = tagOf(name);
+      chip.className = "cat-tag"; chip.textContent = tag;
       if (first) { first = false; chip.setAttribute("data-chg", kind === "svc" ? "改动-9" : "改动-8"); chip.setAttribute("data-chg-type", "new"); }
       t.parentNode.insertBefore(chip, t.nextSibling);
     });
