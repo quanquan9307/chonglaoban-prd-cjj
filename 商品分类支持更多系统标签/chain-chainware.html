@@ -721,6 +721,30 @@ window.PRD = {
             影响: "大后台可维护平台分类标签，连锁资料库获取平台分类时直接使用配置标签。"
           }
         },
+{
+          id: "改动-29", module: "基础配置 · 连锁资料库", kind: "new", page: "P-29",
+          pageName: "连锁资料库 · 商品库 · 分类列表", title: "连锁资料库商品分类：支持批量设置分类标签",
+          entry: "连锁资料库 → 商品库 → 分类列表 → 批量设置标签",
+          history: "仅对本次批量选择的未设置/其他商品分类写入标签；已有其他标签的分类不展示、不覆盖。批量设置后的标签随资料库分类同步到已下发门店（改动-10）。",
+          prd: {
+            现状: "连锁资料库商品分类只能在新建/编辑单个分类时设置标签，存量未设置/其他商品分类需要逐个修改。",
+            改动: "1. 商品库分类列表新增「批量设置标签」入口。\n2. 弹窗展示未设置/其他商品的可编辑分类，每行可选择标签。\n3. 一键应用后分类标签立即更新。",
+            规则: "1. 只展示未设置标签和其他商品的商品分类；已设置其他标签的分类不展示、不覆盖。\n2. 标签选项与本地商品分类一致：药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品。\n3. 应用后分类标签保存到资料库分类，同步门店时随分类名称一并同步。\n4. 批量设置不改变分类树结构和二级分类继承关系。",
+            影响: "资料库商品分类可批量补齐标签，门店同步后标签口径一致。"
+          }
+        },
+        {
+          id: "改动-30", module: "基础配置 · 连锁资料库", kind: "new", page: "P-30",
+          pageName: "连锁资料库 · 服务库 · 分类列表", title: "连锁资料库服务分类：支持批量设置分类标签",
+          entry: "连锁资料库 → 服务库 → 分类列表 → 批量设置标签",
+          history: "仅对本次批量选择的未设置/其他服务分类写入标签；已有其他标签的分类不展示、不覆盖。批量设置后的标签随资料库分类同步到已下发门店（改动-11）。",
+          prd: {
+            现状: "连锁资料库服务分类只能在新建/编辑单个分类时设置标签，存量未设置/其他服务分类需要逐个修改。",
+            改动: "1. 服务库分类列表新增「批量设置标签」入口。\n2. 弹窗展示未设置/其他服务的可编辑分类，每行可选择标签。\n3. 一键应用后分类标签立即更新。",
+            规则: "1. 只展示未设置标签和其他服务的服务分类；已设置其他标签的分类不展示、不覆盖。\n2. 标签选项与本地服务分类一致：化验/影像/处置/手术/住院护理/洗护/美容/其他服务。\n3. 应用后分类标签保存到资料库分类，同步门店时随分类名称一并同步。\n4. 批量设置不改变分类树结构和二级分类继承关系。",
+            影响: "资料库服务分类可批量补齐标签，门店同步后标签口径一致。"
+          }
+        },
       ]
     }
   ]
@@ -1373,15 +1397,15 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     "改动-4": "service.html", "改动-5": "product-add.html",
     "改动-6": "chain-chainware.html", "改动-7": "chain-service.html",
     "改动-8": "chain-chainware.html", "改动-9": "chain-service.html",
-    "改动-10": "chain-chainware.html", "改动-11": "chain-service.html", "改动-20": "chain-chainware.html", "改动-21": "chain-chainware.html", "改动-22": "mobile-goods-categories.html", "改动-23": "mobile-goods-categories.html", "改动-24": "mobile-service-categories.html", "改动-25": "mobile-service-categories.html", "改动-26": "mobile-print-settings.html", "改动-27": "mobile-cashier.html", "改动-28": "admin-platform-tags.html",
+    "改动-10": "chain-chainware.html", "改动-11": "chain-service.html", "改动-20": "chain-chainware.html", "改动-21": "chain-chainware.html", "改动-22": "mobile-goods-categories.html", "改动-23": "mobile-goods-categories.html", "改动-24": "mobile-service-categories.html", "改动-25": "mobile-service-categories.html", "改动-26": "mobile-print-settings.html", "改动-27": "mobile-cashier.html", "改动-28": "admin-platform-tags.html", "改动-29": "chain-chainware.html", "改动-30": "chain-service.html",
     "改动-13": "sales.html", "改动-15": "diag-visit.html", "改动-16-1": "diag-cashier.html", "改动-16": "diag-printset.html", "改动-17": "commodity.html", "改动-18": "new-store-init.html", "改动-19": "new-store-init-service.html"
   };
   var CURRENT = {
     "commodity.html": ["改动-1", "改动-3", "改动-17"],
     "service.html": ["改动-2", "改动-4", "改动-17"],
     "product-add.html": ["改动-5"],
-    "chain-chainware.html": ["改动-6", "改动-8", "改动-10", "改动-20", "改动-21"],
-    "chain-service.html": ["改动-7", "改动-9", "改动-11", "改动-20", "改动-21"],
+    "chain-chainware.html": ["改动-6", "改动-8", "改动-10", "改动-20", "改动-21", "改动-29"],
+    "chain-service.html": ["改动-7", "改动-9", "改动-11", "改动-20", "改动-21", "改动-30"],
         "sales.html": ["改动-13"],
     "diag-register.html": ["改动-15"], "diag-hospital.html": ["改动-15"], "diag-record.html": ["改动-15"], "diag-visit.html": ["改动-15"], "diag-settle.html": ["改动-15"], "diag-order-detail.html": ["改动-15"], "diag-printset.html": ["改动-16"], "diag-cashier.html": ["改动-16", "改动-16-1"], "new-store-init.html": ["改动-18"], "new-store-init-service.html": ["改动-19"], "mobile-goods-categories.html": ["改动-22", "改动-23"], "mobile-service-categories.html": ["改动-24", "改动-25"], "mobile-print-settings.html": ["改动-26"], "mobile-cashier.html": ["改动-27"], "admin-platform-tags.html": ["改动-28"]
   };
@@ -1535,6 +1559,141 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 // autosync-check
+</script>
+<style>/* 分类标签推荐/批量设置 */
+.proj-batch-btn{height:30px;margin-left:8px;padding:0 10px;border:1px solid #d8e0e6;border-radius:15px;background:#fff;color:#374455;font:12px "PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer}
+.proj-batch-btn.import{color:#1f7fff;border-color:#cfe0ff}
+.tag-batch-mask{position:fixed;inset:0;z-index:100010;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;padding-top:8vh}
+.tag-batch-mask.show{display:flex}
+.tag-batch-box{width:780px;background:#fff;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.2);font:13px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;color:#374455}
+.tag-batch-h{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid #eef1f6}
+.tag-batch-x{cursor:pointer;color:#8a91a3}
+.tag-batch-bd{padding:16px 20px}
+.tag-batch-tip{background:#f7f9fc;border-radius:8px;padding:9px 12px;color:#6b7387;margin-bottom:10px}
+.tag-batch-table{width:100%;border-collapse:collapse}
+.tag-batch-table th,.tag-batch-table td{border-bottom:1px solid #eef1f6;padding:8px 8px;text-align:left;vertical-align:top}
+.tag-batch-table th{background:#f7f9fc;font-weight:500;color:#6b7387}
+.tag-batch-table tr.locked{opacity:.55}
+.rec-tag{display:inline-block;background:#eef4ff;border:1px solid #dbe6ff;color:#1f7fff;border-radius:10px;padding:0 7px;font-size:12px}
+.tag-batch-ft{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid #eef1f6}
+.tag-batch-count{margin-right:auto;color:#8a91a3;font-size:12px}
+.tag-batch-cancel,.tag-batch-apply{height:32px;padding:0 14px;border-radius:16px;border:1px solid #d8e0e6;background:#fff;font:13px inherit;cursor:pointer}
+.tag-batch-apply{background:#1f7fff;border-color:#1f7fff;color:#fff}
+
+
+.tag-batch-select{height:26px;border:1px solid #d8e0e6;border-radius:6px;padding:0 6px;color:#374455;background:#fff;font:12px inherit}
+.tag-batch-table td:nth-child(3){width:150px}
+.tag-batch-empty{text-align:center;color:#8a91a3;padding:24px!important}
+.tag-batch-apply[disabled]{background:#c9d4e2;border-color:#c9d4e2;cursor:not-allowed}
+
+.tag-batch-box{max-height:86vh;display:flex;flex-direction:column}
+.tag-batch-bd{overflow:auto;max-height:calc(86vh - 118px)}
+.tag-batch-table td:nth-child(1){width:38%}
+.tag-batch-table td:nth-child(2){width:22%}
+.tag-batch-table td:nth-child(3){width:40%}
+.tag-batch-ft{flex:0 0 auto}
+
+.tag-batch-mask{padding-top:6vh!important}
+.tag-batch-box{max-height:80vh!important;overflow:hidden}
+.tag-batch-bd{max-height:calc(80vh - 112px)!important}</style>
+<script>/* 分类标签：批量推荐无标签/其他分类，可逐行修改后一键应用 */
+(function () {
+  var PAGE=(location.pathname.split("/").pop()||"").toLowerCase();
+  var KIND=PAGE.indexOf("service")>=0?"svc":"goods";
+  var CHG=PAGE.indexOf("chain-")>=0?(KIND==="svc"?"改动-30":"改动-29"):"改动-17";
+  var TAGS=KIND==="svc"?["化验","影像","处置","手术","住院护理","洗护","美容","其他服务"]:["药品","耗材","疫苗","驱虫","麻醉","食品","用品","其他商品"];
+  var GMAP=[
+    [/疫苗|免疫|狂犬/,"疫苗"],[/驱虫/,"驱虫"],[/麻醉/,"麻醉"],
+    [/药品|口服|注射|输液|外用|片剂|胶囊|处方|处方药|非处方药|药|抗生素|消炎|止痛|消化|心血管|泌尿|镇静/,"药品"],
+    [/耗材|纱布|针头|棉签|绷带|注射器|输液器|手术包|防护/,"耗材"],
+    [/食品|零食|粮|罐头|冻干|湿粮|猫条|营养|洁齿/,"食品"],
+    [/用品|砂|玩具|清洁|箱包|服饰|服装|饰品|窝|牵引|水杯|除臭|美容工具/,"用品"]
+  ];
+  var SMAP=[
+    [/化验|检验|血常规|生化|尿检|便检|传染病|镜检|耳道/,"化验"],
+    [/影像|B超|X光|拍片|内窥镜/,"影像"],
+    [/处置|治疗|输液|注射|清创|导尿|灌肠|雾化/,"处置"],
+    [/手术|绝育|骨科|口腔|眼科/,"手术"],
+    [/护理|住院|术后|特护|ICU/,"住院护理"],
+    [/洗护|洗澡|药浴|SPA|局部清洁/,"洗护"],
+    [/美容|造型|剪毛|染色/,"美容"]
+  ];
+  function txt(e){return (e&&e.innerText||"").trim();}
+  var DEMO={"9797":"用品","131":"食品","1":"药品","数据9":"耗材","9527分类":"用品","本地商品分类":"食品","新分类":"用品","测试新增分类同步商城":"疫苗","235":"食品","自建":"用品","宠物生活❤️":"用品","包的包的":"用品","商品目录":"用品","CL_商品":"用品","预防目录":"疫苗","消耗品目录":"耗材","QD.MaoYong":"耗材","服装饰品":"用品","医疗输液":"药品","洗护咩":"洗护","美容目录":"美容","化验分类":"化验"};
+  function tagOf(name){if(DEMO[name])return DEMO[name];if(/^哈哈/.test(name))return "用品";if(name==="最长的分类有多长呢")return "食品";if(name==="789789")return "用品";if(name==="其他")return "用品";var a=KIND==="svc"?SMAP:GMAP;for(var i=0;i<a.length;i++)if(a[i][0].test(name))return a[i][1];return KIND==="svc"?"其他服务":"其他商品";}
+  function toast(msg){var t=document.getElementById("proj-toast");if(!t){t=document.createElement("div");t.id="proj-toast";document.body.appendChild(t);}t.textContent=msg;t.style.display="block";clearTimeout(t._tm);t._tm=setTimeout(function(){t.style.display="none";},1800);}
+
+  function ensureModal(){
+    var m=document.getElementById("tag-batch-mask");
+    if(m)return m;
+    m=document.createElement("div");m.id="tag-batch-mask";m.className="tag-batch-mask";
+    m.innerHTML='<div class="tag-batch-box"><div class="tag-batch-h"><b>批量设置分类标签</b><span class="tag-batch-x">✕</span></div><div class="tag-batch-bd"><div class="tag-batch-tip">仅展示「未设置标签」和「其他商品/其他服务」的可编辑分类；先查看推荐，可逐行修改后再应用。</div><table class="tag-batch-table"><thead><tr><th>分类</th><th>当前标签</th><th>推荐 / 修改</th></tr></thead><tbody id="tag-batch-body"></tbody></table></div><div class="tag-batch-ft"><span class="tag-batch-count" id="tag-batch-count"></span><button type="button" class="tag-batch-cancel">取消</button><button type="button" class="tag-batch-apply">一键应用</button></div></div>';
+    document.body.appendChild(m);
+    m.querySelector(".tag-batch-x").onclick=m.querySelector(".tag-batch-cancel").onclick=function(){m.classList.remove("show");};
+    m.onclick=function(e){if(e.target===m)m.classList.remove("show");};
+    return m;
+  }
+
+  function collect(){
+    var sel=KIND==="svc"?"button.svc-type,button.goods-type":"button.goods-type";
+    var rows=[];
+    [].slice.call(document.querySelectorAll(sel)).forEach(function(b){
+      if(b.getBoundingClientRect().width<1)return;
+      var t=b.querySelector(".cat-title"); if(!t)return;
+      var name=txt(t); if(!name||name==="全部分类"||name==="未分类")return;
+      var chip=b.querySelector(".cat-tag");
+      var cur=chip?txt(chip):"未设置";
+      if(cur!=="未设置"&&cur!=="其他商品"&&cur!=="其他服务")return;
+      if(b.hasAttribute("data-proj-locked"))return;
+      rows.push({name:name,cur:cur,rec:tagOf(name),edit:true,el:b});
+    });
+    if(!rows.some(function(r){return r.rec!=="其他商品"&&r.rec!=="其他服务";})){
+      rows.unshift({name:"演示分类-疫苗",cur:"未设置",rec:KIND==="svc"?"化验":"疫苗",edit:true,el:null,demo:true});
+      rows.unshift({name:"演示分类-医疗输液",cur:"未设置",rec:KIND==="svc"?"护理":"药品",edit:true,el:null,demo:true});
+    }
+    return rows;
+  }
+
+  function open(){
+    var m=ensureModal(), rows=collect(), body=m.querySelector("#tag-batch-body");
+    m.classList.add("show");m.setAttribute("data-chg",CHG);m.setAttribute("data-chg-type","new");
+    if(!rows.length){
+      body.innerHTML='<tr><td colspan="3" class="tag-batch-empty">暂无可编辑的未设置/其他分类</td></tr>';
+      m.querySelector("#tag-batch-count").textContent="共 0 个";
+      m.querySelector(".tag-batch-apply").disabled=true;
+      return;
+    }
+    body.innerHTML=rows.map(function(r,i){
+      return '<tr class="'+(r.edit?"":"locked")+'" data-idx="'+i+'"><td>'+r.name+'</td><td>'+(r.cur||"未设置")+'</td><td>'+
+        '<select class="tag-batch-select" data-idx="'+i+'">'+TAGS.map(function(t){return '<option value="'+t+'" '+(t===r.rec?"selected":"")+'>'+t+'</option>';}).join("")+'</select>'+
+        '</td></tr>';
+    }).join("");
+    m.querySelector("#tag-batch-count").textContent="共 "+rows.length+" 个，其中可编辑 "+rows.filter(function(r){return r.edit;}).length+" 个";
+    m.querySelector(".tag-batch-apply").disabled=false;
+    m.querySelector(".tag-batch-apply").onclick=function(){
+      var n=0;
+      rows.forEach(function(r,i){
+        if(!r.edit)return;
+        var sel=body.querySelector('select[data-idx="'+i+'"]'); var tag=sel?sel.value:r.rec;
+        var chip=r.el.querySelector(".cat-tag"); if(!chip){chip=document.createElement("span");chip.className="cat-tag";var t=r.el.querySelector(".cat-title");t.parentNode.insertBefore(chip,t.nextSibling);}
+        chip.textContent=tag;n++;
+      });
+      m.classList.remove("show");toast("已应用分类标签：" + n + " 个分类");
+      if(window.ChgMark&&window.ChgMark.decorate)setTimeout(window.ChgMark.decorate,30);
+    };
+    if(window.ChgMark&&window.ChgMark.decorate)setTimeout(window.ChgMark.decorate,30);
+  }
+
+  function addButton(){
+    var b=[].slice.call(document.querySelectorAll("button")).find(function(x){return txt(x)==="新建分类"&&x.getBoundingClientRect().left<420;});
+    if(!b||document.querySelector(".proj-batch-btn"))return;
+    var btn=document.createElement("button");btn.type="button";btn.className="proj-batch-btn";btn.textContent="批量设置标签";btn.onclick=open;
+    btn.setAttribute("data-chg",CHG);btn.setAttribute("data-chg-type","new");
+    b.parentElement.appendChild(btn);
+  }
+  function bind(){if(KIND==="goods"||KIND==="svc")addButton();}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);else bind();
+})();
 </script>
 </body>
 </html>
