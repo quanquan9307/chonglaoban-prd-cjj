@@ -26,6 +26,8 @@ body.adm-page{margin:0;background:#f4f6fa;color:#333;font:14px/1.6 -apple-system
 /* 编辑入口支持标签配置：入口标蓝 */
 .adm-ops .adm-edit-entry{color:#1f7fff!important;border:1px solid #9dc0ff;border-radius:12px;padding:1px 9px}
 .adm-primary[data-chg]{outline:2px solid #2f6fed;outline-offset:2px}
+.adm-ops .adm-edit-entry{border-color:#2f6fed!important;box-shadow:0 0 0 1px rgba(47,111,237,.18)}
+.adm-ops .adm-edit-entry.chg-mark{background:#eef4ff}
 </style></head>
 <body class="adm-page">
 <div class="adm-top"><div class="adm-brand"><span class="adm-logo">宠</span><b>宠老板</b></div><span class="adm-search">Search...</span></div>
@@ -977,7 +979,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     document.getElementById("admActiveTab").textContent=state.kind==="svc"?"服务分类":"药品分类";
     document.getElementById("admRows").innerHTML=d.list.map(function(n,i){
       var tag=c.map[n]||"";
-      return '<tr><td class="adm-cat"><span class="adm-arrow">›</span><b>'+esc(n)+'</b></td><td class="adm-tagcol"><span class="adm-tag '+(tag?"":'empty')+'">'+(tag?esc(tag):"未配置")+'</span></td><td class="adm-ops"><button type="button" data-addchild="'+i+'">＋ 新增子分类</button><button type="button" class="adm-edit-entry" data-edit="'+i+'">编辑</button><button type="button">删除</button></td></tr>';
+      return '<tr><td class="adm-cat"><span class="adm-arrow">›</span><b>'+esc(n)+'</b></td><td class="adm-tagcol"><span class="adm-tag '+(tag?"":'empty')+'">'+(tag?esc(tag):"未配置")+'</span></td><td class="adm-ops"><button type="button" data-addchild="'+i+'">＋ 新增子分类</button><button type="button" class="adm-edit-entry" data-edit="'+i+'"'+(i===0?' data-chg="改动-28" data-chg-type="changed"':'')+'>编辑</button><button type="button">删除</button></td></tr>';
     }).join("");
     document.querySelectorAll("[data-lib]").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-lib")===state.kind); });
     if (window.ChgMark && window.ChgMark.decorate) setTimeout(window.ChgMark.decorate, 30);
