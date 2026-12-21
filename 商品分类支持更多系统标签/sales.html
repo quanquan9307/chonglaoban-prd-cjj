@@ -554,6 +554,30 @@ window.PRD = {
             影响: "大后台可维护平台分类标签，连锁资料库获取平台分类时直接使用配置标签。"
           }
         },
+{
+          id: "改动-29", module: "基础配置 · 连锁资料库", kind: "new", page: "P-29",
+          pageName: "连锁资料库 · 商品库 · 分类列表", title: "连锁资料库商品分类：支持批量设置分类标签",
+          entry: "连锁资料库 → 商品库 → 分类列表 → 批量设置标签",
+          history: "仅对本次批量选择的未设置/其他商品分类写入标签；已有其他标签的分类不展示、不覆盖。批量设置后的标签随资料库分类同步到已下发门店（改动-10）。",
+          prd: {
+            现状: "连锁资料库商品分类只能在新建/编辑单个分类时设置标签，存量未设置/其他商品分类需要逐个修改。",
+            改动: "1. 商品库分类列表新增「批量设置标签」入口。\n2. 弹窗展示未设置/其他商品的可编辑分类，每行可选择标签。\n3. 一键应用后分类标签立即更新。",
+            规则: "1. 只展示未设置标签和其他商品的商品分类；已设置其他标签的分类不展示、不覆盖。\n2. 标签选项与本地商品分类一致：药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品。\n3. 应用后分类标签保存到资料库分类，同步门店时随分类名称一并同步。\n4. 批量设置不改变分类树结构和二级分类继承关系。",
+            影响: "资料库商品分类可批量补齐标签，门店同步后标签口径一致。"
+          }
+        },
+        {
+          id: "改动-30", module: "基础配置 · 连锁资料库", kind: "new", page: "P-30",
+          pageName: "连锁资料库 · 服务库 · 分类列表", title: "连锁资料库服务分类：支持批量设置分类标签",
+          entry: "连锁资料库 → 服务库 → 分类列表 → 批量设置标签",
+          history: "仅对本次批量选择的未设置/其他服务分类写入标签；已有其他标签的分类不展示、不覆盖。批量设置后的标签随资料库分类同步到已下发门店（改动-11）。",
+          prd: {
+            现状: "连锁资料库服务分类只能在新建/编辑单个分类时设置标签，存量未设置/其他服务分类需要逐个修改。",
+            改动: "1. 服务库分类列表新增「批量设置标签」入口。\n2. 弹窗展示未设置/其他服务的可编辑分类，每行可选择标签。\n3. 一键应用后分类标签立即更新。",
+            规则: "1. 只展示未设置标签和其他服务的服务分类；已设置其他标签的分类不展示、不覆盖。\n2. 标签选项与本地服务分类一致：化验/影像/处置/手术/住院护理/洗护/美容/其他服务。\n3. 应用后分类标签保存到资料库分类，同步门店时随分类名称一并同步。\n4. 批量设置不改变分类树结构和二级分类继承关系。",
+            影响: "资料库服务分类可批量补齐标签，门店同步后标签口径一致。"
+          }
+        },
       ]
     }
   ]
@@ -1265,15 +1289,15 @@ window.MOCK = {
     "改动-4": "service.html", "改动-5": "product-add.html",
     "改动-6": "chain-chainware.html", "改动-7": "chain-service.html",
     "改动-8": "chain-chainware.html", "改动-9": "chain-service.html",
-    "改动-10": "chain-chainware.html", "改动-11": "chain-service.html", "改动-20": "chain-chainware.html", "改动-21": "chain-chainware.html", "改动-22": "mobile-goods-categories.html", "改动-23": "mobile-goods-categories.html", "改动-24": "mobile-service-categories.html", "改动-25": "mobile-service-categories.html", "改动-26": "mobile-print-settings.html", "改动-27": "mobile-cashier.html", "改动-28": "admin-platform-tags.html",
+    "改动-10": "chain-chainware.html", "改动-11": "chain-service.html", "改动-20": "chain-chainware.html", "改动-21": "chain-chainware.html", "改动-22": "mobile-goods-categories.html", "改动-23": "mobile-goods-categories.html", "改动-24": "mobile-service-categories.html", "改动-25": "mobile-service-categories.html", "改动-26": "mobile-print-settings.html", "改动-27": "mobile-cashier.html", "改动-28": "admin-platform-tags.html", "改动-29": "chain-chainware.html", "改动-30": "chain-service.html",
     "改动-13": "sales.html", "改动-15": "diag-visit.html", "改动-16-1": "diag-cashier.html", "改动-16": "diag-printset.html", "改动-17": "commodity.html", "改动-18": "new-store-init.html", "改动-19": "new-store-init-service.html"
   };
   var CURRENT = {
     "commodity.html": ["改动-1", "改动-3", "改动-17"],
     "service.html": ["改动-2", "改动-4", "改动-17"],
     "product-add.html": ["改动-5"],
-    "chain-chainware.html": ["改动-6", "改动-8", "改动-10", "改动-20", "改动-21"],
-    "chain-service.html": ["改动-7", "改动-9", "改动-11", "改动-20", "改动-21"],
+    "chain-chainware.html": ["改动-6", "改动-8", "改动-10", "改动-20", "改动-21", "改动-29"],
+    "chain-service.html": ["改动-7", "改动-9", "改动-11", "改动-20", "改动-21", "改动-30"],
         "sales.html": ["改动-13"],
     "diag-register.html": ["改动-15"], "diag-hospital.html": ["改动-15"], "diag-record.html": ["改动-15"], "diag-visit.html": ["改动-15"], "diag-settle.html": ["改动-15"], "diag-order-detail.html": ["改动-15"], "diag-printset.html": ["改动-16"], "diag-cashier.html": ["改动-16", "改动-16-1"], "new-store-init.html": ["改动-18"], "new-store-init-service.html": ["改动-19"], "mobile-goods-categories.html": ["改动-22", "改动-23"], "mobile-service-categories.html": ["改动-24", "改动-25"], "mobile-print-settings.html": ["改动-26"], "mobile-cashier.html": ["改动-27"], "admin-platform-tags.html": ["改动-28"]
   };
