@@ -265,6 +265,8 @@ body.proj-cat-open .chg-badge[data-dialog="0"]{display:none!important}
 .prd-subk{font-size:12px;font-weight:600;color:#374455;margin-bottom:7px}
 .prd-init-list{font-size:12px;line-height:1.8;color:#5c6677;background:#f8fafc;border:1px solid #edf1f6;border-radius:6px;padding:9px 11px;max-height:260px;overflow:auto;white-space:normal;margin-bottom:9px}
 .prd-init .btn{height:30px;padding:0 14px;border-radius:15px;border:1px solid #cfe0ff;background:#eef4ff;color:#1f7fff;font:12px inherit;cursor:pointer}
+
+.prd-init-btns{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 <script>/* ===== 项目改动点登记：商品分类支持更多系统标签（商品服务 + 基础配置·连锁资料库） =====
  * 说明：同一项目覆盖两个菜单页面，items 用 module 字段区分；改动编号全局唯一。
@@ -396,8 +398,9 @@ window.PRD = {
           entryTitle: "初始化条件（无页面入口）",
           entry: "新建门店 / 清空门店数据时自动初始化分类，无页面入口。仅初始化非中台版门店商品分类，不初始化资料库和中台版分类。",
           history: "只在商品分类为空的新店或清空店铺数据后初始化；仅初始化非中台版门店分类，不初始化资料库和中台版分类；已有商品分类不覆盖。初始化分类可编辑、可删除。",
-          copy: "商品分类初始化（医院店）：药品、耗材、疫苗、驱虫、麻醉、食品、用品、其他商品（8 个一级 / 39 个二级）\\n商品分类初始化（宠物店）：食品、用品、其他商品（3 个一级 / 17 个二级，不含医疗分类）\\n一级分类对应二级分类明细：\\n药品：抗生素、消炎止痛、消化系统用药、皮肤用药、眼耳口腔用药、心血管/泌尿用药\\n耗材：注射耗材、输液耗材、手术耗材、包扎耗材、检验耗材、防护耗材、麻醉耗材\\n疫苗：犬用疫苗、猫用疫苗、狂犬疫苗、联合疫苗\\n驱虫：体内驱虫、体外驱虫、体内外同驱\\n麻醉：麻醉药品、麻醉监护\\n食品：主粮、处方粮、零食、罐头/湿粮、冻干、营养品、洁齿\\n用品：清洁/除臭、美容工具、出行/牵引、玩具、窝垫、餐具水具、服饰\\n其他商品：卡券/服务商品、赠品、其他",
-          prd: { 现状: "新店商品分类为空，商家需要从零建分类。", 改动: "1. 初始化药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品 8 个一级分类及 39 个二级分类。\\n2. 一级名称=分类标签，二级标签继承一级且只读。\\n3. 分类树蓝色框选本次初始化数据。", 规则: "1. 新建门店 / 清空门店数据时自动初始化分类；无页面入口。仅初始化非中台版门店分类，不初始化资料库和中台版分类；已有分类不覆盖。\\n2. 一级标签可改并同步全部二级；二级标签只读；二级名称可改。\\n3. 可新增/删除二级，删除一级级联删除；重复初始化幂等。\\n4. 麻醉标签含 2 个二级：麻醉药品/麻醉监护。\n5. 医院店商品初始化：药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品（8 个一级、39 个二级，医疗优先排列）；宠物店商品初始化：食品/用品/其他商品（3 个一级、17 个二级），不包含医疗分类。\n6. 分类名称完整展示，单行放不下自动换行，不省略。", 影响: "商品分类开箱即用，标签完整，报表可直接归集。" }
+          copy: "商品分类初始化（医院店）：药品、耗材、疫苗、驱虫、麻醉、食品、用品、其他商品（8 个一级 / 39 个二级）\n商品分类初始化（宠物店）：食品、用品、其他商品（3 个一级 / 17 个二级，不含医疗分类）\n一级分类名称与分类标签对应：药品=药品、耗材=耗材、疫苗=疫苗、驱虫=驱虫、麻醉=麻醉、食品=食品、用品=用品、其他商品=其他商品；宠物店仅食品/用品/其他商品。\n一级分类对应二级分类明细：\n药品：抗生素、消炎止痛、消化系统用药、皮肤用药、眼耳口腔用药、心血管/泌尿用药\n耗材：注射耗材、输液耗材、手术耗材、包扎耗材、检验耗材、防护耗材、麻醉耗材\n疫苗：犬用疫苗、猫用疫苗、狂犬疫苗、联合疫苗\n驱虫：体内驱虫、体外驱虫、体内外同驱\n麻醉：麻醉药品、麻醉监护\n食品：主粮、处方粮、零食、罐头/湿粮、冻干、营养品、洁齿\n用品：清洁/除臭、美容工具、出行/牵引、玩具、窝垫、餐具水具、服饰\n其他商品：卡券/服务商品、赠品、其他",
+          copyEn: "Goods Category Initialization (Hospital): Medicine, Consumables, Vaccines, Deworming, Anesthesia, Food, Supplies, Other Goods (8 level-1 / 39 level-2)\nGoods Category Initialization (Pet Shop): Food, Supplies, Other Goods (3 level-1 / 17 level-2, no medical categories)\nLevel-1 category name = category tag: Medicine=Medicine, Consumables=Consumables, Vaccines=Vaccines, Deworming=Deworming, Anesthesia=Anesthesia, Food=Food, Supplies=Supplies, Other Goods=Other Goods; Pet Shop only Food / Supplies / Other Goods.\nLevel-1 to level-2 category details:\nMedicine: Antibiotics, Anti-inflammatory & Analgesics, Digestive System Medication, Dermatological Medication, Ophthalmic/Oral/Ear Medication, Cardiovascular/Urology Medication\nConsumables: Injection Consumables, Infusion Consumables, Surgical Consumables, Bandaging Consumables, Testing Consumables, Protective Consumables, Anesthesia Consumables\nVaccines: Canine Vaccines, Feline Vaccines, Rabies Vaccines, Combination Vaccines\nDeworming: Internal Deworming, External Deworming, Internal & External Deworming\nAnesthesia: Anesthesia Drugs, Anesthesia Monitoring\nFood: Staple Food, Prescription Food, Snacks, Canned/Wet Food, Freeze-Dried, Nutritional Supplements, Dental Chews\nSupplies: Cleaning/Deodorizing, Grooming Tools, Travel/Leashing, Toys, Beds/Pads, Bowls/Waterers, Clothing\nOther Goods: Cards/Service Products, Gifts, Other",
+          prd: { 现状: "新店商品分类为空，商家需要从零建分类。", 改动: "1. 初始化药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品 8 个一级分类及 39 个二级分类。\\n2. 一级名称=分类标签，二级标签继承一级且只读。\\n3. 分类树蓝色框选本次初始化数据。", 规则: "1. 新建门店 / 清空门店数据时自动初始化分类；无页面入口。仅初始化非中台版门店分类，不初始化资料库和中台版分类；已有分类不覆盖。\\n2. 一级标签可改并同步全部二级；二级标签只读；二级名称可改。\\n3. 可新增/删除二级，删除一级级联删除；重复初始化幂等。\\n4. 麻醉标签含 2 个二级：麻醉药品/麻醉监护。\n5. 医院店商品初始化：药品/耗材/疫苗/驱虫/麻醉/食品/用品/其他商品（8 个一级、39 个二级，医疗优先排列）；宠物店商品初始化：食品/用品/其他商品（3 个一级、17 个二级），不包含医疗分类。\n6. 一级分类名称与分类标签一一对应：药品=药品、耗材=耗材、疫苗=疫苗、驱虫=驱虫、麻醉=麻醉、食品=食品、用品=用品、其他商品=其他商品；宠物店仅食品/用品/其他商品。\n7. 分类名称完整展示，单行放不下自动换行，不省略。", 影响: "商品分类开箱即用，标签完整，报表可直接归集。" }
         },
         {
           id: "改动-19", module: "商品服务", kind: "new", page: "P-19",
@@ -405,8 +408,9 @@ window.PRD = {
           entryTitle: "初始化条件（无页面入口）",
           entry: "新建门店 / 清空门店数据时自动初始化分类，无页面入口。仅初始化非中台版门店服务分类，不初始化资料库和中台版分类。",
           history: "只在服务分类为空的新店或清空店铺数据后初始化；仅初始化非中台版门店分类，不初始化资料库和中台版分类；已有服务分类不覆盖。初始化分类可编辑、可删除。",
-          copy: "服务分类初始化（医院店）：化验、影像、处置、手术、住院护理、洗护、美容、其他服务（8 个一级 / 39 个二级）\\n服务分类初始化（宠物店）：洗护、美容、其他服务（3 个一级 / 13 个二级，不含医疗分类）\\n一级分类对应二级分类明细：\\n化验：血常规、生化、尿检、便检、传染病检测、皮肤/耳道镜检、其他化验\\n影像：X光、B超、内窥镜、其他影像\\n处置：输液、注射、清创、导尿、灌肠、雾化\\n手术：绝育、软组织手术、骨科手术、口腔手术、眼科手术\\n住院护理：普通住院、术后护理、特护、ICU监护\\n洗护：基础洗澡、药浴、SPA、局部清洁\\n美容：造型修剪、剪毛、染色、美容护理\\n其他服务：挂号、门诊诊查、出诊、健康咨询、其他",
-          prd: { 现状: "新店服务分类为空，商家需要从零建分类。", 改动: "1. 初始化化验/影像/处置/手术/住院护理/洗护/美容/其他服务 8 个一级分类及 39 个二级分类。\\n2. 一级名称=分类标签，二级标签继承一级且只读。\\n3. 分类树蓝色框选本次初始化数据。", 规则: "1. 新建门店 / 清空门店数据时自动初始化分类；无页面入口。仅初始化非中台版门店分类，不初始化资料库和中台版分类；已有分类不覆盖。\\n2. 一级标签可改并同步全部二级；二级标签只读；二级名称可改。\\n3. 可新增/删除二级，删除一级级联删除；重复初始化幂等。\n4. 医院店服务初始化：化验/影像/处置/手术/住院护理/洗护/美容/其他服务（8 个一级、39 个二级，医疗优先排列）；宠物店服务初始化：洗护/美容/其他服务（3 个一级、13 个二级），不包含医疗分类。\n5. 分类名称完整展示，单行放不下自动换行，不省略。", 影响: "服务分类开箱即用，标签完整，报表可直接归集。" }
+          copy: "服务分类初始化（医院店）：化验、影像、处置、手术、住院护理、洗护、美容、其他服务（8 个一级 / 39 个二级）\n服务分类初始化（宠物店）：洗护、美容、其他服务（3 个一级 / 13 个二级，不含医疗分类）\n一级分类名称与分类标签对应：化验=化验、影像=影像、处置=处置、手术=手术、住院护理=住院护理、洗护=洗护、美容=美容、其他服务=其他服务；宠物店仅洗护/美容/其他服务。\n一级分类对应二级分类明细：\n化验：血常规、生化、尿检、便检、传染病检测、皮肤/耳道镜检、其他化验\n影像：X光、B超、内窥镜、其他影像\n处置：输液、注射、清创、导尿、灌肠、雾化\n手术：绝育、软组织手术、骨科手术、口腔手术、眼科手术\n住院护理：普通住院、术后护理、特护、ICU监护\n洗护：基础洗澡、药浴、SPA、局部清洁\n美容：造型修剪、剪毛、染色、美容护理\n其他服务：挂号、门诊诊查、出诊、健康咨询、其他",
+          copyEn: "Service Category Initialization (Hospital): Laboratory, Imaging, Treatment, Surgery, Inpatient Care, Grooming, Beauty, Other Services (8 level-1 / 39 level-2)\nService Category Initialization (Pet Shop): Grooming, Beauty, Other Services (3 level-1 / 13 level-2, no medical categories)\nLevel-1 category name = category tag: Laboratory=Laboratory, Imaging=Imaging, Treatment=Treatment, Surgery=Surgery, Inpatient Care=Inpatient Care, Grooming=Grooming, Beauty=Beauty, Other Services=Other Services; Pet Shop only Grooming / Beauty / Other Services.\nLevel-1 to level-2 category details:\nLaboratory: Routine Blood Test, Biochemistry, Urinalysis, Fecal Test, Infectious Disease Test, Skin/Ear Canal Microscopy, Other Laboratory Tests\nImaging: X-ray, Ultrasound, Endoscopy, Other Imaging\nTreatment: Infusion, Injection, Debridement, Catheterization, Enema, Nebulization\nSurgery: Sterilization, Soft Tissue Surgery, Orthopedic Surgery, Oral Surgery, Ophthalmic Surgery\nInpatient Care: General Hospitalization, Postoperative Care, Intensive Care, ICU Monitoring\nGrooming: Basic Bathing, Medicated Bath, SPA, Local Cleaning\nBeauty: Styling/Trimming, Clipping, Dyeing, Grooming Care\nOther Services: Registration, Outpatient Consultation, House Call, Health Consultation, Other",
+          prd: { 现状: "新店服务分类为空，商家需要从零建分类。", 改动: "1. 初始化化验/影像/处置/手术/住院护理/洗护/美容/其他服务 8 个一级分类及 39 个二级分类。\\n2. 一级名称=分类标签，二级标签继承一级且只读。\\n3. 分类树蓝色框选本次初始化数据。", 规则: "1. 新建门店 / 清空门店数据时自动初始化分类；无页面入口。仅初始化非中台版门店分类，不初始化资料库和中台版分类；已有分类不覆盖。\\n2. 一级标签可改并同步全部二级；二级标签只读；二级名称可改。\\n3. 可新增/删除二级，删除一级级联删除；重复初始化幂等。\n4. 医院店服务初始化：化验/影像/处置/手术/住院护理/洗护/美容/其他服务（8 个一级、39 个二级，医疗优先排列）；宠物店服务初始化：洗护/美容/其他服务（3 个一级、13 个二级），不包含医疗分类。\n5. 一级分类名称与分类标签一一对应：化验=化验、影像=影像、处置=处置、手术=手术、住院护理=住院护理、洗护=洗护、美容=美容、其他服务=其他服务；宠物店仅洗护/美容/其他服务。\n6. 分类名称完整展示，单行放不下自动换行，不省略。", 影响: "服务分类开箱即用，标签完整，报表可直接归集。" }
         },
         {
           id: "改动-6",
@@ -833,7 +837,7 @@ window.PRD = {
         <div class="prd-sec primary">
           <div class="prd-k">规则</div>
           <div class="prd-v">${fmtPrd(it.prd["规则"] || "")}</div>
-          ${it.copy ? `<div class="prd-init"><div class="prd-subk">初始化分类清单（可复制）</div><div class="prd-init-list">${esc(it.copy).replace(/\\n/g, "<br>").replace(/\n/g, "<br>")}</div><button type="button" class="btn" data-prd-copy="1">复制分类清单</button></div>` : ""}
+          ${it.copy ? `<div class="prd-init"><div class="prd-subk">初始化分类清单</div><div class="prd-init-list">${esc(it.copy).replace(/\\n/g, "<br>").replace(/\n/g, "<br>")}</div>${it.copyEn ? `<div class="prd-subk" style="margin-top:12px">English Category List</div><div class="prd-init-list">${esc(it.copyEn).replace(/\\n/g, "<br>").replace(/\n/g, "<br>")}</div>` : ""}<div class="prd-init-btns"><button type="button" class="btn" data-prd-copy="zh">复制中文版</button>${it.copyEn ? '<button type="button" class="btn" data-prd-copy="en">复制英文版</button>' : ""}</div></div>` : ""}
         </div>
         ${it.entry ? `<div class="prd-sec secondary"><div class="prd-k">${it.entryTitle || "入口 / 怎么点"}</div><div class="prd-v">${esc(it.entry)}</div></div>` : ""}
         ${Array.isArray(it.mapping) && it.mapping.length ? `
@@ -855,13 +859,16 @@ window.PRD = {
     host.classList.add("show");
     const goto = box.querySelector("[data-prd-goto]");
     if (goto) goto.onclick = () => { hidePrd(); location.hash = "#/p/" + it.page.slice(2); setTimeout(() => flash(it.id), 500); };
-    const cp = box.querySelector("[data-prd-copy]");
-    if (cp && it.copy) cp.onclick = () => {
-      const done = () => { cp.textContent = "已复制"; setTimeout(() => { cp.textContent = "复制分类清单"; }, 1500); };
-      const copyText = it.copy.replace(/\\n/g, "\n");
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copyText).then(done, done);
-      else { const ta = document.createElement("textarea"); ta.value = copyText; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); }
-    };
+    box.querySelectorAll("[data-prd-copy]").forEach((cp) => {
+      cp.onclick = () => {
+        const label = cp.getAttribute("data-prd-copy") === "en" ? "复制英文版" : "复制中文版";
+        const done = () => { cp.textContent = "已复制"; setTimeout(() => { cp.textContent = label; }, 1500); };
+        const src = cp.getAttribute("data-prd-copy") === "en" ? it.copyEn : it.copy;
+        const copyText = String(src || "").replace(/\\n/g, "\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copyText).then(done, done);
+        else { const ta = document.createElement("textarea"); ta.value = copyText; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); }
+      };
+    });
   }
   function hidePrd() {
     const m = document.getElementById("prd-mask");
