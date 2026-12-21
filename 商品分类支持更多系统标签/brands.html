@@ -310,6 +310,10 @@ body.proj-has-entry .clb-nav{padding-top:44px}
 .proj-tag-btn .rec{position:absolute;top:-16px;right:-4px;background:#f0a020;color:#fff;font-style:normal;font-size:10px;line-height:14px;padding:0 4px;border-radius:7px;white-space:nowrap}
 /* 新建/编辑分类弹窗打开时，只保留弹窗内说明入口 */
 body.proj-cat-open .chg-badge[data-dialog="0"]{display:none!important}
+
+.prd-copy{display:flex;align-items:center;gap:10px;padding:10px 18px;border-top:1px solid #eef1f6;background:#fff}
+.prd-copy .btn{height:30px;padding:0 14px;border-radius:15px;border:1px solid #cfe0ff;background:#eef4ff;color:#1f7fff;font:12px inherit;cursor:pointer}
+.prd-copy span{font-size:11px;color:#8a91a3}
 </style>
 <script>window.__GOODS_KIND__="";window.__CHG_IDS__=[];</script>
 <script>/* 商品服务静态页：项目改动注入（标签 chip / 分类标签字段 / 处方触发 / 导航） */
@@ -566,23 +570,6 @@ body.proj-cat-open .chg-badge[data-dialog="0"]{display:none!important}
     if (!ci || document.querySelector(".proj-product-tag")) return;
     ci.setAttribute("data-chg", "改动-5");
     ci.setAttribute("data-chg-type", "changed");
-    var box = document.createElement("div");
-    box.className = "proj-product-tag";
-    box.setAttribute("data-chg", "改动-5");
-    box.setAttribute("data-chg-type", "new");
-    box.innerHTML = '<div class="row"><b>分类标签（示例）</b>' +
-      GOODS_TAGS.map(function (t) {
-        return '<button type="button" class="proj-tag-btn ' + (t === "药品" ? "on" : "") + '" data-tag="' + t + '">' + t + "</button>";
-      }).join("") +
-      '</div><div class="proj-rx show"><span class="rx-tag">处方药属性</span>分类标签 = 药品时显示；切到其他标签后隐藏。</div>';
-    box.addEventListener("click", function (e) {
-      var b = e.target.closest(".proj-tag-btn");
-      if (!b) return;
-      box.querySelectorAll(".proj-tag-btn").forEach(function (x) { x.classList.toggle("on", x === b); });
-      var rx = box.querySelector(".proj-rx");
-      rx.classList.toggle("show", b.getAttribute("data-tag") === "药品");
-    });
-    ci.parentNode.insertBefore(box, ci.nextSibling);
     if (window.ChgMark && window.ChgMark.decorate) setTimeout(window.ChgMark.decorate, 30);
   }
 
