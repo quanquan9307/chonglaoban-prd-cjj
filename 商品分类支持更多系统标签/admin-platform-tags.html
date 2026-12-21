@@ -12,6 +12,20 @@ body.adm-page{margin:0;background:#f4f6fa;color:#333;font:14px/1.6 -apple-system
 .adm-toolbar{display:flex;align-items:center;gap:14px;margin-bottom:14px}.adm-primary{height:34px;padding:0 16px;border:0;border-radius:3px;background:#2f9bdc;color:#fff;font:13px inherit;cursor:pointer}.adm-note{font-size:12px;color:#8b93a4}
 .adm-table{width:100%;border-collapse:collapse}.adm-table th{text-align:left;color:#7e8797;font-weight:500;font-size:12px;background:#f7f8fb;padding:10px 12px;border-bottom:1px solid #edf0f5}.adm-table td{padding:11px 12px;border-bottom:1px solid #f1f3f7}.adm-cat{display:flex;align-items:center;gap:8px}.adm-arrow{color:#a5adba}.adm-tag{display:inline-block;border-radius:12px;padding:1px 10px;background:#eef5ff;color:#2a6fdb;font-size:12px}.adm-tag.empty{background:#f3f4f6;color:#8c95a3}.adm-ops button{border:0;background:transparent;color:#5c6677;font:12px inherit;cursor:pointer;margin-right:10px}.adm-ops button:hover{color:#2a6fdb}
 .adm-modal{position:fixed;inset:0;background:rgba(20,16,24,.45);display:none;align-items:center;justify-content:center;z-index:30}.adm-modal.show{display:flex}.adm-modal-box{width:500px;background:#fff;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.2);overflow:hidden}.adm-modal-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #eef0f4}.adm-modal-h h3{margin:0;font-size:15px}.adm-modal-h button{border:0;background:transparent;font-size:20px;color:#8c95a3;cursor:pointer}.adm-modal-b{padding:18px 22px}.adm-field{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}.adm-field label{width:74px;flex:none;font-size:13px;color:#555;padding-top:6px}.adm-field label i{color:#e5484d;font-style:normal}.adm-field input{flex:1;height:34px;border:1px solid #d8dde6;border-radius:3px;padding:0 10px;font:13px inherit}.adm-tagopts{display:flex;flex-wrap:wrap;gap:8px;flex:1}.adm-tagopts button{border:1px solid #dce2ec;background:#fff;border-radius:14px;padding:3px 12px;font:12px inherit;color:#555;cursor:pointer}.adm-tagopts button.on{background:#fff4d6;border-color:#ffd666;color:#915b00;font-weight:600}.adm-tagopts button:disabled{cursor:not-allowed}.adm-hint{font-size:12px;color:#8b93a4;margin-top:8px;flex-basis:100%}.adm-modal-f{display:flex;justify-content:flex-end;gap:10px;padding:12px 18px;border-top:1px solid #eef0f4}.adm-modal-f button{height:32px;padding:0 18px;border:1px solid #d8dde6;border-radius:3px;background:#fff;font:13px inherit;cursor:pointer}.adm-modal-f button.primary{background:#2f9bdc;border-color:#2f9bdc;color:#fff}
+
+/* 标签配置弹窗：横向标签，修复窄列竖排 */
+.adm-field{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:start}
+.adm-field>label{width:auto}
+.adm-field>input{width:100%;box-sizing:border-box}
+.adm-tagopts{display:flex!important;flex-flow:row wrap!important;width:100%;min-width:0;gap:8px;flex:0 0 auto}
+.adm-tagopts button{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto!important;width:auto!important;min-width:0;white-space:nowrap;height:28px;padding:0 12px!important;line-height:1}
+.adm-hint{grid-column:2;margin-top:8px}
+/* 整列新增：整列标黄，仅列头一个说明入口 */
+.adm-table th.adm-tagcol,.adm-table td.adm-tagcol{background:#fff7e2!important}
+.adm-table th.adm-tagcol{position:relative;color:#a76800}
+/* 编辑入口支持标签配置：入口标蓝 */
+.adm-ops .adm-edit-entry{color:#1f7fff!important;border:1px solid #9dc0ff;border-radius:12px;padding:1px 9px}
+.adm-primary[data-chg]{outline:2px solid #2f6fed;outline-offset:2px}
 </style></head>
 <body class="adm-page">
 <div class="adm-top"><div class="adm-brand"><span class="adm-logo">宠</span><b>宠老板</b></div><span class="adm-search">Search...</span></div>
@@ -24,8 +38,8 @@ body.adm-page{margin:0;background:#f4f6fa;color:#333;font:14px/1.6 -apple-system
     <div class="adm-head"><h1 id="admTitle">平台药品库</h1><span id="admBreadcrumb">首页 / 平台药品库</span></div>
     <div class="adm-card">
       <div class="adm-tabs"><button type="button">平台药品库</button><button type="button" class="on" id="admActiveTab">药品分类</button><button type="button">投药单位</button><button type="button">药品用法</button></div>
-      <div class="adm-toolbar"><button type="button" class="adm-primary" id="admAdd">＋ 新增一级分类</button><span class="adm-note">分类标签由大后台维护；平台库获取分类时直接读取此处配置。</span></div>
-      <table class="adm-table"><thead><tr><th>分类</th><th>分类标签</th><th>操作</th></tr></thead><tbody id="admRows"></tbody></table>
+      <div class="adm-toolbar"><button type="button" class="adm-primary" id="admAdd" data-chg="改动-28" data-chg-type="changed">＋ 新增一级分类</button><span class="adm-note">分类标签由大后台维护；平台库获取分类时直接读取此处配置。</span></div>
+      <table class="adm-table"><thead><tr><th>分类</th><th class="adm-tagcol" data-chg="改动-28" data-chg-type="new">分类标签</th><th>操作</th></tr></thead><tbody id="admRows"></tbody></table>
     </div>
   </main>
 </div>
@@ -963,7 +977,7 @@ body.ix-chg-open > .el-container{margin-left:372px;transition:margin-left .18s e
     document.getElementById("admActiveTab").textContent=state.kind==="svc"?"服务分类":"药品分类";
     document.getElementById("admRows").innerHTML=d.list.map(function(n,i){
       var tag=c.map[n]||"";
-      return '<tr><td class="adm-cat"><span class="adm-arrow">›</span><b>'+esc(n)+'</b></td><td><span class="adm-tag '+(tag?"":'empty')+'" data-chg="改动-28" data-chg-type="new">'+(tag?esc(tag):"未配置")+'</span></td><td class="adm-ops"><button type="button" data-addchild="'+i+'">＋ 新增子分类</button><button type="button" data-edit="'+i+'">编辑</button><button type="button">删除</button></td></tr>';
+      return '<tr><td class="adm-cat"><span class="adm-arrow">›</span><b>'+esc(n)+'</b></td><td class="adm-tagcol"><span class="adm-tag '+(tag?"":'empty')+'">'+(tag?esc(tag):"未配置")+'</span></td><td class="adm-ops"><button type="button" data-addchild="'+i+'">＋ 新增子分类</button><button type="button" class="adm-edit-entry" data-edit="'+i+'">编辑</button><button type="button">删除</button></td></tr>';
     }).join("");
     document.querySelectorAll("[data-lib]").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-lib")===state.kind); });
     if (window.ChgMark && window.ChgMark.decorate) setTimeout(window.ChgMark.decorate, 30);
