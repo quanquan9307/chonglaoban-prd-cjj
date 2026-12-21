@@ -362,6 +362,21 @@ body.proj-cat-open .chg-badge[data-dialog="0"]{display:none!important}
     for (var i = 0; i < arr.length; i++) if (arr[i][0].test(name)) return arr[i][1];
     return kind === "svc" ? "其他服务" : "其他商品";
   }
+  function recOf(name, kind) {
+    if (!name) return "";
+    if (DEMO_TAG[name]) return DEMO_TAG[name];
+    var arr = kind === "svc" ? SVC_MAP : GOODS_MAP;
+    for (var i = 0; i < arr.length; i++) if (arr[i][0].test(name)) return arr[i][1];
+    return "";
+  }
+  function existingTag(name, kind) {
+    var btns = document.querySelectorAll(kind === "svc" ? "button.svc-type" : "button.goods-type");
+    for (var i = 0; i < btns.length; i++) {
+      var t = btns[i].querySelector(".cat-title");
+      if (t && textOf(t) === name) { var c = btns[i].querySelector(".cat-tag"); return c ? textOf(c) : ""; }
+    }
+    return "";
+  }
   function tagsFor(kind) { return kind === "svc" ? SVC_TAGS : GOODS_TAGS; }
 
   /* 改动清单 → 对应功能页 */
@@ -501,9 +516,9 @@ body.proj-cat-open .chg-badge[data-dialog="0"]{display:none!important}
     if (old) old.remove();
 
     var tags = tagsFor(kind);
-    var defaultTag = kind === "svc" ? "其他服务" : "其他商品";
+    var editing = /编辑/.test(title);
     var hasName = !!name;
-    var selected = hasName ? tagOf(name, kind) : defaultTag;
+    var selected = editing ? existingTag(name, kind) : (hasName ? recOf(name, kind) : "");
     var field = document.createElement("div");
     field.className = "proj-tag-field";
     field.setAttribute("data-chg", kind === "svc" ? "改动-2" : "改动-1");
@@ -512,14 +527,15 @@ body.proj-cat-open .chg-badge[data-dialog="0"]{display:none!important}
       tags.map(function (t) {
         return '<button type="button" class="proj-tag-btn ' + (t === selected ? "on" : "") + '" data-tag="' + t + '">' + t + (t === selected ? '<i class="rec">推荐</i>' : "") + "</button>";
       }).join("") +
-      '</div><div class="proj-tag-hint">' + (hasName ? ("系统按名称推荐「" + selected + "」，已默认选中，可修改；" + (selected === "药品" || selected === "疫苗" || selected === "驱虫" || selected === "耗材" || selected === "化验" || selected === "影像" || selected === "处置" || selected === "手术" || selected === "护理" ? "医疗标签请核对。" : "分类标签决定报表统计。")) : ("未填写分类名称，已默认「" + defaultTag + "」，可修改。")) + "</div></div>";
+      '</div><div class="proj-tag-hint">' + (editing ? ("编辑分类不自动推荐标签；" + (selected ? "已选标签不可点击取消，可切换其他标签。" : "分类标签非必填，可手动选择。")) : (hasName && selected ? ("系统按名称推荐「" + selected + "」，已默认选中，可修改；" + (selected === "药品" || selected === "疫苗" || selected === "驱虫" || selected === "耗材" || selected === "化验" || selected === "影像" || selected === "处置" || selected === "手术" || selected === "护理" ? "医疗标签请核对。" : "分类标签决定报表统计。")) : "分类标签非必填，可手动选择。")) + "</div></div>";
     field.addEventListener("click", function (e) {
       var b = e.target.closest(".proj-tag-btn");
       if (!b) return;
+      if (b.classList.contains("on")) return;
       field.querySelectorAll(".proj-tag-btn").forEach(function (x) { x.classList.toggle("on", x === b); });
     });
     form.appendChild(field);
-    if (nameInput && !nameInput.dataset.projRec) { nameInput.dataset.projRec = "1"; nameInput.addEventListener("input", function () { dlgKey = ""; enhanceDialog(kind); }); }
+    if (nameInput && !editing && !nameInput.dataset.projRec) { nameInput.dataset.projRec = "1"; nameInput.addEventListener("input", function () { dlgKey = ""; enhanceDialog(kind); }); }
     if (window.ChgMark && window.ChgMark.decorate) setTimeout(window.ChgMark.decorate, 30);
   }
 
