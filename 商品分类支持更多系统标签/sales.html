@@ -1067,6 +1067,7 @@ window.MOCK = {
     start: "2026-12-01",
     end: "2026-12-31",
     rows: [
+      { type: "商品", name: "挂号", amount: 120, prevAmount: 80, qty: 4, prevQty: 2, members: 2, prevMembers: 1, walkins: 2, prevWalkins: 1, orders: 4, prevOrders: 2 },
       { type: "商品", name: "食品", amount: 6402.6, prevAmount: 4220.05, qty: 31, prevQty: 14, members: 10, prevMembers: 5, walkins: 2, prevWalkins: 2, orders: 21, prevOrders: 14 },
       { type: "商品", name: "零食", amount: 263.01, prevAmount: 471.47, qty: 30, prevQty: 21, members: 8, prevMembers: 6, walkins: 2, prevWalkins: 3, orders: 13, prevOrders: 20 },
       { type: "商品", name: "麻醉药品", amount: 80.28, prevAmount: 75.97, qty: 3, prevQty: 3, members: 1, prevMembers: 0, walkins: 1, prevWalkins: 2, orders: 2, prevOrders: 2 },
@@ -1129,12 +1130,12 @@ window.MOCK = {
   var TYPE_ORDER = ["商品","服务","活体","寄养","医疗"];
   var NON_MED_GOODS = ["食品","用品","其他商品"];
   var NON_MED_SVC = ["洗护","美容","其他服务"];
-  var MED_TAGS = ["药品","耗材","疫苗","驱虫","麻醉","化验","影像","处置","手术","住院护理"];
-  var MED_GOODS = { "药品":1,"耗材":1,"疫苗":1,"驱虫":1,"麻醉":1 };
+  var MED_TAGS = ["挂号","药品","耗材","疫苗","驱虫","麻醉","化验","影像","处置","手术","住院护理"];
+  var MED_GOODS = { "挂号":1,"药品":1,"耗材":1,"疫苗":1,"驱虫":1,"麻醉":1 };
   var MED_SVC = { "化验":1,"影像":1,"处置":1,"手术":1,"住院护理":1 };
 
   function text(e){return (e&&e.innerText||"").trim();}
-  function tagOf(r) { return r.type === "商品" ? (r.name === "未分类" ? "未分类商品" : (GOODS_TAG[r.name] || "其他商品")) : r.type === "服务" ? (r.name === "未分类" ? "未分类服务" : (SVC_TAG[r.name] || "其他服务")) : ""; }
+  function tagOf(r) { return r.type === "商品" ? (r.name === "挂号" ? "挂号" : (r.name === "未分类" ? "未分类商品" : (GOODS_TAG[r.name] || "其他商品"))) : r.type === "服务" ? (r.name === "未分类" ? "未分类服务" : (SVC_TAG[r.name] || "其他服务")) : ""; }
   function isMed(r) { return r.type === "商品" ? !!MED_GOODS[tagOf(r)] : r.type === "服务" ? !!MED_SVC[tagOf(r)] : false; }
   function zero(type, tag) { return { type:type, name:tag||"—", tag:tag||"", cats:[], amount:0,prevAmount:0,qty:0,prevQty:0,members:0,prevMembers:0,walkins:0,prevWalkins:0,orders:0,prevOrders:0 }; }
   function raw() {
@@ -1152,7 +1153,7 @@ window.MOCK = {
     var g=raw(), plan={"商品":NON_MED_GOODS.concat(["未分类商品"]),"服务":NON_MED_SVC.concat(["未分类服务"]),"活体":[],"寄养":[],"医疗":MED_TAGS};
     return TYPE_ORDER.reduce(function(a,t){
       var tags=plan[t];
-      if(!tags.length){ var rows=g[t]; if(!rows.length){a.push(zero(t));return a;} var z=zero(t); z.name="全部"; z.cats=rows.map(function(r){return r.name}); ["amount","prevAmount","qty","prevQty","members","prevMembers","walkins","prevWalkins","orders","prevOrders"].forEach(function(k){z[k]=rows.reduce(function(s,r){return s+Number(r[k]||0)},0)}); a.push(z); return a; }
+      if(!tags.length){ var rows=g[t]; if(!rows.length){a.push(zero(t));return a;} var z=zero(t); z.name=(t==="活体"||t==="寄养")?"按品种":"全部"; z.cats=rows.map(function(r){return r.name}); ["amount","prevAmount","qty","prevQty","members","prevMembers","walkins","prevWalkins","orders","prevOrders"].forEach(function(k){z[k]=rows.reduce(function(s,r){return s+Number(r[k]||0)},0)}); a.push(z); return a; }
       tags.forEach(function(tag){
         var rows=g[t].filter(function(r){return r.tag===tag});
         if(!rows.length)return;
