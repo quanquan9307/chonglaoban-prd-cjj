@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一套质量标准，两种原型打法｜商品分类项目 × 27年1月优化版</title>
+<meta name="description" content="两种场景下的原型工作流程复盘：真实、可复用、可读、可验收。">
+<style>
+:root{
+  --bg:#f6f3ea;
+  --paper:#fbf9f3;
+  --ink:#15201a;
+  --muted:#5e6a62;
+  --line:#dcd6c8;
+  --line-strong:#c9c0ae;
+  --blue:#2d5fe7;
+  --blue-deep:#1d3eaa;
+  --blue-soft:#e8eeff;
+  --amber:#c8811b;
+  --amber-soft:#fff0d7;
+  --green:#175c4a;
+  --dark:#0e1714;
+  --white:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",Arial,sans-serif;
+  font-size:18px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button{font:inherit}
+a{color:inherit}
+.slide{
+  position:relative;
+  min-height:100vh;
+  padding:84px clamp(24px,5vw,80px) 100px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  border-bottom:1px solid var(--line);
+}
+.slide .wrap{position:relative;z-index:1;width:min(1180px,100%);margin:0 auto}
+.slide.dark{background:var(--dark);color:#f7f2e6;border-bottom-color:rgba(255,255,255,.08)}
+.slide.tint-blue{background:#eff3fb}
+.slide.tint-amber{background:#fbf2e2}
+.slide.tint-green{background:#eef5ef}
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:800;letter-spacing:.13em;
+  color:var(--blue);margin-bottom:12px;
+}
+.kicker::before{content:"";width:30px;height:2px;background:currentColor;border-radius:2px}
+.dark .kicker{color:#a9c0ff}
+h1,h2,h3,p{margin-top:0}
+h1{
+  margin:18px 0 24px;
+  font-size:clamp(46px,7vw,96px);
+  line-height:1.02;
+  letter-spacing:-.045em;
+  font-weight:850;
+}
+h2{
+  margin:0 0 26px;
+  font-size:clamp(34px,4.2vw,58px);
+  line-height:1.1;
+  letter-spacing:-.035em;
+  font-weight:850;
+}
+h3{font-size:clamp(19px,1.6vw,24px);line-height:1.35;letter-spacing:-.01em;margin:0 0 8px}
+.lead{
+  margin:0 0 28px;max-width:980px;
+  font-size:clamp(18px,1.8vw,24px);line-height:1.65;
+  color:var(--muted);
+}
+.dark .lead{color:rgba(255,255,255,.72)}
+.small{font-size:14px;line-height:1.6;color:var(--muted)}
+.dark .small{color:rgba(255,255,255,.62)}
+.mono{font-variant-numeric:tabular-nums}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.split.top{align-items:start}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:20px;
+  padding:22px 24px;
+  box-shadow:0 1px 0 rgba(20,30,22,.02);
+}
+.card p{margin:0;color:var(--muted);font-size:clamp(16px,1.35vw,19px);line-height:1.65}
+.card .big-num{font-size:36px;font-weight:850;line-height:1;letter-spacing:-.04em;color:var(--blue);margin-bottom:10px}
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:999px;padding:5px 11px;font-size:12px;line-height:1;
+  font-weight:800;letter-spacing:.04em;white-space:nowrap;
+}
+.badge-blue{background:var(--blue-soft);color:var(--blue)}
+.badge-amber{background:var(--amber-soft);color:#8d5b0b}
+.badge-dark{background:rgba(255,255,255,.11);color:#fff}
+.badge-green{background:#e2f0e8;color:var(--green)}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px}
+.chip{
+  display:inline-flex;align-items:center;border-radius:999px;
+  padding:7px 14px;border:1px solid var(--line);
+  font-size:14px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.45)
+}
+.dark .chip{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff}
+.bullets{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.bullets li{position:relative;padding-left:23px;font-size:clamp(16px,1.45vw,21px);line-height:1.55}
+.bullets li::before{
+  content:"";position:absolute;left:0;top:.73em;width:8px;height:8px;border-radius:50%;background:var(--blue);
+}
+.dark .bullets li::before{background:#f0c26b}
+.bullets li strong{font-weight:800}
+.quote-line{
+  margin-top:28px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:clamp(18px,1.55vw,22px);font-weight:750;line-height:1.5;
+}
+.dark .quote-line{border-top-color:rgba(255,255,255,.14)}
+.callout{
+  margin-top:20px;padding:15px 20px;border-left:4px solid var(--amber);
+  background:rgba(255,240,215,.72);border-radius:0 14px 14px 0;
+  font-size:clamp(15px,1.3vw,18px);line-height:1.6;
+}
+.dark .callout{background:rgba(255,255,255,.06);border-left-color:#e7b65e}
+.figure{
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px;
+  box-shadow:0 18px 50px rgba(30,40,35,.13);
+}
+.figure img{display:block;width:100%;height:auto;border-radius:11px}
+.figure figcaption{font-size:13px;line-height:1.5;color:var(--muted);padding:10px 6px 2px}
+.figure.portrait img{max-height:58vh;width:auto;max-width:100%;margin:0 auto}
+.slide#detail-b .figure.portrait img{max-height:54vh}
+.slide#mobile .figure img{max-height:56vh;width:auto;max-width:100%;margin:0 auto}
+.table-wrap{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:clamp(14px,1.22vw,18px);line-height:1.55}
+th,td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+th{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:800;background:#f1ede3}
+th:first-child,td:first-child{width:17%;font-weight:800;color:var(--ink)}
+td{color:var(--muted)}
+td strong{color:var(--ink)}
+.table-note{font-size:13px;color:var(--muted)}
+/* cover */
+.cover{overflow:hidden;background:var(--dark);color:#f8f4e9}
+.cover::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.25) 65%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.25) 65%,transparent 100%);
+}
+.cover::after{
+  content:"";position:absolute;width:780px;height:780px;right:-220px;top:-220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(81,123,255,.34),rgba(81,123,255,0) 68%);
+  filter:blur(4px);
+}
+.cover .wrap{max-width:1180px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.18em;color:#9cb6ff;text-transform:uppercase}
+.cover h1{max-width:1000px}
+.cover h1 .accent{color:#f0c26b}
+.cover-sub{margin:0;max-width:800px;color:rgba(255,255,255,.72);font-size:clamp(22px,2.1vw,30px);line-height:1.55}
+.cover .chip-row{margin-top:34px}
+.cover-stats{display:flex;flex-wrap:wrap;gap:24px;margin-top:52px}
+.cover-stat{
+  display:flex;align-items:flex-end;gap:14px;padding:18px 22px;min-width:200px;
+  border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.055);
+}
+.cover-stat strong{font-size:clamp(40px,4vw,62px);line-height:.85;letter-spacing:-.05em}
+.cover-stat strong small{font-size:.42em;letter-spacing:-.02em;color:#f0c26b}
+.cover-stat span{font-size:13px;line-height:1.45;color:rgba(255,255,255,.62)}
+.cover-foot{margin-top:34px;color:rgba(255,255,255,.42);font-size:13px;letter-spacing:.02em}
+/* projects */
+.project-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.project-head h3{margin:0}
+.project-head .tag{font-size:12px;font-weight:800;color:var(--muted);padding:4px 9px;border:1px solid var(--line);border-radius:999px}
+.project-metrics{display:flex;gap:28px;margin:20px 0 14px}
+.project-metrics strong{display:block;font-size:34px;line-height:1;letter-spacing:-.04em;color:var(--blue)}
+.project-metrics span{font-size:13px;color:var(--muted)}
+.shape{height:58px;margin:16px 0 8px;position:relative}
+.shape-a{display:flex;align-items:center;gap:8px}
+.shape-a::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,var(--blue),rgba(45,95,231,.05))}
+.shape-a span{position:relative;z-index:1;background:var(--blue-soft);border:1px solid #c6d5ff;color:var(--blue);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.shape-b{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.shape-b span{height:9px;border-radius:5px;background:linear-gradient(90deg,var(--amber),#f5d398)}
+.shape-b span:nth-child(1){width:100%}
+.shape-b span:nth-child(2){width:86%}
+.shape-b span:nth-child(3){width:93%}
+.shape-b span:nth-child(4){width:74%}
+.mini-shot{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.mini-shot img{display:block;width:100%;height:70px;object-fit:cover;object-position:left top}
+/* methods */
+.method-card{position:relative;min-height:210px;padding-top:30px;overflow:hidden}
+.method-card .idx{position:absolute;right:20px;top:16px;font-size:54px;line-height:1;font-weight:850;letter-spacing:-.06em;color:rgba(45,95,231,.12)}
+.method-card h3{font-size:clamp(21px,1.8vw,28px)}
+.method-card p{font-size:clamp(15px,1.25vw,18px)}
+/* layers */
+.layer-diagram{position:relative;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:0 18px 50px rgba(30,40,35,.1)}
+.layers{display:grid;gap:12px;position:relative;z-index:1}
+.layer{
+  border-radius:14px;padding:18px 20px;border:1px solid var(--line);
+  background:#fff;display:flex;flex-direction:column;gap:4px;
+}
+.layer b{font-size:17px}
+.layer small{font-size:13px;color:var(--muted)}
+.layer.project{background:var(--blue-soft);border-color:#c4d3ff}
+.layer.change{background:#fff7e8;border-color:#efd6a8}
+.layer.shell{background:#eef5ef;border-color:#cddfd3}
+.layer-side{
+  position:absolute;right:16px;top:16px;font-size:11px;font-weight:800;letter-spacing:.06em;
+  color:var(--green);background:#e2f0e8;border-radius:999px;padding:5px 9px;
+}
+.layer-arrows{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--muted)}
+/* equation */
+.equation{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 24px;
+  font-size:clamp(17px,1.6vw,23px);font-weight:800;
+}
+.equation span{padding:8px 13px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.equation .op{color:var(--blue);border-color:transparent;background:transparent;padding:0}
+/* dimension */
+.dim-note{display:flex;gap:12px;align-items:flex-start;margin-top:18px}
+.dim-note .icon{width:30px;height:30px;border-radius:9px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:850;flex:0 0 auto}
+/* six cards */
+.six-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.six-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;min-height:150px}
+.six-card .n{font-size:12px;letter-spacing:.1em;font-weight:850;color:var(--blue);margin-bottom:12px}
+.six-card h3{font-size:21px;margin-bottom:8px}
+.six-card p{font-size:15px;line-height:1.55;color:var(--muted);margin:0}
+/* process */
+.process{display:flex;align-items:stretch;gap:10px;margin:6px 0 26px}
+.step{
+  flex:1;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:14px 12px;text-align:center;font-size:15px;font-weight:800;
+}
+.step small{display:block;margin-top:4px;font-size:12px;font-weight:500;color:var(--muted)}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--blue);font-weight:850;font-size:22px;flex:0 0 auto}
+/* checklist */
+.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:22px}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:clamp(15px,1.25vw,18px);line-height:1.5}
+.check-box{flex:0 0 auto;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:5px;margin-top:4px;background:#fff}
+/* data */
+.metric-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.metric-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.metric-head h3{margin:0;font-size:21px}
+.metric-main{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end}
+.metric-main strong{font-size:34px;line-height:1;letter-spacing:-.04em;color:var(--blue)}
+.metric-main span{font-size:12px;color:var(--muted)}
+.metric-strip{display:flex;flex-wrap:wrap;gap:8px}
+.metric-strip span{font-size:13px;color:var(--muted);background:#f1ede3;padding:5px 9px;border-radius:8px}
+.metric-card .bar{width:100%;height:auto;border-radius:10px;border:1px solid #2b302b}
+.data-note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.data-note .card{padding:16px 18px}
+.data-note .card p{font-size:14px;line-height:1.55}
+/* pitfalls */
+.pitfall-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.pitfall{
+  display:flex;gap:12px;align-items:flex-start;padding:13px 15px;background:var(--paper);
+  border:1px solid var(--line);border-radius:14px;
+}
+.pitfall .cat{flex:0 0 auto;font-size:10px;font-weight:850;letter-spacing:.05em;padding:4px 7px;border-radius:6px;background:var(--blue-soft);color:var(--blue);margin-top:3px}
+.pitfall .cat.amber{background:var(--amber-soft);color:#8d5b0b}
+.pitfall .cat.green{background:#e2f0e8;color:var(--green)}
+.pitfall b{display:block;font-size:15px;line-height:1.4}
+.pitfall span{display:block;font-size:13px;line-height:1.45;color:var(--muted);margin-top:2px}
+/* TOC */
+.toc{position:fixed;inset:0;z-index:80;background:rgba(7,13,10,.76);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.toc.open{opacity:1;visibility:visible}
+.toc-panel{width:min(500px,100%);height:100%;margin-left:auto;background:#0e1714;color:#f7f2e6;padding:42px 38px 60px;overflow:auto;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+.toc-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.toc-title{font-size:13px;letter-spacing:.18em;font-weight:800;color:#9cb6ff}
+.toc-close{border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.toc ol{list-style:none;padding:0;margin:26px 0 0;counter-reset:item}
+.toc li{counter-increment:item;border-bottom:1px solid rgba(255,255,255,.1)}
+.toc a{display:flex;gap:14px;padding:13px 0;text-decoration:none;color:#f7f2e6;font-size:15px;line-height:1.4}
+.toc a::before{content:counter(item,decimal-leading-zero);color:#f0c26b;font-size:11px;font-weight:800;letter-spacing:.08em;padding-top:2px}
+.toc a:hover{color:#fff}
+/* controls */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:90;background:linear-gradient(90deg,var(--blue),var(--amber));transition:width .15s linear}
+.controls{
+  position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:70;
+  display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:999px;
+  width:max-content;max-width:calc(100vw - 24px);
+  background:rgba(14,23,20,.9);color:#fff;border:1px solid rgba(255,255,255,.15);
+  backdrop-filter:blur(10px);box-shadow:0 10px 32px rgba(0,0,0,.22);
+}
+.controls button{
+  border:0;background:transparent;color:#fff;cursor:pointer;font-size:13px;
+  padding:8px 11px;border-radius:999px;line-height:1;
+}
+.controls button:hover{background:rgba(255,255,255,.12)}
+.controls button:focus-visible{outline:2px solid #f0c26b;outline-offset:2px}
+.controls .divider{width:1px;height:18px;background:rgba(255,255,255,.18);margin:0 2px}
+.controls .counter{font-size:12px;color:rgba(255,255,255,.72);padding:0 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.controls button{white-space:nowrap}
+/* mobile */
+@media (max-width:980px){
+  .slide{padding:74px 22px 104px}
+  .g2,.g3,.g4,.split,.six-grid,.check-grid,.pitfall-grid,.data-note{grid-template-columns:1fr}
+  .split{gap:26px}
+  .cover-stats{gap:12px}
+  .cover-stat{flex:1 1 180px}
+  .process{flex-wrap:wrap}
+  .step{flex:1 1 40%}
+  .arrow{display:none}
+  .figure.portrait img{max-height:none}
+  .controls{bottom:12px}
+  .controls button{padding:7px 8px}
+  .toc-panel{padding:32px 24px 50px}
+  h1{font-size:clamp(36px,10vw,60px)}
+  .shape-a{height:auto;flex-wrap:wrap;gap:6px;padding:4px 0}
+  .shape-a::before{display:none}
+  table{font-size:13px}
+  th,td{padding:10px 8px}
+}
+@media (max-height:840px) and (min-width:981px){
+  .slide{padding:56px clamp(24px,5vw,64px) 78px}
+  .kicker{margin-bottom:8px}
+  h2{font-size:clamp(30px,3.35vw,46px);line-height:1.06;margin-bottom:14px}
+  .lead{font-size:17px;line-height:1.5;margin-bottom:14px}
+  .bullets{gap:9px}
+  .bullets li{font-size:15px;line-height:1.45}
+  .card{padding:16px 18px;border-radius:16px}
+  .card h3{font-size:19px}
+  .card p{font-size:15px;line-height:1.5}
+  .quote-line{margin-top:16px;padding-top:14px;font-size:17px}
+  .callout{margin-top:14px;padding:11px 14px;font-size:14px}
+  .figure{padding:7px;border-radius:14px}
+  .figure figcaption{font-size:12px;padding:7px 4px 1px}
+  .figure.portrait img{max-height:50vh}
+  .slide#detail-b .figure.portrait img{max-height:48vh}
+  .slide#mobile .figure img{max-height:48vh}
+  .table-wrap{border-radius:14px}
+  th,td{padding:9px 13px;font-size:14px;line-height:1.45}
+  th{font-size:11px}
+  .equation{gap:6px;margin-bottom:14px;font-size:17px}
+  .equation span{padding:6px 9px;border-radius:9px}
+  .project-metrics{margin:12px 0 8px}
+  .shape{height:42px;margin:10px 0 4px}
+  .mini-shot img{height:56px}
+  .layer-diagram{padding:14px}
+  .layer{padding:11px 14px}
+  .layer small{font-size:12px}
+  .six-card{min-height:112px;padding:13px 14px}
+  .six-card h3{font-size:18px;margin-bottom:5px}
+  .six-card p{font-size:13px}
+  .six-grid{gap:10px}
+  .process{gap:6px;margin-bottom:14px}
+  .step{padding:10px 8px;font-size:13px}
+  .step small{font-size:11px}
+  .check-grid{gap:6px 20px;margin-top:12px}
+  .check-item{padding:8px 0;font-size:14px}
+  .metric-card{padding:14px 16px;gap:10px}
+  .metric-head h3{font-size:18px}
+  .metric-main strong{font-size:28px}
+  .metric-strip span{font-size:12px;padding:4px 7px}
+  .data-note{margin-top:12px;gap:10px}
+  .data-note .card{padding:12px 14px}
+  .data-note .card p{font-size:13px}
+  .pitfall{padding:9px 12px}
+  .pitfall b{font-size:14px}
+  .pitfall span{font-size:12px}
+  .pitfall-grid{gap:8px 12px}
+  .split{gap:26px}
+}
+@media print{
+  .controls,.progress,.toc{display:none!important}
+  .slide{break-after:page;page-break-after:always;min-height:auto;height:100vh}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav class="toc" id="toc" aria-hidden="true" aria-label="目录">
+  <div class="toc-panel">
+    <div class="toc-head">
+      <div class="toc-title">目录</div>
+      <button class="toc-close" id="tocClose" type="button">关闭</button>
+    </div>
+    <ol>
+      <li><a href="#cover" data-toc>开场：两种任务形状</a></li>
+      <li><a href="#scenes" data-toc>场景对照：大区别</a></li>
+      <li><a href="#choose" data-toc>怎么选：三个问题</a></li>
+      <li><a href="#methods" data-toc>四个通用方法</a></li>
+      <li><a href="#real" data-toc>方法一：真实底座</a></li>
+      <li><a href="#layers" data-toc>方法二：分层复用</a></li>
+      <li><a href="#readable" data-toc>方法三：改动可读</a></li>
+      <li><a href="#dimensions" data-toc>项目维度 vs 优化版维度</a></li>
+      <li><a href="#detail-a" data-toc>项目维度：完整说明书</a></li>
+      <li><a href="#detail-b" data-toc>优化版维度：变更卡片</a></li>
+      <li><a href="#template" data-toc>说明六段式</a></li>
+      <li><a href="#mobile" data-toc>移动端标注</a></li>
+      <li><a href="#delivery" data-toc>方法四：交付闭环</a></li>
+      <li><a href="#selfcheck" data-toc>交付前 10 条自检</a></li>
+      <li><a href="#data" data-toc>过程数据</a></li>
+      <li><a href="#pitfalls" data-toc>避坑地图</a></li>
+      <li><a href="#actions" data-toc>落地：三件事</a></li>
+      <li><a href="#glossary" data-toc>附录：术语卡</a></li>
+      <li><a href="#close" data-toc>下一步</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main id="deck">
+
+<section class="slide cover" id="cover">
+  <div class="wrap">
+    <div class="eyebrow">产品组内部分享 · 2026.12</div>
+    <h1>同一套质量标准，<br><span class="accent">两种原型打法</span></h1>
+    <p class="cover-sub">商品分类项目 × 27年1月优化版<br>工作流程复盘</p>
+    <div class="chip-row">
+      <span class="chip">真实</span>
+      <span class="chip">可复用</span>
+      <span class="chip">可读</span>
+      <span class="chip">可验收</span>
+    </div>
+    <div class="cover-stats">
+      <div class="cover-stat"><strong>27</strong><span>处改动<br>项目维度</span></div>
+      <div class="cover-stat"><strong>16<small>/23</small></strong><span>优化点 / 处改动<br>优化版维度</span></div>
+    </div>
+    <div class="cover-foot">第一版 · 供讨论 · 基于当前两套流程规范 · 数据截至 2026.12.23</div>
+  </div>
+</section>
+
+<section class="slide" id="two-projects">
+  <div class="wrap">
+    <div class="kicker">00 / 开场</div>
+    <h2>两个项目，条数相近，形状不同</h2>
+    <div class="grid g2">
+      <article class="card">
+        <div class="project-head">
+          <span class="badge badge-blue">A</span>
+          <h3>商品分类项目</h3>
+          <span class="tag">项目维度</span>
+        </div>
+        <p>一个完整需求，横向跨商品 / 服务、本地 / 连锁、PC / 移动端 / 大后台。改动之间关联强，需要全局一致。</p>
+        <div class="shape shape-a" aria-hidden="true"><span>商品</span><span>服务</span><span>连锁</span><span>报表</span><span>打印</span><span>移动</span></div>
+        <div class="project-metrics">
+          <div><strong>27</strong><span>处改动</span></div>
+          <div><strong>3</strong><span>端 / 后台</span></div>
+        </div>
+        <div class="mini-shot"><img src="img/A-badge.jpg" alt="商品分类项目改动清单局部：27 处改动，PC端20、移动端6、大后台1"></div>
+        <p class="small" style="margin-top:10px">PC端 20 · 移动端 6 · 大后台 1</p>
+      </article>
+      <article class="card">
+        <div class="project-head">
+          <span class="badge badge-amber">B</span>
+          <h3>27年1月优化版</h3>
+          <span class="tag">优化版维度</span>
+        </div>
+        <p>16 个相对独立的优化点，都叠在已有页壳上。每个点可以独立看、独立验收、持续追加。</p>
+        <div class="shape shape-b" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="project-metrics">
+          <div><strong>16</strong><span>个优化点</span></div>
+          <div><strong>23</strong><span>处改动</span></div>
+        </div>
+        <div class="mini-shot"><img src="img/B-badge.jpg" alt="27年1月优化版改动清单局部：23 处改动，PC端14、移动端9、小程序1"></div>
+        <p class="small" style="margin-top:10px">PC端 14 · 移动端 9 · 小程序 1</p>
+      </article>
+    </div>
+    <div class="quote-line">A 解决一致性问题；B 解决复用、隔离和持续追加。</div>
+    <p class="small" style="margin:12px 0 0">统计口径：当前原型左上角改动清单；两项目均为一个项目、一个原型、一份全局清单。</p>
+  </div>
+</section>
+
+<section class="slide tint-blue" id="scenes">
+  <div class="wrap">
+    <div class="kicker">01 / 场景</div>
+    <h2>真正不同的，不是工作量，而是任务形状</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>对比维度</th><th>A · 商品分类项目</th><th>B · 27年1月优化版</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>任务形状</td><td>一个完整需求，横向铺开<br>改动关联强</td><td>多个相对独立的优化点，纵向叠加<br>可独立、可追加</td></tr>
+          <tr><td>采集复用</td><td>围绕本需求，逐页采集页面 / 弹窗 / 状态</td><td>先查基线，只补缺口页或变化页</td></tr>
+          <tr><td>组织方式</td><td>按业务模块分组；项目内统一编号</td><td>按优化点分组；每点独立 PRD、独立编号</td></tr>
+          <tr><td>推进节奏</td><td>阶段验收、集中交付</td><td>草稿 / 定稿、逐点确认、持续追加</td></tr>
+          <tr><td>主要矛盾</td><td>跨模块、多端一致性；容易“看起来像但点不通”</td><td>重复采集、改动串扰、编号和文档漂移</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><strong>不变的是质量底线：</strong>真实结构 · 真实交互 · 数据自洽 · 可验收。两套流程不是新旧替代，是两种任务形状下的执行策略。</div>
+  </div>
+</section>
+
+<section class="slide" id="choose">
+  <div class="wrap">
+    <div class="kicker">01 / 场景</div>
+    <h2>怎么选：先问三个问题</h2>
+    <div class="grid g3">
+      <article class="card">
+        <div class="badge badge-blue">问题 1</div>
+        <h3 style="margin-top:14px">有没有可复用的页壳？</h3>
+        <p><strong>没有 / 缺页</strong> → 先用 A 搭壳<br><strong>已有</strong> → 用 B 迭代</p>
+      </article>
+      <article class="card">
+        <div class="badge badge-blue">问题 2</div>
+        <h3 style="margin-top:14px">是一个大需求，还是多个小优化？</h3>
+        <p><strong>横向大需求</strong> → A<br><strong>纵向多优化</strong> → B</p>
+      </article>
+      <article class="card">
+        <div class="badge badge-blue">问题 3</div>
+        <h3 style="margin-top:14px">一次交付，还是边看边定？</h3>
+        <p><strong>阶段验收</strong> → A<br><strong>草稿 / 定稿</strong> → B</p>
+      </article>
+    </div>
+    <div class="callout"><strong>混合项目：</strong>先用 A 搭壳，再用 B 迭代。不是二选一，也不是新旧替代。</div>
+  </div>
+</section>
+
+<section class="slide" id="methods">
+  <div class="wrap">
+    <div class="kicker">02 / 方法</div>
+    <h2>从两套流程里，抽出四个通用方法</h2>
+    <div class="grid g4">
+      <article class="card method-card">
+        <div class="idx">01</div>
+        <span class="badge badge-blue">真实底座</span>
+        <h3 style="margin-top:14px">从“看起来像”到“真的能用”</h3>
+        <p>真实结构、有数据态、交互和数据能跑起来。</p>
+      </article>
+      <article class="card method-card">
+        <div class="idx">02</div>
+        <span class="badge badge-green">分层复用</span>
+        <h3 style="margin-top:14px">把这次投入，变成下次资产</h3>
+        <p>页壳只维护一次；改动叠加；经验回写。</p>
+      </article>
+      <article class="card method-card">
+        <div class="idx">03</div>
+        <span class="badge badge-amber">改动可读</span>
+        <h3 style="margin-top:14px">让开发知道看哪里、改什么</h3>
+        <p>标注、清单、说明、PRD 说同一件事。</p>
+      </article>
+      <article class="card method-card">
+        <div class="idx">04</div>
+        <span class="badge badge-blue">交付闭环</span>
+        <h3 style="margin-top:14px">让验收发生在交付前</h3>
+        <p>草稿确认、定稿收口、交付前自检。</p>
+      </article>
+    </div>
+    <div class="quote-line">A/B 的差异只在应用方式；这四条是共同底线。</div>
+    <p class="small" style="margin:12px 0 0">本次只讲方法，不展开工具链；后续再基于两套优点沉淀团队统一流程。</p>
+  </div>
+</section>
+
+<section class="slide" id="real">
+  <div class="wrap">
+    <div class="kicker">03 / 方法一</div>
+    <h2>真实底座：看起来像 ≠ 能用</h2>
+    <div class="split">
+      <div>
+        <p class="lead">页面可以静态，但交互、数据、状态不能“假死”。</p>
+        <ul class="bullets">
+          <li>结构 / 样式来自真实页面，<strong>不按截图重画</strong></li>
+          <li>有数据态；默认值、隐藏态、弹窗状态完整</li>
+          <li>补回四类运行时：<strong>表格、图表、交互、数据</strong></li>
+          <li>常见翻车：图表空白、表头表体错位、编辑输入框露出、弹窗点不开</li>
+        </ul>
+        <div class="callout"><strong>A / B 的共同底线：</strong>A 围绕本需求采全；B 复用基线、只补缺口——但都不能“看起来像但点不通”。</div>
+      </div>
+      <figure class="figure">
+        <img src="img/A-report-crop.jpg" alt="综合报表页面：表格、筛选、合计与图表">
+        <figcaption>示例：一张报表里同时有表格、图表、筛选和合计。<br>原型里的静态页面，要同时把这些“跑起来”。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide tint-green" id="layers">
+  <div class="wrap">
+    <div class="kicker">04 / 方法二</div>
+    <h2>分层复用：页壳只维护一次</h2>
+    <div class="split">
+      <div class="layer-diagram" aria-label="页壳、改动层、项目层的分层示意">
+        <div class="layer-side">共享能力</div>
+        <div class="layers">
+          <div class="layer project"><b>项目层</b><small>清单 · 标注 · 说明 · PRD</small></div>
+          <div class="layer change"><b>改动层</b><small>本次新增 / 修改的字段与交互</small></div>
+          <div class="layer shell"><b>页壳</b><small>线上原有页面结构 + 样式</small></div>
+        </div>
+        <div class="layer-arrows"><span>← 查基线</span><span>回写 →</span></div>
+      </div>
+      <div>
+        <ul class="bullets">
+          <li>开工先查基线，<strong>只采缺口页</strong></li>
+          <li>新采 / 更新的页壳要回写；<strong>不回写不算完成</strong></li>
+          <li>B 例：4 个商品 / 服务列表页壳直接复用，只补采 2 个服务表单</li>
+          <li>同类能力第二次出现，就抽进共享模块</li>
+        </ul>
+        <div class="quote-line">复用不是省步骤，而是把经验留在系统里。</div>
+        <p class="small" style="margin:12px 0 0">基线 = 经确认可复用的页壳集合；回写 = 把新采 / 更新的页壳登记回基线。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="readable">
+  <div class="wrap">
+    <div class="kicker">05 / 方法三</div>
+    <h2>改动可读：标注是入口，说明是交付物</h2>
+    <div class="equation">
+      <span>一条改动</span><span class="op">=</span><span>一个编号</span><span class="op">=</span><span>一处标注</span><span class="op">=</span><span>一条清单</span><span class="op">=</span><span>一份说明</span>
+    </div>
+    <div class="grid g2">
+      <article class="card">
+        <span class="badge badge-blue">只标真实变化</span>
+        <h3 style="margin-top:14px">蓝 = 改动，黄 = 新增</h3>
+        <p>不整页、不整列表标；只标实际新增 / 改动的内容。</p>
+      </article>
+      <article class="card">
+        <span class="badge badge-blue">清单是全局索引</span>
+        <h3 style="margin-top:14px">不按页过滤，点击能定位</h3>
+        <p>当前页高亮；点击任一条，目标页打开对应功能，清单滚到并高亮<strong>被点击项</strong>。</p>
+      </article>
+      <article class="card">
+        <span class="badge badge-blue">说明写给开发看</span>
+        <h3 style="margin-top:14px">标题 / 编号 / 规则不串</h3>
+        <p>说明入口不遮挡；效果图只放改动内容；说明是交付物，不是工作日志。</p>
+      </article>
+      <article class="card">
+        <span class="badge badge-blue">单一信息源</span>
+        <h3 style="margin-top:14px">PRD、清单、README 同源</h3>
+        <p>删除 / 调整范围全链路同步；成对页面（商品 / 服务、本地 / 连锁）逐一点击核对。</p>
+      </article>
+    </div>
+    <div class="quote-line">标注让改动被找到；说明让改动被理解。</div>
+  </div>
+</section>
+
+<section class="slide" id="dimensions">
+  <div class="wrap">
+    <div class="kicker">05 / 方法三</div>
+    <h2>项目维度 vs 优化版维度</h2>
+    <p class="lead">同一个原则：一个项目、一个原型、一份全局清单。差异在分组、编号和说明方式。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>对比项</th><th>A · 项目维度</th><th>B · 优化版维度</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>组织单位</td><td>一个完整需求 / 项目，按业务模块分组</td><td>一个项目内按优化点分组，每点独立</td></tr>
+          <tr><td>编号</td><td>改动-1、改动-2……</td><td>优化N-改动M</td></tr>
+          <tr><td>PRD</td><td>项目级 PRD</td><td>每个优化点独立 PRD</td></tr>
+          <tr><td>清单</td><td>按模块分组；PC / 移动 / 大后台 Tab</td><td>按优化点分组；可追加，不覆盖旧内容</td></tr>
+          <tr><td>说明</td><td>更完整：现状、规则、入口、映射、影响</td><td>更聚焦：改动、效果图、规则、示例 / 模板</td></tr>
+          <tr><td>生命周期</td><td>阶段验收、集中交付</td><td>草稿 / 定稿、逐点确认</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><strong>重要细节：</strong>优化版没有取消全局清单，而是在“一个项目、一个原型、一份全局清单”上，加了一层优化点分组；新增优化点不覆盖旧内容。</div>
+  </div>
+</section>
+
+<section class="slide tint-amber" id="detail-a">
+  <div class="wrap">
+    <div class="kicker">05 / 方法三 · 项目维度</div>
+    <h2>一份完整的变更说明书</h2>
+    <div class="split top">
+      <figure class="figure portrait">
+        <img src="img/A-detail-focus.jpg" alt="商品分类项目查看说明：改动什么、规则、入口与旧数据映射">
+        <figcaption>截图节选：商品分类项目 · 改动-1 查看说明</figcaption>
+      </figure>
+      <div>
+        <span class="badge badge-blue">A</span>
+        <ul class="bullets" style="margin-top:18px">
+          <li><strong>改动什么：</strong>改哪里、改成什么</li>
+          <li><strong>规则：</strong>默认值 / 互斥 / 历史数据 / 权限</li>
+          <li><strong>入口：</strong>从哪个页面、哪个位置进入</li>
+          <li><strong>映射：</strong>旧数据 → 新标签</li>
+          <li><strong>影响：</strong>会影响哪些页面和功能</li>
+        </ul>
+        <div class="quote-line">适合：改动耦合强、跨模块、需要完整上下文。</div>
+        <p class="small" style="margin:12px 0 0">A 的强项：把来龙去脉一次讲清，让开发不需要来回追问。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="detail-b">
+  <div class="wrap">
+    <div class="kicker">05 / 方法三 · 优化版维度</div>
+    <h2>一张给开发的变更卡片</h2>
+    <div class="split top">
+      <div>
+        <span class="badge badge-amber">B</span>
+        <ul class="bullets" style="margin-top:18px">
+          <li><strong>改动什么：</strong>用短句直接说结果</li>
+          <li><strong>效果图：</strong>一眼看到改成什么样</li>
+          <li><strong>规则：</strong>只写必要约束，不堆背景</li>
+          <li><strong>示例 / 模板：</strong>可直接下载，不用找本地文件</li>
+          <li>只写本次改动，不重复标注工作流</li>
+        </ul>
+        <div class="quote-line">适合：单点优化、快速阅读、需要视觉示例。</div>
+        <p class="small" style="margin:12px 0 0">两边可以互相借：A 补效果图，B 补影响范围。</p>
+      </div>
+      <figure class="figure portrait">
+        <img src="img/B-detail-focus.jpg" alt="27年1月优化版查看说明：改动什么、效果图、规则与示例下载">
+        <figcaption>截图节选：27年1月优化版 · 优化2-改动1 查看说明</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="template">
+  <div class="wrap">
+    <div class="kicker">05 / 方法三</div>
+    <h2>说明六段式：从两套实践里提炼的建议版</h2>
+    <div class="six-grid">
+      <article class="six-card"><div class="n">01 / 标题</div><h3>编号 + 功能 + 一句话改动</h3><p>让人先知道“这条改的是哪里”。</p></article>
+      <article class="six-card"><div class="n">02 / 现状</div><h3>一句话说明现在的问题</h3><p>可选；只在背景必要时写。</p></article>
+      <article class="six-card"><div class="n">03 / 改动</div><h3>改什么、怎么改</h3><p>直接说结果，不写过程。</p></article>
+      <article class="six-card"><div class="n">04 / 规则与边界</div><h3>默认值 / 异常 / 历史 / 权限 / 同步</h3><p>开发最关心的约束放在这里。</p></article>
+      <article class="six-card"><div class="n">05 / 入口与影响</div><h3>怎么进；影响谁、哪些页面、哪些端</h3><p>让开发知道改动会碰到哪里。</p></article>
+      <article class="six-card"><div class="n">06 / 示例与验收</div><h3>前后效果图、模板 / 样例、验收项</h3><p>能看图、能下载、能对照验收。</p></article>
+    </div>
+    <div class="quote-line">只写本次改动；同功能同操作合并；说明只写业务，不写蓝 / 黄标注工作流。</div>
+    <p class="small" style="margin:12px 0 0">建议版，供讨论；不作为最终统一规范。</p>
+  </div>
+</section>
+
+<section class="slide" id="mobile">
+  <div class="wrap">
+    <div class="kicker">05 / 方法三 · 移动端</div>
+    <h2>移动端也一样：分开、只标变化、不遮挡</h2>
+    <div class="split">
+      <figure class="figure">
+        <img src="img/B-mobile-focus.jpg" alt="27年1月优化版移动端改动清单与页面标注">
+        <figcaption>27年1月优化版 · 移动端在线订单：只标实际改动。</figcaption>
+      </figure>
+      <div>
+        <ul class="bullets">
+          <li><strong>PC / 移动端独立 Tab</strong>；只标本端改动</li>
+          <li>只标实际变化；整列新增只标整列；说明入口放列头</li>
+          <li>有关联跳转的多页：<strong>单页交互 + 平铺页</strong>；平铺页也能操作、能看说明</li>
+          <li>说明入口不能挡输入框、按钮和文案</li>
+        </ul>
+        <div class="quote-line">移动端不是缩小版 PC，按真实页面关系组织。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide tint-blue" id="delivery">
+  <div class="wrap">
+    <div class="kicker">06 / 方法四</div>
+    <h2>交付闭环：把问题留在交付前</h2>
+    <div class="process" aria-label="交付流程">
+      <div class="step">草稿<small>快速看效果</small></div><div class="arrow">→</div>
+      <div class="step">反馈合并<small>同类问题一起看</small></div><div class="arrow">→</div>
+      <div class="step">定稿收口<small>一次性完成</small></div><div class="arrow">→</div>
+      <div class="step">交付前自检<small>门禁</small></div><div class="arrow">→</div>
+      <div class="step">交付<small>打开最新产物</small></div>
+    </div>
+    <div class="grid g2">
+      <article class="card">
+        <span class="badge badge-blue">草稿</span>
+        <p style="margin-top:12px">只做目标页 + 必要说明，快速看效果；不提前全量更新文档和截图。</p>
+      </article>
+      <article class="card">
+        <span class="badge badge-blue">定稿</span>
+        <p style="margin-top:12px">用户说“定稿”，或提出下一个优化点——上一个默认已确认；一次性收口。</p>
+      </article>
+      <article class="card">
+        <span class="badge badge-blue">反馈</span>
+        <p style="margin-top:12px">同一轮问题合并反馈；同一问题原则上 2 轮内收口，避免反复微调。</p>
+      </article>
+      <article class="card">
+        <span class="badge badge-blue">验收</span>
+        <p style="margin-top:12px">静态自检 → 关键流程 → 最终截图；双屏检查；从入口走到底。</p>
+      </article>
+    </div>
+    <div class="quote-line">A 阶段验收、集中交付；B 草稿 / 定稿、持续追加。两边都要求交付前自检。</div>
+  </div>
+</section>
+
+<section class="slide" id="selfcheck">
+  <div class="wrap">
+    <div class="kicker">06 / 方法四</div>
+    <h2>交付前 10 条自检</h2>
+    <div class="check-grid">
+      <div class="check-item"><span class="check-box"></span><span>场景、范围、验收人已经确认</span></div>
+      <div class="check-item"><span class="check-box"></span><span>页面来自真实结构，不是截图重画</span></div>
+      <div class="check-item"><span class="check-box"></span><span>有数据态；默认值、异常、隐藏态完整</span></div>
+      <div class="check-item"><span class="check-box"></span><span>表格、图表、交互、数据合计正常</span></div>
+      <div class="check-item"><span class="check-box"></span><span>清单全局，当前页高亮，点击定位到被点击项</span></div>
+      <div class="check-item"><span class="check-box"></span><span>编号、标注、说明、PRD、README 一致</span></div>
+      <div class="check-item"><span class="check-box"></span><span>成对页面、PC / 移动端逐一点击，说明不串页</span></div>
+      <div class="check-item"><span class="check-box"></span><span>空白、重复、重叠、数据一致扫描通过</span></div>
+      <div class="check-item"><span class="check-box"></span><span>移动端标注只标变化，说明不遮挡</span></div>
+      <div class="check-item"><span class="check-box"></span><span>最新产物、文档、链接一致；旧项目未被误改</span></div>
+    </div>
+    <div class="quote-line">不满足就不过；不要等用户帮你找错。</div>
+  </div>
+</section>
+
+<section class="slide" id="data">
+  <div class="wrap">
+    <div class="kicker">07 / 过程数据</div>
+    <h2>两组记录：能看出趋势，别过度解读</h2>
+    <div class="grid g2">
+      <article class="metric-card">
+        <div class="metric-head"><h3>A · 商品分类项目</h3><span class="badge badge-blue">27 处改动</span></div>
+        <div class="metric-main"><strong>146</strong><span>轮 / 会话累计</span><strong>3022</strong><span>步</span></div>
+        <div class="metric-strip"><span>1355M tok</span><span>缓存命中 99.6%</span><span>预估 ¥72.79</span></div>
+        <img class="bar" src="img/eff-A-bar.jpg" alt="商品分类项目过程数据截图：146轮、3022步、1355M tok、缓存命中99.6%、预估¥72.79">
+      </article>
+      <article class="metric-card">
+        <div class="metric-head"><h3>B · 27年1月优化版</h3><span class="badge badge-amber">16 个优化点 / 23 处改动</span></div>
+        <div class="metric-main"><strong>58</strong><span>轮 / 会话累计</span><strong>2015</strong><span>步</span></div>
+        <div class="metric-strip"><span>923M tok</span><span>缓存命中 99.5%</span><span>预估 ¥55.80</span><span>一次定稿 19 分 16 秒</span></div>
+        <img class="bar" src="img/eff-B-bar.jpg" alt="27年1月优化版过程数据截图：58轮、2015步、923M tok、缓存命中99.5%、预估¥55.80">
+      </article>
+    </div>
+    <div class="data-note">
+      <div class="card"><p><strong>可以读出：</strong>改动条数不低的情况下，B 的交互轮次、上下文消耗和预估成本更低；方向与复用、批量推进一致。</p></div>
+      <div class="card"><p><strong>不能读出：</strong>两个项目任务形状不同，截图是会话累计、包含探索和返工，不能直接算“效率提升 X%”。要得严格结论，需要同类型任务 / 同范围对比。</p></div>
+    </div>
+    <p class="small" style="margin:14px 0 0">口径：来自两张开发过程会话截图；成本为界面显示预估，非标准工时。后续统一流程时，建议补充同口径对比。</p>
+  </div>
+</section>
+
+<section class="slide" id="pitfalls">
+  <div class="wrap">
+    <div class="kicker">08 / 避坑</div>
+    <h2>避坑地图：能提前绕开的，就不要交付后再修</h2>
+    <div class="pitfall-grid">
+      <div class="pitfall"><span class="cat">真实</span><div><b>截图重画</b><span>→ 真实结构 + 有数据态；运行时补齐</span></div></div>
+      <div class="pitfall"><span class="cat">复用</span><div><b>重复采页</b><span>→ 先查基线、只采缺口；采完回写</span></div></div>
+      <div class="pitfall"><span class="cat">复用</span><div><b>页壳 / 改动混写</b><span>→ 三层分离；同类能力抽共享模块</span></div></div>
+      <div class="pitfall"><span class="cat amber">可读</span><div><b>清单按页过滤 / 只滚第一条</b><span>→ 全局清单 + 按点击项定位</span></div></div>
+      <div class="pitfall"><span class="cat amber">可读</span><div><b>编号 / PRD / README 漂移</b><span>→ 单一信息源 + 全链路同步</span></div></div>
+      <div class="pitfall"><span class="cat amber">可读</span><div><b>成对页面串说明</b><span>→ 商品 / 服务、本地 / 连锁逐页点击核对</span></div></div>
+      <div class="pitfall"><span class="cat amber">可读</span><div><b>说明写成长篇工作日志</b><span>→ 六段式、短句、只写本次改动</span></div></div>
+      <div class="pitfall"><span class="cat green">交付</span><div><b>只验首屏 / 只看截图</b><span>→ 走链路、双屏、空白 / 重复 / 重叠扫描</span></div></div>
+      <div class="pitfall"><span class="cat green">交付</span><div><b>草稿阶段全量更新、反馈不收口</b><span>→ 草稿轻、定稿一次收口、2 轮内收口</span></div></div>
+      <div class="pitfall"><span class="cat green">交付</span><div><b>旧项目 / 旧产物被误用</b><span>→ 交付前确认隔离和最新产物</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide tint-amber" id="actions">
+  <div class="wrap">
+    <div class="kicker">09 / 落地</div>
+    <h2>回去就能用的三件事</h2>
+    <div class="grid g3">
+      <article class="card">
+        <div class="big-num">01</div>
+        <h3>开工前</h3>
+        <p>问三个问题：场景、范围、验收人。</p>
+      </article>
+      <article class="card">
+        <div class="big-num">02</div>
+        <h3>过程中</h3>
+        <p>一条改动 = 编号 + 标注 + 清单 + 说明；先草稿、后定稿。</p>
+      </article>
+      <article class="card">
+        <div class="big-num">03</div>
+        <h3>结束后</h3>
+        <p>回写一条经验：基线、共享能力或检查清单。</p>
+      </article>
+    </div>
+    <div class="quote-line">先试点一个优化点；连续做 2–3 个，再抽共享模块。</div>
+    <p class="small" style="margin:12px 0 0">下一步：结合两套流程的优点，出一版团队统一流程。</p>
+  </div>
+</section>
+
+<section class="slide" id="glossary">
+  <div class="wrap">
+    <div class="kicker">附录 / 术语</div>
+    <h2>术语卡：说清楚，才能复用</h2>
+    <div class="grid g3">
+      <article class="card"><span class="badge badge-blue">页壳</span><h3 style="margin-top:14px">线上原有页面结构 + 样式</h3><p>只维护一份，不随每次需求重画。</p></article>
+      <article class="card"><span class="badge badge-amber">改动层</span><h3 style="margin-top:14px">本次新增 / 修改的字段与交互</h3><p>叠加在页壳之上，只关心变化。</p></article>
+      <article class="card"><span class="badge badge-blue">项目层</span><h3 style="margin-top:14px">清单、标注、说明、PRD</h3><p>把改动组织成可读、可定位的交付物。</p></article>
+      <article class="card"><span class="badge badge-green">基线</span><h3 style="margin-top:14px">经确认可复用的页壳集合</h3><p>开工先查，优先复用。</p></article>
+      <article class="card"><span class="badge badge-green">回写</span><h3 style="margin-top:14px">新采 / 更新页壳登记回基线</h3><p>不回写，就不算流程完成。</p></article>
+      <article class="card"><span class="badge badge-amber">优化点</span><h3 style="margin-top:14px">一个可独立确认、独立验收的小需求</h3><p>有独立 PRD、独立编号、独立验收。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" id="close">
+  <div class="wrap">
+    <div class="kicker">附录 / 讨论</div>
+    <h2>把这次做对，把下次做轻</h2>
+    <p class="lead">下一步：结合两套流程的优点，沉淀一版团队统一流程。</p>
+    <div class="grid g3">
+      <article class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)">
+        <span class="badge badge-dark">讨论 1</span>
+        <h3 style="margin-top:14px;color:#fff">我们最常见的，是 A、B，还是混合场景？</h3>
+      </article>
+      <article class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)">
+        <span class="badge badge-dark">讨论 2</span>
+        <h3 style="margin-top:14px;color:#fff">哪些检查项，值得进入团队模板？</h3>
+      </article>
+      <article class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)">
+        <span class="badge badge-dark">讨论 3</span>
+        <h3 style="margin-top:14px;color:#fff">哪些能力，可以先抽成共享模块？</h3>
+      </article>
+    </div>
+    <div class="quote-line" style="font-size:clamp(22px,2.2vw,34px)">谢谢 · Q&amp;A<br><span class="small">本次不展开工具链；后续统一流程再展开。</span></div>
+    <p class="small" style="margin:18px 0 0">第一版 · 供讨论 · 欢迎补充</p>
+  </div>
+</section>
+
+</main>
+
+<div class="controls" aria-label="翻页控制">
+  <button id="tocBtn" type="button" title="打开目录">目录</button>
+  <span class="divider"></span>
+  <button id="prevBtn" type="button" title="上一页" aria-label="上一页">←</button>
+  <span class="counter" id="counter">01 / 20</span>
+  <button id="nextBtn" type="button" title="下一页" aria-label="下一页">→</button>
+  <span class="divider"></span>
+  <button id="fullBtn" type="button" title="全屏演示" aria-label="全屏演示">⛶</button>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('progress');
+  var toc = document.getElementById('toc');
+  var tocBtn = document.getElementById('tocBtn');
+  var tocClose = document.getElementById('tocClose');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var fullBtn = document.getElementById('fullBtn');
+  var current = 0;
+
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function setCounter(i){
+    current = i;
+    counter.textContent = pad(i + 1) + ' / ' + pad(slides.length);
+  }
+  function activeIndex(){
+    var mid = window.innerHeight * 0.5;
+    var idx = 0;
+    for (var i = 0; i < slides.length; i++){
+      var r = slides[i].getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid) { idx = i; break; }
+    }
+    return idx;
+  }
+  function sync(){
+    var i = activeIndex();
+    setCounter(i);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    progress.style.width = Math.max(0, Math.min(100, pct)) + '%';
+  }
+  function goTo(i){
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    slides[i].scrollIntoView({behavior:'smooth', block:'start'});
+    setCounter(i);
+    if (history.replaceState) history.replaceState(null, '', '#' + slides[i].id);
+  }
+  function openToc(open){
+    toc.classList.toggle('open', open);
+    toc.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  window.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { openToc(false); return; }
+    var tag = (e.target && e.target.tagName) || '';
+    if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight') {
+      e.preventDefault(); goTo(activeIndex() + 1);
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft') {
+      e.preventDefault(); goTo(activeIndex() - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault(); goTo(0);
+    } else if (e.key === 'End') {
+      e.preventDefault(); goTo(slides.length - 1);
+    }
+  });
+  tocBtn.addEventListener('click', function(){ openToc(true); });
+  tocClose.addEventListener('click', function(){ openToc(false); });
+  toc.addEventListener('click', function(e){
+    if (e.target === toc) openToc(false);
+    var a = e.target.closest ? e.target.closest('a[data-toc]') : null;
+    if (a) openToc(false);
+  });
+  prevBtn.addEventListener('click', function(){ goTo(activeIndex() - 1); });
+  nextBtn.addEventListener('click', function(){ goTo(activeIndex() + 1); });
+  fullBtn.addEventListener('click', function(){
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  });
+  if (location.hash) {
+    var target = document.querySelector(location.hash);
+    if (target) setTimeout(function(){ target.scrollIntoView(); sync(); }, 50);
+  }
+  sync();
+})();
+</script>
+</body>
+</html>
